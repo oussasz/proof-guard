@@ -309,10 +309,10 @@ export default function Desk({ pictures = {}, ask: first, demos = [], startMode 
           <small>Copycats and honeypots are always blocked.</small>
         </details>
         <div className="in-oovi">
-          <strong>This team lives in oovi too</strong>
-          <p>Add “Crypto Desk” from the ready teams in the oovi app, and ask it in Arabic, French or English.</p>
-          <a className="btn dark sm" href={`${OOVI_URL}/download`} target="_blank" rel="noreferrer">
-            Get oovi →
+          <strong>Made by the oovi team</strong>
+          <p>oovi is a desktop app where a team of AI bots works for you. The Crypto Desk is coming to it as a ready team.</p>
+          <a className="btn dark sm" href={OOVI_URL} target="_blank" rel="noreferrer">
+            Meet oovi →
           </a>
         </div>
         <div className="attrib">

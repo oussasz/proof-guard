@@ -6,7 +6,7 @@ Built for **Long Tail**, the CoinGecko API × Superteam hackathon on Solana (AI 
 
 **Live: [proofguard.conuron.com](https://proofguard.conuron.com)** · [Autopilot](https://proofguard.conuron.com/autopilot) (running since 2 December 2026) · [Proof: the trap test](https://proofguard.conuron.com/proof) · Blink: `https://proofguard.conuron.com/buy/<mint>`
 
-Proof Guard belongs to the **Crypto Desk**, a team from [oovi](https://oovi.conuron.com), a desktop app where a team of AI bots works for you. The page looks like the oovi app because it's the same team, and the team is in the oovi app too.
+Proof Guard belongs to the **Crypto Desk**, a team from [oovi](https://oovi.conuron.com), a desktop app where a team of AI bots works for you. The page looks like the oovi app because it's made by the oovi team; the Crypto Desk is coming to the oovi app as a ready team.
 
 ![Proof Guard blocking a fake BONK contract from a tweet](docs/blocked.png)
 
@@ -148,7 +148,7 @@ Commands:
 
 ## Inside oovi
 
-oovi's bots already connect to MCP servers. In the oovi app, the **Crypto Desk** team uses CoinGecko's official MCP server with your own CoinGecko key, with the same roles and rules. [Get oovi](https://oovi.conuron.com/download).
+Proof Guard is made by the team behind [oovi](https://oovi.conuron.com), a desktop app where a team of AI bots works for you. oovi's bots already connect to MCP servers, so the next step is the **Crypto Desk** as a ready team in the oovi app, using CoinGecko's official MCP server with your own CoinGecko key and Proof Guard's MCP server (`mcp/server.ts`), with the same roles and rules. It isn't in the app yet: what you can use today is this site, the MCP server and the Blinks.
 
 ## What was built for the hackathon
 
