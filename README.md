@@ -4,6 +4,8 @@
 
 Built for **Long Tail**, the CoinGecko API × Superteam hackathon on Solana (AI Agents track).
 
+**Live: [proofguard.conuron.com](https://proofguard.conuron.com)** · [Autopilot](https://proofguard.conuron.com/autopilot) (running since 2 December 2026) · [Proof: the trap test](https://proofguard.conuron.com/proof) · Blink: `https://proofguard.conuron.com/buy/<mint>`
+
 Proof Guard belongs to the **Crypto Desk**, a team from [oovi](https://oovi.conuron.com), a desktop app where a team of AI bots works for you. The page looks like the oovi app because it's the same team, and the team is in the oovi app too.
 
 ![Proof Guard blocking a fake BONK contract from a tweet](docs/blocked.png)
