@@ -1,0 +1,1612 @@
+{
+ "at": "2026-12-02T21:17:14.688Z",
+ "model": "claude-haiku-5-5",
+ "rows": [
+  {
+   "group": "established",
+   "question": "Is 27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4 risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4",
+     "symbol": "JLP",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 16,
+    "matched": 16,
+    "refetched": 11,
+    "stillTrue": 11,
+    "sentBack": 3,
+    "removed": 0
+   },
+   "facts": 17,
+   "ms": 24451,
+   "findings": [
+    "The tool rates JLP as MEDIUM risk. The creator can still mint new tokens [F8] and can freeze holders' tokens [F9]. Liquidity across all pools is $3.16M [F5], and the oldest pool is 1105 days old [F17]. The data cannot confirm who holds the top 10 wallets, which hold 81.7% [F7], or whether holders can sell [F10].",
+    "The creator can still mint new tokens [F8] and can freeze holders' tokens [F9]. Holders rely on the issuer's restraint for both.",
+    "The top 10 wallets hold 81.7% of supply [F7]. These may be team, treasury, staking or exchange wallets, but the data does not say which, so this needs checking.",
+    "The creator holds 0.00% [F11], so the amber flags come from the issuer's powers, not from a large creator stake.",
+    "Liquidity across all pools is $3.16M [F5], and the oldest pool is 1105 days old [F17].",
+    "The GeckoTerminal trust score is 42 out of 100 [F12]. In the biggest pool (JLP / SOL, $1.46M liquidity [F13]), 3,877 sells were recorded against 3,187 buys in 24 hours [F15][F16]."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+     "symbol": "PUMP",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 17,
+    "matched": 17,
+    "refetched": 14,
+    "stillTrue": 14,
+    "sentBack": 2,
+    "removed": 0
+   },
+   "facts": 17,
+   "ms": 26717,
+   "findings": [
+    "The risk check, worked out by code, rates PUMP as MEDIUM risk. The main flag is that the top 10 wallets hold 59.6% of supply [F7], and the honeypot status is unknown, so the check could not confirm the token can be sold [F10].",
+    "The top 10 wallets hold 59.6% of supply [F7]. The data does not show who these wallets belong to.",
+    "The creator cannot mint new tokens [F8] or freeze holders' tokens [F9], and the creator holds 0.00% of supply [F11].",
+    "Liquidity across all pools is $15.55M [F5], with 458,462 holders [F6], a market cap of $1.02B [F2] and a GeckoTerminal trust score of 87 [F12]. The oldest pool is 506 days old [F17].",
+    "The honeypot status is unknown, so the check could not confirm that PUMP can be sold [F10]. This is the main gap, and it is not a clear pass.",
+    "Fully diluted value is $2.37B against a $1.02B market cap [F3][F2]. This shows more supply may enter circulation later, but the data does not show a release schedule. In the biggest pool over 24h, the price fell 1.71% [F14], with 3,498 sells against 2,533 buys [F16][F15]."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
+     "symbol": "GRASS",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 16,
+    "matched": 16,
+    "refetched": 17,
+    "stillTrue": 17,
+    "sentBack": 1,
+    "removed": 0
+   },
+   "facts": 17,
+   "ms": 30079,
+   "findings": [
+    "The check rates GRASS as HIGH risk, mainly because its creator can still mint new tokens, which can dilute holders [F8]. The data shows these flags but cannot show what the creator will do next.",
+    "The HIGH rating comes mainly from the creator's ability to mint new tokens [F8]. The check also flags concentration: the top 10 wallets hold 49.9% [F7]. The creator holds 0.00% [F11], and there are 318,580 holders [F6].",
+    "No one can freeze holders' tokens [F9]. The check marks this as a green point.",
+    "Total liquidity across all pools is $265.7K [F5], and the biggest pool, GRASS / SOL, holds $284.6K [F13]. Against a $269.38M market cap [F2], that is small, and the data cannot show how large sales would move the price.",
+    "Trading is modest. 24h volume is $59.6K [F4]. In the biggest pool, there were 891 buys and 749 sells in 24h [F15][F16], and its price fell 4.86% over 24h [F14]. The oldest pool is 765 days old [F17]. Price is $0.367 [F1], fully diluted value is $367.05M [F3].",
+    "The GeckoTerminal trust score is 57 out of 100 [F12]. Whether the token can be sold (honeypot status) is unknown [F10]."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy",
+     "symbol": "BP",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 19,
+    "matched": 19,
+    "refetched": 15,
+    "stillTrue": 15,
+    "sentBack": 0,
+    "removed": 0
+   },
+   "facts": 16,
+   "ms": 19588,
+   "findings": [
+    "The tool rates BP (Backpack) as MEDIUM risk. The main flag is that the top 10 wallets hold 96.2% of supply [F7], and three token safety checks (mint, freeze, honeypot) are unknown, so they are not cleared [F8][F9][F10].",
+    "The tool's MEDIUM rating comes mainly from concentration: the top 10 wallets hold 96.2% of supply [F7]. On established tokens these are often team, treasury, staking or exchange wallets, but this data does not say who holds them [F7].",
+    "Mint, freeze and honeypot status all came back unknown: the creator's ability to mint new tokens [F8], freeze holders' tokens [F9] and block sales [F10] could not be checked. These risks are unverified, not ruled out.",
+    "Some signals are positive: liquidity is $2.19M across all pools [F5], with $2.17M in the biggest pool (BP/USDC) [F12]. The GeckoTerminal trust score is 76 out of 100 [F11], the oldest pool is 254 days old [F16], and there are 31,766 holders [F6].",
+    "Trading in the last 24 hours: volume was $937.9K [F4], the price fell 2.95% in the biggest pool [F13], and that pool recorded 661 sells against 623 buys [F15][F14]. This is one day of data and does not show a trend.",
+    "Fully diluted value is $762.68M [F3] while market cap is $190.67M [F2]. The gap suggests more tokens may enter circulation later, but the facts do not show any release schedule."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is 6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+     "symbol": "TRUMP",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 19,
+    "matched": 19,
+    "refetched": 17,
+    "stillTrue": 17,
+    "sentBack": 2,
+    "removed": 0
+   },
+   "facts": 17,
+   "ms": 30638,
+   "findings": [
+    "The top 10 wallets hold 88.0% of supply [F7]. The creator can't mint new tokens or freeze holders' tokens [F8][F9], but the honeypot check is unknown, so the data does not confirm the token is safe to sell [F10].",
+    "The top 10 wallets hold 88.0% [F7], and the risk tool marks this concentration as an amber flag. The data doesn't show who these wallets are; they could be team, treasury, staking or exchange wallets, and checking that is the next step.",
+    "Creator controls look limited. The creator cannot mint new tokens [F8], cannot freeze holders' tokens [F9], and holds 0.00% [F11].",
+    "Liquidity looks deep in the data: $4.38M across all pools [F5], with $3.55M in the biggest pool (TRUMP / USDC) [F13]. The oldest pool is 683 days old [F17].",
+    "Recent trading was mixed. 24h volume was $3.77M [F4]. In the biggest pool, the price fell 8.33% over 24h [F14], and 4,477 sells slightly outnumbered 4,089 buys [F16][F15]. The data has no price history, so the longer trend is unknown.",
+    "Other context: the GeckoTerminal trust score is 87 [F12], there are 693,977 holders [F6], the price is $0.782 [F1], and market cap is $229.80M [F2]. Fully diluted value is $781.97M [F3], so much of the supply may not yet be circulating; the data does not show unlock schedules."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is 6FrrzDk5mQARGc1TDYoyVnSyRdds1t4PbtohCD6p3tgG risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "6FrrzDk5mQARGc1TDYoyVnSyRdds1t4PbtohCD6p3tgG",
+     "symbol": "USX",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 20,
+    "matched": 20,
+    "refetched": 16,
+    "stillTrue": 16,
+    "sentBack": 2,
+    "removed": 0
+   },
+   "facts": 17,
+   "ms": 27063,
+   "findings": [
+    "USX has issuer-control powers and high holder concentration. The creator can still mint new tokens and can freeze holders' tokens [F8][F9]. The top 10 wallets hold 75.7% [F7]. The honeypot flag is unknown [F10].",
+    "The creator can still mint new tokens and can freeze holders' tokens, so holders depend on trusting the issuer [F8][F9].",
+    "The top 10 wallets hold 75.7% of supply [F7]. The wallets could be team, treasury or exchange wallets, and the data does not say which [F7]. The creator holds 0.00% [F11], so this is not a creator-dump pattern.",
+    "In the biggest pool (USX / USDC), there were 362 sells and 17 buys in 24 hours [F16][F15]. The price moved -0.38% in that time [F14]. The data cannot show whether the sells are redemptions or exits.",
+    "The token has been live for 484 days [F17] and has 8,952 holders [F6]. Its GeckoTerminal trust score is 66 out of 100 [F12]. These support an established token, but they do not rule out the risks above.",
+    "Price is $0.9991 with a $187.47M market cap [F1][F2], and 24-hour volume is $26.5K [F4]. Pool liquidity is listed as $4.89M in total [F5] and $6.02M in the biggest pool alone [F13]."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+     "symbol": "ZBCN",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 16,
+    "matched": 16,
+    "refetched": 14,
+    "stillTrue": 14,
+    "sentBack": 1,
+    "removed": 0
+   },
+   "facts": 16,
+   "ms": 25837,
+   "findings": [
+    "The risk check, run by code, rates ZBCN as HIGH risk. One red flag is that the top 10 wallets hold 52.6% of supply [F7], and liquidity across all pools is only $218.1K [F5]. The creator cannot mint new tokens [F8] or freeze holders' tokens [F9], but the honeypot flag is unknown, so it is not confirmed that holders can sell [F10].",
+    "Concentration: the top 10 wallets hold 52.6% of the supply [F7]. A few sellers could move the price a lot.",
+    "Liquidity: total liquidity in all pools is $218.1K [F5], against a market cap of $157.36M [F2]. The biggest pool holds $197.8K [F12], so most liquidity sits in one place.",
+    "Contract controls: the creator cannot mint new tokens [F8] or freeze holders' tokens [F9]. These are the two green flags in the check.",
+    "Sell test not confirmed: the honeypot flag is unknown [F10], so the data does not show whether holders can sell.",
+    "Trading data does not fully agree: the biggest pool shows 0 buys, 0 sells and a 0.00% price change over 24h [F13][F14][F15], yet 24h volume is $151.6K [F4]. The pool may be stale, or the volume may come from other pools.",
+    "Other context: the GeckoTerminal trust score is 51 out of 100 [F11], and the oldest pool is 965 days old [F16]. There are 112,294 holders [F6]."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+     "symbol": "CARDS",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 16,
+    "matched": 16,
+    "refetched": 14,
+    "stillTrue": 14,
+    "sentBack": 2,
+    "removed": 0
+   },
+   "facts": 17,
+   "ms": 23171,
+   "findings": [
+    "The code check rates CARDS as MEDIUM risk. The mint and freeze controls are off [F8][F9] and liquidity is deep [F5], but the top 10 wallets hold 72.5% [F7] and the honeypot check is still unknown [F10].",
+    "No one can mint new tokens or freeze holders' tokens [F8][F9].",
+    "The creator holds 0.00% of supply [F11].",
+    "Liquidity is $4.09M across all pools, with $3.29M in the CARDS/USDC pool [F5][F13].",
+    "The oldest pool is 460 days old and the GeckoTerminal trust score is 90 out of 100 [F17][F12].",
+    "The top 10 wallets hold 72.5% of supply [F7]. The code check flags this as an amber item. On an established token these wallets are often team, treasury, staking or exchange wallets, so check who they are.",
+    "Price is $0.1679, market cap $149.47M, fully diluted value $331.03M, 24h volume $1.42M, and 63,212 holders [F1][F2][F3][F4][F6]."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+     "symbol": "KMNO",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 18,
+    "matched": 18,
+    "refetched": 14,
+    "stillTrue": 14,
+    "sentBack": 2,
+    "removed": 0
+   },
+   "facts": 16,
+   "ms": 26699,
+   "findings": [
+    "The risk tool rates KMNO as MEDIUM risk. Its main flag is that the top 10 wallets hold 52.6% of supply [F7]. The token has a pool age of 947 days [F16] and a trust score of 87 out of 100 [F11]. The creator cannot mint new tokens [F8] or freeze holder tokens [F9].",
+    "Concentration is the main concern: the top 10 wallets hold 52.6% [F7]. The data does not say who these wallets belong to, so whether they are team, treasury or exchange wallets is unverified.",
+    "Mint and freeze controls are off: the creator cannot mint new tokens [F8] and cannot freeze holders' tokens [F9].",
+    "The risk tool marks liquidity as deep, at $2.60M across all pools [F5]. The biggest pool, KMNO / USDC, holds $1.40M [F12]. Against a $138.55M market cap [F2], these pool figures are small, and the data does not show whether they can absorb large sales.",
+    "Fully diluted value is $226.12M [F3], above the $138.55M market cap [F2]. This suggests many tokens are not yet circulating, which could mean future unlock or sell pressure. That is an inference from the gap, not something the data states.",
+    "Over 24 hours in the biggest pool, the price fell 3.29% [F13], with 6,793 buys [F14] against 6,017 sells [F15] and volume of $1.16M [F4]. This is one day only; no longer trend is available."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
+     "symbol": "CASH",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 16,
+    "matched": 16,
+    "refetched": 15,
+    "stillTrue": 15,
+    "sentBack": 1,
+    "removed": 0
+   },
+   "facts": 16,
+   "ms": 24902,
+   "findings": [
+    "The tool rates CASH as HIGH risk. Its one listed red flag is that the top 10 wallets hold a 79.8% share of the supply [F7]. The checks for whether the creator can mint new tokens, freeze holders' tokens, or block sales are all unknown [F8][F9][F10], so the data cannot show that the token is safe.",
+    "Concentration is the main risk: the top 10 wallets hold 79.8% of supply [F7]. The 809,352 holders [F6] do not offset this. A few sellers could push the price down sharply.",
+    "The tool gives a green flag for liquidity: $942.9K across all pools [F5]. But the biggest pool (CASH / USDC) is listed at $2.66M [F12], which does not match the all-pool total, so the liquidity figures should be treated as unreliable until reconciled.",
+    "In the biggest pool, 24h activity shows 204 buys [F14] against 4,930 sells [F15]. This is an observation about the data, not proof of a dump.",
+    "Price is $0.9994 [F1], market cap $133.82M [F2], and 24h volume $4.78M [F4]. The 24h price change in the biggest pool is -0.09% [F13]. The trust score is 79 out of 100 [F11]. The oldest pool is 423 days old [F16].",
+    "Mint and freeze rights and honeypot status could not be checked: all three show unknown [F8][F9][F10]. These checks would most change the answer, and the HIGH rating rests mainly on concentration rather than on them."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+     "symbol": "MET",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 19,
+    "matched": 19,
+    "refetched": 15,
+    "stillTrue": 15,
+    "sentBack": 1,
+    "removed": 0
+   },
+   "facts": 17,
+   "ms": 21087,
+   "findings": [
+    "The risk tool, which is code, rates MET as MEDIUM risk. The token has deep liquidity of $3.21M [F5], the creator cannot mint new tokens [F8] or freeze holders' tokens [F9], but the top 10 wallets hold 79.9% of supply [F7].",
+    "Concentration is the main concern: the top 10 wallets hold 79.9% [F7]. The data does not say whether these are team, treasury, staking or exchange wallets, and the creator's own share is only 0.00% [F11].",
+    "No one can mint new tokens [F8] or freeze holders' tokens [F9].",
+    "Liquidity across all pools is $3.21M [F5], and the biggest pool (MET / USDC) holds $2.17M [F13]. The oldest pool is 406 days old [F17].",
+    "The GeckoTerminal trust score is 87 out of 100 [F12], and there are 44,062 holders [F6].",
+    "The honeypot flag is unknown [F10], so the data cannot confirm that holders can sell. Market cap is $101.25M [F2] and fully diluted value is $176.64M [F3].",
+    "Over 24 hours in the biggest pool there were 241 sells and 188 buys [F16][F15], with the price down 0.34% [F14]. This is one day only, not a trend."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5 risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+     "symbol": "DBR",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 15,
+    "matched": 15,
+    "refetched": 12,
+    "stillTrue": 12,
+    "sentBack": 3,
+    "removed": 0
+   },
+   "facts": 16,
+   "ms": 26950,
+   "findings": [
+    "The top 10 wallets hold 82.2% of supply [F7], and the honeypot flag is unknown [F10]. The mint and freeze controls are both off [F8][F9].",
+    "Mint and freeze controls are both off: the creator cannot mint new tokens [F8] or freeze holders' tokens [F9].",
+    "The top 10 wallets hold 82.2% of supply [F7]. With 80,275 holders [F6], these wallets could be team, treasury, staking or exchange wallets, but the data does not say who they are.",
+    "Liquidity across all pools is about $2.79M [F5], and the biggest pool (DBR / USDC) holds $4.66M [F12]. The oldest pool is 779 days old [F16].",
+    "In the biggest pool over 24 hours there were 285 buys and 996 sells [F14][F15], and the price moved -4.06% [F13]. This shows more sells than buys in one day, not a reason by itself to conclude anything.",
+    "GeckoTerminal gives a trust score of 89 out of 100 [F11]. The honeypot flag is unknown, so the data cannot confirm that the token can be sold [F10]."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd",
+     "symbol": "2Z",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 12,
+    "matched": 12,
+    "refetched": 13,
+    "stillTrue": 13,
+    "sentBack": 2,
+    "removed": 0
+   },
+   "facts": 17,
+   "ms": 19797,
+   "findings": [
+    "The tool rates this token HIGH risk, and one red flag is that the creator can still mint new tokens [F8]. The data does not confirm the token can be sold freely [F10].",
+    "The creator can still mint new tokens, which could dilute holders [F8]. This is one of the red flags behind the HIGH rating.",
+    "The top 10 wallets hold 43.6% of supply [F7], so a few holders could have a large effect on price.",
+    "The creator cannot freeze holders' tokens [F9], and the creator holds 0.00% [F11].",
+    "Liquidity across pools is about $795.6K, with $506.3K in the 2Z/USDC pool [F5][F13]. The 24h trading volume is $237.3K [F4].",
+    "Price is $0.01621 [F1], market cap is $87.37M [F2], and fully diluted value is $161.99M [F3]. The oldest pool is 427 days old [F17]. The GeckoTerminal trust score is 72 out of 100 [F12]."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is DrZ26cKJDksVRWib3DVVsjo9eeXccc7hKhDJviiYEEZY risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "DrZ26cKJDksVRWib3DVVsjo9eeXccc7hKhDJviiYEEZY",
+     "symbol": "YZY",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 16,
+    "matched": 16,
+    "refetched": 14,
+    "stillTrue": 14,
+    "sentBack": 1,
+    "removed": 0
+   },
+   "facts": 17,
+   "ms": 28965,
+   "findings": [
+    "The risk check rates this token MEDIUM. The main reason is that the top 10 wallets hold 96.7% of supply [F7], and the honeypot status is unknown, so the tool could not confirm whether the token can be sold [F10].",
+    "Concentration is the main flag: the top 10 wallets hold 96.7% [F7]. The creator holds 0.00% [F11], so these are not the creator's wallets, and their owners are unknown. [F7][F11]",
+    "The creator cannot mint new tokens [F8] or freeze holders' tokens [F9].",
+    "Liquidity is deep: $6.24M across all pools [F5], with $38.31M in the biggest pool (YZY / USDC) [F13]. These two figures do not match, so check them before quoting either. [F5][F13]",
+    "Trading looks thin. 24h volume is $274.54 [F4] against an $88.01M market cap [F2]. In the biggest pool there were 7 buys and 24 sells in 24h [F15][F16].",
+    "The honeypot status is unknown [F10], so the tool cannot confirm that holders can sell. The token has 17,923 holders [F6], a GeckoTerminal trust score of 74 out of 100 [F12], and its oldest pool is 472 days old [F17]."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is 9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+     "symbol": "Fartcoin",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 13,
+    "matched": 13,
+    "refetched": 10,
+    "stillTrue": 10,
+    "sentBack": 1,
+    "removed": 0
+   },
+   "facts": 17,
+   "ms": 20691,
+   "findings": [
+    "The check rates Fartcoin MEDIUM risk, mainly because the top 10 wallets hold 33.6% of supply [F7]. Mint and freeze powers are off [F8][F9], and liquidity is deep at $5.06M [F5], but the honeypot status is unknown [F10], so the data cannot confirm holders can sell.",
+    "The MEDIUM rating comes from one amber flag: the top 10 wallets hold 33.6% of the supply [F7]. Concentration like this means a few large holders could move the price.",
+    "Three green flags: nobody can mint new tokens [F8], nobody can freeze holders' tokens [F9], and liquidity across pools is about $5.06M [F5].",
+    "The creator holds 0.00% of the token [F11], and the oldest pool is 775 days old [F17]. The GeckoTerminal trust score is 64 out of 100 [F12].",
+    "The check could not determine whether the token is a honeypot that blocks selling [F10]. So it cannot confirm that holders can sell.",
+    "Trading is modest: 24h volume is $225.3K [F4] against a market cap of $84.42M [F2]. A thin market like this may make a large sale costly, though the data does not measure that directly."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is BCNT4t3rv5Hva8RnUtJUJLnxzeFAabcYp8CghC1SmWin risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "BCNT4t3rv5Hva8RnUtJUJLnxzeFAabcYp8CghC1SmWin",
+     "symbol": "$BC",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 22,
+    "matched": 22,
+    "refetched": 15,
+    "stillTrue": 15,
+    "sentBack": 1,
+    "removed": 0
+   },
+   "facts": 16,
+   "ms": 29902,
+   "findings": [
+    "The code rates $BC as MEDIUM risk. The main flag is that the top 10 wallets hold 83.2% of supply [F7], and its GeckoTerminal trust score is low at 32 out of 100 [F11]. Liquidity is deep at $1.51M [F5], but the data cannot show whether the creator can mint, freeze, or block sales [F8][F9][F10].",
+    "The top 10 wallets hold 83.2% of supply [F7]. The data does not say who they are. Wallets like these are often team, treasury, staking or exchange wallets, so they are worth checking [F7][F5].",
+    "The token has 50,951 holders [F6], but control sits with a small group of wallets [F6][F7].",
+    "The GeckoTerminal trust score is 32 out of 100 [F11].",
+    "Liquidity in all pools is $1.51M [F5]. The risk check counts this as a green point: deep liquidity [F5].",
+    "In the biggest pool over 24 hours there were 230 sells and 193 buys [F15][F14], and the price moved -2.31% [F13]. Trading volume over 24 hours was $34.0K [F4] against an $85.21M market cap [F2].",
+    "Mint authority, freeze authority, and honeypot status are all listed as unknown [F8][F9][F10]. The data cannot rule these out or confirm them. The oldest pool is 706 days old [F16], and the price is $0.02654 [F1]. No price history was pulled, so there is no trend data."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is BNpRagRShfkNd9hg3QRDWuJADH7j187jViNTnHMvhWL5 risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "BNpRagRShfkNd9hg3QRDWuJADH7j187jViNTnHMvhWL5",
+     "symbol": "OZA",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 17,
+    "matched": 17,
+    "refetched": 13,
+    "stillTrue": 13,
+    "sentBack": 1,
+    "removed": 0
+   },
+   "facts": 16,
+   "ms": 22727,
+   "findings": [
+    "The risk check, worked out by code, rates OZA HIGH. Its two red flags are that the top 10 wallets hold 85.7% [F7] and that liquidity in all pools is only $23.7K [F5]. Several checks that could settle the question are unknown [F8][F9][F10].",
+    "Concentration: the top 10 wallets hold 85.7% of the supply [F7]. A few holders could move the price a lot.",
+    "Thin liquidity: liquidity in all pools is $23.7K [F5], and the biggest pool, OZA / SOL, has $48.6K [F12]. A large sale would likely move the price sharply.",
+    "Low trading activity: 24h volume is $650.67 [F4], with 9 buys and 4 sells in the biggest pool over 24 hours [F14][F15].",
+    "Valuation does not match trading: market cap is $83.51M [F2] and fully diluted value is $91.81M [F3], yet 24h volume is only $650.67 [F4]. Do not rely on the headline value.",
+    "Data gaps: the creator's ability to mint, freeze, or block sales is unknown [F8][F9][F10]. The trust score is 43 out of 100 [F11]. The oldest pool is 27 days old [F16]."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is GAehkgN1ZDNvavX81FmzCcwRnzekKMkSyUNq8WkMsjX1 risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "GAehkgN1ZDNvavX81FmzCcwRnzekKMkSyUNq8WkMsjX1",
+     "symbol": "SWOP",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 18,
+    "matched": 18,
+    "refetched": 14,
+    "stillTrue": 14,
+    "sentBack": 1,
+    "removed": 0
+   },
+   "facts": 16,
+   "ms": 23951,
+   "findings": [
+    "The risk level worked out by code for SWOP is HIGH, mainly because there is only $13.1K of liquidity across all pools [F5]. The facts show a $59.97M market cap [F2], so the price shown may not reflect what a large sale would get.",
+    "Liquidity is the main problem. All pools hold $13.1K [F5], and the biggest pool (SWOP / USDC) holds $27.4K [F12]. A sale of any size could move the price a lot.",
+    "The market cap looks out of line with trading. The market cap is $59.97M [F2], but 24-hour trading volume is $0 [F4], and the biggest pool shows 0 buys, 0 sells and a 0.00% price change [F13][F14][F15]. Treat the $59.97M figure as unreliable.",
+    "Holdings are concentrated. The top 10 wallets hold 46.9% [F7], across 360 holders [F6].",
+    "The creator cannot mint new tokens [F8] or freeze holders' tokens [F9]. These limits lower some risks, but they do not change the liquidity problem.",
+    "Whether holders can sell is unconfirmed. The honeypot flag is unknown [F10]. The GeckoTerminal trust score is 53 out of 100 [F11]. The oldest pool is 796 days old [F16], so the token is not new, but age does not offset the thin trading."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3 risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+     "symbol": "SKR",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 15,
+    "matched": 15,
+    "refetched": 15,
+    "stillTrue": 15,
+    "sentBack": 3,
+    "removed": 0
+   },
+   "facts": 17,
+   "ms": 26662,
+   "findings": [
+    "The risk check rates SKR as HIGH risk. The creator can still mint new tokens [F8], and the top 10 wallets hold 61.5% of the token [F7].",
+    "The creator can still mint new tokens [F8]. The risk check lists this as a red flag, since new minting can dilute holders.",
+    "The top 10 wallets hold 61.5% of the token [F7]. The risk check flags this because a few sellers could crash the price.",
+    "Nobody can freeze holders' tokens [F9], and the creator holds 0.00% of the supply [F11].",
+    "Liquidity across all pools is $515.3K [F5], against a market cap of $69.01M [F2]. The biggest pool, SKR / USDC, holds $495.7K [F13].",
+    "The token has 46,386 holders [F6], a GeckoTerminal trust score of 70 [F12], and its oldest pool is 316 days old [F17].",
+    "In the biggest pool, 24h sells (795) were higher than buys (587) [F15][F16], and 24h trading volume was $200.7K [F4]. The price was down 2.41% over 24h in that pool [F14]."
+   ]
+  },
+  {
+   "group": "established",
+   "question": "Is METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta",
+     "symbol": "META",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 19,
+    "matched": 19,
+    "refetched": 15,
+    "stillTrue": 15,
+    "sentBack": 2,
+    "removed": 0
+   },
+   "facts": 19,
+   "ms": 25690,
+   "findings": [
+    "META is rated MEDIUM risk by the code. It has real trading liquidity and a long pool history, but three safety checks came back unknown, the price has fallen sharply, and the top 10 wallets hold a large share [F5][F7][F8][F9][F10][F16][F18]. The data cannot confirm whether the token is safe.",
+    "Liquidity is $1.28M across all pools [F5]. The biggest pool, META / USDC, shows $1.67M [F12]. The two figures differ, and the facts do not explain why [F5][F12].",
+    "Three safety checks are unknown, not cleared: whether the creator can mint new tokens [F8], freeze holders' tokens [F9], or make the token impossible to sell [F10]. Unknown means the tool could not check, so it is not a clean result.",
+    "Holdings are concentrated: the top 10 wallets hold 42.5% [F7], across 6,780 holders [F6]. The code lists this as an amber point [F7].",
+    "The price has been falling: down 12.7% over 7 days [F17], 40.0% over 30 days [F18], and down 50.1% from its 30-day high at the worst point [F19]. Price was nearly flat over 24h at 0.05% [F13].",
+    "In the biggest pool over 24 hours there were 48 buys and 102 sells [F14][F15]. Sells outnumbered buys while the price barely moved [F13]. The GeckoTerminal trust score is 68 out of 100 [F11], and the oldest pool is 478 days old [F16]."
+   ]
+  },
+  {
+   "group": "hot",
+   "question": "Is DcMhZeMs35UjrP3ZcTaup4LHQxhJtrtax9WK4ooTxhnV risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "DcMhZeMs35UjrP3ZcTaup4LHQxhJtrtax9WK4ooTxhnV",
+     "symbol": "Warren",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 11,
+    "matched": 11,
+    "refetched": 14,
+    "stillTrue": 14,
+    "sentBack": 1,
+    "removed": 1
+   },
+   "facts": 16,
+   "ms": 25224,
+   "findings": [
+    "Warren is rated HIGH risk by the code, and the data backs that up: most of the supply sits with a few wallets, liquidity is almost nil, and the pools are brand new [F6][F10][F4][F16]. The data cannot confirm whether holders can sell, since honeypot status is unknown [F9].",
+    "Concentration: the top 10 wallets hold 93.4% of the token [F6], and the creator alone holds 84.8% [F10]. A few sellers could push the price down sharply.",
+    "Age and trust: the oldest pool is 0 days old [F16], and the GeckoTerminal trust score is 22 out of 100 [F11]. Only 27 holders are recorded [F5].",
+    "Volatility: the biggest pool shows a 24h price change of +451.0% [F13], with 47,900 buys and 27,054 sells in 24h [F14][F15].",
+    "Volume: 24h trading volume is reported at $38.20M [F3]. That looks out of line with the tiny liquidity [F4][F12], so the figure may be fake or wash trading and should not be trusted. This is an inference from the data, not a confirmed fact.",
+    "Mitigating facts: the creator cannot mint new tokens [F7] and cannot freeze holders' tokens [F8]. These two points are the only green flags and do not offset the other risks."
+   ]
+  },
+  {
+   "group": "hot",
+   "question": "Is Do4DTT2TU12Um88V7nydvdSqtTsJQPbkQKdoriMqzMff risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "Do4DTT2TU12Um88V7nydvdSqtTsJQPbkQKdoriMqzMff",
+     "symbol": "BUFFETTINU",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 18,
+    "matched": 18,
+    "refetched": 15,
+    "stillTrue": 15,
+    "sentBack": 1,
+    "removed": 0
+   },
+   "facts": 16,
+   "ms": 23885,
+   "findings": [
+    "The top 10 wallets hold 71.6% of supply [F6], and the oldest pool is 0 days old [F16]. The creator cannot mint new tokens or freeze holders' tokens [F7][F8], but the honeypot status is unknown [F9].",
+    "The top 10 wallets hold 71.6% of the supply, and the creator alone holds 38.1%, so a large sale by a few holders could push the price down sharply [F6][F10].",
+    "The oldest pool is 0 days old and GeckoTerminal's trust score is 30 out of 100, so there is little trading history to judge the token by [F16][F11].",
+    "Liquidity in all pools is $111.9K while 24h trading volume is $35.00M [F4][F3]. That gap is unusual and can be a sign of wash trading, but these facts cannot confirm it.",
+    "The biggest pool rose 2079.7% in 24 hours, with 54,270 buys and 25,434 sells [F13][F14][F15]. The sharp move is a warning sign, but the cause is not shown here.",
+    "The creator cannot mint new tokens or freeze holders' tokens [F7][F8], which rules out two common ways to trap holders. The honeypot status is unknown, so it is not confirmed that holders can sell [F9].",
+    "The price is $0.00111, the fully diluted value is $1.11M, and there are 2,948 holders [F1][F2][F5]."
+   ]
+  },
+  {
+   "group": "hot",
+   "question": "Is G5wowzLH7L1T8sJsFKViwi6T3Z9wz3WomGRQrAYyqg67 risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "G5wowzLH7L1T8sJsFKViwi6T3Z9wz3WomGRQrAYyqg67",
+     "symbol": "BUFFETT",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 17,
+    "matched": 17,
+    "refetched": 15,
+    "stillTrue": 15,
+    "sentBack": 1,
+    "removed": 0
+   },
+   "facts": 16,
+   "ms": 23926,
+   "findings": [
+    "The three red flags come from concentration, near-zero liquidity and a pool that is 0 days old [F6][F4][F16], and the data cannot confirm whether the token can be sold [F9].",
+    "Holdings are concentrated: the top 10 wallets hold 98.9% [F6], and the creator holds 97.4% [F10]. Only 28 holders are recorded [F5], so a few sellers could move the price a lot.",
+    "Liquidity is very thin: liquidity across all pools is $0 [F4], and the biggest pool shows $0.000002538 [F12]. A large sale could move the price sharply.",
+    "The token is new: the oldest pool is 0 days old [F16]. The biggest pool fell 99.5% in 24h [F13], and fully diluted value is $47.72 [F2].",
+    "The reported 24h volume is $34.15M [F3], which does not fit with $0 liquidity [F4], so this figure should not be relied on. Trading shows 48,234 buys and 24,638 sells in 24h [F14][F15], but that does not prove the token can be sold.",
+    "Some risks are lower: the creator cannot mint new tokens [F7] or freeze holder balances [F8]. The GeckoTerminal trust score is low at 23 out of 100 [F11]."
+   ]
+  },
+  {
+   "group": "hot",
+   "question": "Is 37tCUjausSSxRTBz6LEoUSZ3syud8HogRsqmPCinJupr risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "37tCUjausSSxRTBz6LEoUSZ3syud8HogRsqmPCinJupr",
+     "symbol": "GOTF",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 15,
+    "matched": 15,
+    "refetched": 14,
+    "stillTrue": 14,
+    "sentBack": 1,
+    "removed": 0
+   },
+   "facts": 16,
+   "ms": 21946,
+   "findings": [
+    "The check rates GOTF as HIGH risk. The top 10 wallets hold 95.5% [F6], the pool has almost no liquidity [F4], and the oldest pool is 0 days old [F16].",
+    "Concentration: the top 10 wallets hold 95.5% [F6], and the creator alone holds 89.7% [F10]. There are only 24 holders [F5], so a few sales could push the price down sharply.",
+    "Liquidity across all pools is extremely small [F4], and the biggest GOTF/SOL pool is also extremely small [F12]. A large sale would move the price a lot, and selling may be hard in practice.",
+    "Volume does not fit the rest of the data: 24h volume is reported at $24.92M [F3], yet liquidity is near zero [F4] and there are only 24 holders [F5]. Sonar notes this pattern can come from wash trading, but the data alone cannot prove it [F3][F4][F5].",
+    "Age and trust: the oldest pool is 0 days old [F16], and the GeckoTerminal trust score is 22 out of 100 [F11]. The 24h price change is 132.9% [F13], with 33,261 buys and 15,082 sells in the biggest pool [F14][F15].",
+    "Two safeguards are off: the creator cannot mint new tokens [F7] and cannot freeze holders' tokens [F8]. These do not reduce the concentration or liquidity risks above."
+   ]
+  },
+  {
+   "group": "hot",
+   "question": "Is 8XkW9md7tHofugCeePme3aqd2EbqcteXWx3fdHotFZsz risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "8XkW9md7tHofugCeePme3aqd2EbqcteXWx3fdHotFZsz",
+     "symbol": "CYBERCAB",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 19,
+    "matched": 19,
+    "refetched": 16,
+    "stillTrue": 16,
+    "sentBack": 1,
+    "removed": 0
+   },
+   "facts": 16,
+   "ms": 22165,
+   "findings": [
+    "The top 10 wallets hold 94.3% [F6]. Liquidity in all pools is only $0.000002032 [F4], and the oldest pool is 0 days old [F16], so a few sales could move the price a lot. The data cannot show whether holders can actually sell [F9].",
+    "The top 10 wallets hold 94.3% of the supply, and the creator alone holds 86.8%, so a few sellers could crash the price [F6][F10].",
+    "Total pool liquidity is $0.000002032, and the biggest pool holds $0.0002819, so a meaningful sale would move the price a lot [F4][F12].",
+    "The oldest pool is 0 days old, and GeckoTerminal gives a trust score of 20 out of 100 [F16][F11].",
+    "The creator cannot mint new tokens and cannot freeze holders' tokens, which lowers some risks [F7][F8].",
+    "The 24h trading volume is reported as $23.68M, which does not fit with such low liquidity, so this figure may be a data error or wash trading [F3][F4]. In the biggest pool, 29,042 buys and 14,209 sells came with a 108.9% 24h price jump [F13][F14][F15].",
+    "The price is $0.0001278 and fully diluted value is $127.8K, with 24 holders [F1][F2][F5]."
+   ]
+  },
+  {
+   "group": "hot",
+   "question": "Is DbUonbD4X4NqgD2F54wFe1SoEz1TZMNEnMjgS8Ej7mpQ risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "DbUonbD4X4NqgD2F54wFe1SoEz1TZMNEnMjgS8Ej7mpQ",
+     "symbol": "Jellykit",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 16,
+    "matched": 16,
+    "refetched": 13,
+    "stillTrue": 13,
+    "sentBack": 3,
+    "removed": 1
+   },
+   "facts": 16,
+   "ms": 21878,
+   "findings": [
+    "The check rates this token HIGH risk. The warning signs include the top 10 wallets holding 94.9% [F6] and the creator holding 88.1% [F10]. The oldest pool is 0 days old [F16].",
+    "The top 10 wallets hold 94.9% of the token, so a few sellers could push the price down sharply [F6].",
+    "The oldest pool is 0 days old, so there is almost no trading history to look at [F16].",
+    "The creator still holds 88.1% of the token [F10], and there are only 24 holders [F5].",
+    "The GeckoTerminal trust score is 22 out of 100 [F11].",
+    "The creator cannot mint new tokens [F7] or freeze holders' tokens [F8], which lowers some risks.",
+    "The data does not agree with itself: 24h volume is reported at $22.06M [F3] even though liquidity is near zero [F4] and there are only 24 holders [F5]. The 24h price change in the biggest pool is +134.9% [F13], with 27,618 buys and 13,297 sells [F14][F15]. This could be a data error or wash trading, so the volume figure should not be trusted on its own."
+   ]
+  },
+  {
+   "group": "hot",
+   "question": "Is GkjQr7DuvUpWo3kJ4RQDPWaULh5iUzf37Hxz3VTkXNmy risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "GkjQr7DuvUpWo3kJ4RQDPWaULh5iUzf37Hxz3VTkXNmy",
+     "symbol": "Obvious",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 8,
+    "matched": 8,
+    "refetched": 10,
+    "stillTrue": 10,
+    "sentBack": 1,
+    "removed": 1
+   },
+   "facts": 16,
+   "ms": 24301,
+   "findings": [
+    "The token is rated HIGH risk by code. Most of the red flags come from concentration, very thin liquidity and a brand-new pool [F6][F4][F16].",
+    "The top 10 wallets hold 94.5% of the supply, so a few sellers could push the price down sharply [F6].",
+    "The oldest pool is 0 days old, so there is no trading history to judge [F16].",
+    "The creator still holds 87.2% of the token [F10], which adds to the concentration concern.",
+    "The GeckoTerminal trust score is 23 out of 100 [F11]. The creator cannot mint new tokens [F7] or freeze holders' tokens [F8], which are the green signals.",
+    "The data looks inconsistent: 24h volume is $21.97M [F3] while there are only 25 holders [F5] and almost no liquidity [F4]. This could mean wash trading or a data error, but the data cannot confirm which."
+   ]
+  },
+  {
+   "group": "hot",
+   "question": "Is 8XyDEmKfNedwRTkNCeZcmskKqoMh577s9z32n55r6V5w risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "8XyDEmKfNedwRTkNCeZcmskKqoMh577s9z32n55r6V5w",
+     "symbol": "MQX",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 13,
+    "matched": 13,
+    "refetched": 13,
+    "stillTrue": 13,
+    "sentBack": 2,
+    "removed": 2
+   },
+   "facts": 16,
+   "ms": 24141,
+   "findings": [
+    "MQX comes out at high risk: The top 10 wallets hold 97.9%. A few sellers could crash the price [F6].",
+    "Concentration is the main concern: the top 10 wallets hold 97.9% of supply [F6], and the creator alone holds 95.2% [F10]. Only 27 holders exist [F5].",
+    "The token is brand new: the oldest pool is 0 days old [F16]. GeckoTerminal gives it a trust score of 20 out of 100 [F11].",
+    "Some safeguards are in place: the creator cannot mint new tokens [F7] and cannot freeze holders' tokens [F8].",
+    "Trading looks volatile: the biggest pool shows a 350.2% price change over 24 hours [F13], with 29,595 buys and 23,124 sells [F14][F15]. Reported 24h volume is $21.90M [F3] against a fully diluted value of $331.1K [F2], a gap that could point to wash trading. This is a possibility only and was not verified."
+   ]
+  },
+  {
+   "group": "hot",
+   "question": "Is Gc3bP61wzDEEU9rKUPin8ELiVveSwoivDS5YjfSTGvGw risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "Gc3bP61wzDEEU9rKUPin8ELiVveSwoivDS5YjfSTGvGw",
+     "symbol": "Claude AI",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 14,
+    "matched": 14,
+    "refetched": 12,
+    "stillTrue": 12,
+    "sentBack": 4,
+    "removed": 2
+   },
+   "facts": 16,
+   "ms": 28617,
+   "findings": [
+    "Liquidity is near zero [F4], the oldest pool is 0 days old [F16], and the top 10 wallets hold 94.9% [F6].",
+    "The top 10 wallets hold 94.9% and the creator holds 87.9%, so a few sellers could crash the price [F6][F10].",
+    "The oldest pool is 0 days old, so the token is brand new [F16]. The trust score is 23 of 100 [F11].",
+    "The creator cannot mint new tokens [F7] or freeze holders' tokens [F8].",
+    "The token has 25 holders [F5]. The price is $0.0001199 and fully diluted value is $119.9K [F1][F2]."
+   ]
+  },
+  {
+   "group": "new",
+   "question": "Is BJQRLQig7v1rDmX7rK1kFzYGABSkUWKEzjqHZ4mZpump risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "BJQRLQig7v1rDmX7rK1kFzYGABSkUWKEzjqHZ4mZpump",
+     "symbol": "DS",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 13,
+    "matched": 13,
+    "refetched": 12,
+    "stillTrue": 12,
+    "sentBack": 1,
+    "removed": 0
+   },
+   "facts": 13,
+   "ms": 18058,
+   "findings": [
+    "Yes, the data points to high risk. The code rated this token HIGH, mainly because liquidity is very low and the oldest pool is brand new [F3][F13].",
+    "Liquidity across all pools is about $2,900, so a modest sell could move the price a lot [F3]. The biggest pool holds about $2,901 [F9].",
+    "The oldest pool is 0 days old, so there is no trading history to judge [F13].",
+    "24-hour trading volume is only $86 [F2]. In the biggest pool, the price rose 81.2% in 24 hours [F10], with 15 buys and 13 sells [F11][F12], which is a thin and volatile market.",
+    "Some protections are in place: the creator can't mint new tokens [F4], can't freeze holders' tokens [F5], and holds 0.00% of supply [F7].",
+    "The trust score is 40 out of 100 [F8], and honeypot status is unknown, so it's unclear whether holders can sell [F6]."
+   ]
+  },
+  {
+   "group": "hot",
+   "question": "Is HCKWB2MAhNbfeafDSnxiKzfUP9CmBawnyXJ67hbodF5e risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "HCKWB2MAhNbfeafDSnxiKzfUP9CmBawnyXJ67hbodF5e",
+     "symbol": "FLASET",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 10,
+    "matched": 10,
+    "refetched": 11,
+    "stillTrue": 11,
+    "sentBack": 2,
+    "removed": 2
+   },
+   "facts": 16,
+   "ms": 20303,
+   "findings": [
+    "FLASET comes out at high risk: The top 10 wallets hold 96.8%. A few sellers could crash the price [F6].",
+    "Concentration: the top 10 wallets hold 96.8% of supply [F6], and the creator holds 92.6% [F10]. Only 23 holders are recorded [F5], so a few sellers could move the price a lot.",
+    "Age: the oldest pool is 0 days old [F16], so there is little trading history to judge.",
+    "Volume: 24h trading volume is $18.98M [F3], which is very large next to such thin liquidity [F4]. The data cannot show whether this volume is real demand, so it should be read with caution.",
+    "Controls: the creator cannot mint new tokens [F7] or freeze holders' tokens [F8]. The GeckoTerminal trust score is 20 out of 100 [F11]. The price rose 207.8% in 24h in the biggest pool [F13]."
+   ]
+  },
+  {
+   "group": "new",
+   "question": "Is EW2tHgdKfmTNbVmdGpvYGKCtqRJmXCdciocFo7EJpump risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "EW2tHgdKfmTNbVmdGpvYGKCtqRJmXCdciocFo7EJpump",
+     "symbol": "JORA",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 9,
+    "matched": 9,
+    "refetched": 11,
+    "stillTrue": 11,
+    "sentBack": 2,
+    "removed": 0
+   },
+   "facts": 13,
+   "ms": 23581,
+   "findings": [
+    "The risk check, run by code, rates this token HIGH. The main reasons are that the oldest pool is 0 days old [F13] and total liquidity is only $1,647.8 [F3]. 24h trading volume is $114.19 [F2].",
+    "Liquidity is very thin: about $1,648 across all pools [F3][F9]. A large sale would move the price a lot, so a fair exit may not be possible.",
+    "The oldest pool is 0 days old, so the token is brand new and has no trading history to judge [F13].",
+    "Activity is minimal: 24h volume is $114 [F2], with one buy and one sell in the biggest pool [F11][F12].",
+    "Some protections are in place: the creator cannot mint new tokens [F4] or freeze holders' tokens [F5], and the creator holds 0.00% of supply [F7].",
+    "The GeckoTerminal trust score is 20 out of 100 [F8]. Honeypot status is unknown [F6], so it cannot be ruled out that the token cannot be sold. The data does not show how the token is spread among holders, so ownership concentration cannot be judged."
+   ]
+  },
+  {
+   "group": "new",
+   "question": "Is 4STHFh9PiZJMt3MnEnnfSNwaaRxdyAp419QSWopZpump risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "4STHFh9PiZJMt3MnEnnfSNwaaRxdyAp419QSWopZpump",
+     "symbol": "LaMisery",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 12,
+    "matched": 12,
+    "refetched": 11,
+    "stillTrue": 11,
+    "sentBack": 2,
+    "removed": 0
+   },
+   "facts": 13,
+   "ms": 24613,
+   "findings": [
+    "Total liquidity is only $586.19 [F3], and the oldest pool is 0 days old [F13]. The honeypot check, which would show whether it can be sold, is unknown [F6].",
+    "Liquidity is very thin: $586.19 across all pools [F3], and the biggest pool (LaMisery / SOL) holds $197.14 [F9]. A sale of a few hundred dollars could move the price a lot.",
+    "The token is very new: the oldest pool is 0 days old [F13].",
+    "The price fell 69.2% in 24 hours in the biggest pool [F10], with 163 buys and 133 sells over the same day [F11][F12].",
+    "Some contract controls look safer: the creator cannot mint new tokens [F4] or freeze holders' tokens [F5], and the creator holds 0.00% [F7].",
+    "The GeckoTerminal trust score is 40 out of 100 [F8]."
+   ]
+  },
+  {
+   "group": "new",
+   "question": "Is 4DhdELuYAvDCdoBxiqQKLPskq8EP9mVsKq3pFWuxpump risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "4DhdELuYAvDCdoBxiqQKLPskq8EP9mVsKq3pFWuxpump",
+     "symbol": "CAT",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 12,
+    "matched": 12,
+    "refetched": 10,
+    "stillTrue": 10,
+    "sentBack": 2,
+    "removed": 0
+   },
+   "facts": 13,
+   "ms": 23454,
+   "findings": [
+    "The code rates CAT HIGH risk. Its checks flagged liquidity of only $2.68 [F3] and an oldest pool that is 0 days old [F13]. Its biggest pool fell 98.4% in 24h [F10].",
+    "Liquidity is extremely thin: $2.68 across all pools [F3], and 24h volume is $1,848.36 [F2]. A small sale could move the price a lot.",
+    "The token is brand new, with its oldest pool 0 days old [F13].",
+    "The biggest pool (CAT / USDC) shows $194.61 of liquidity [F9], which does not match the $2.68 total [F3], so the liquidity figures are unreliable.",
+    "The price dropped 98.4% in 24h in the biggest pool [F10], and the GeckoTerminal trust score is 30 out of 100 [F8].",
+    "Three key safety checks are unknown: whether the creator can mint more tokens [F4], freeze holders' tokens [F5], or whether it is a honeypot that blocks selling [F6]. The creator holds 0.00% [F7], which does not show how the rest of the supply is held."
+   ]
+  },
+  {
+   "group": "new",
+   "question": "Is CMUvwm2NZCT8Rfuz9HxtRBisN3N41B8svkfkkUpEpump risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "CMUvwm2NZCT8Rfuz9HxtRBisN3N41B8svkfkkUpEpump",
+     "symbol": "PUMP",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 10,
+    "matched": 10,
+    "refetched": 11,
+    "stillTrue": 11,
+    "sentBack": 2,
+    "removed": 0
+   },
+   "facts": 13,
+   "ms": 21953,
+   "findings": [
+    "The check rates this token HIGH risk: liquidity is very thin and the oldest pool is brand new [F3][F13]. The data shows a fragile market, but it cannot confirm whether the token can be sold [F6].",
+    "Liquidity across all pools is $2,939 [F3]. A modest sale could move the price a lot [F3].",
+    "The oldest pool is 0 days old [F13], so there is almost no trading history to judge the token by.",
+    "The biggest pool rose 84.2% in 24 hours [F10] on only $474.26 of 24h volume [F2], with 23 buys and 12 sells [F11][F12]. This looks like a thin market that is easy to push around.",
+    "The creator cannot mint new tokens [F4] or freeze holders' tokens [F5]. These are common rug-pull controls, and they are off here, which is a positive sign.",
+    "The creator holds 0.00% [F7], and the GeckoTerminal trust score is 40 out of 100 [F8]. The facts do not cover other holders, so ownership concentration cannot be checked."
+   ]
+  },
+  {
+   "group": "new",
+   "question": "Is 3GpCdQameUhFKzvwHL62LncBe6RCaw2DWUNfwmojwsnW risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "3GpCdQameUhFKzvwHL62LncBe6RCaw2DWUNfwmojwsnW",
+     "symbol": "TERMINUS",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 10,
+    "matched": 10,
+    "refetched": 10,
+    "stillTrue": 10,
+    "sentBack": 2,
+    "removed": 0
+   },
+   "facts": 12,
+   "ms": 23342,
+   "findings": [
+    "Yes, the risk check rates TERMINUS as HIGH risk. Liquidity is very small [F3], the oldest pool is 0 days old [F12], and several safety checks could not be confirmed [F4][F5][F6].",
+    "Liquidity is very thin: $2,113.16 across all pools [F3], and the biggest pool (TERMINUS / SPCXx) holds $3,444.34 [F8]. A large sale could move the price a lot.",
+    "The token has no track record: the oldest pool is 0 days old [F12].",
+    "The biggest pool fell 29.2% in 24 hours [F9], with 19 buys and 20 sells [F10][F11]. The price is unstable.",
+    "Creator minting, freezing and honeypot status are all unknown [F4][F5][F6]. The data cannot confirm whether holders can sell.",
+    "GeckoTerminal gives a trust score of 31 out of 100 [F7]. The risk check flags holder data as missing, so who owns the token cannot be checked."
+   ]
+  },
+  {
+   "group": "new",
+   "question": "Is FaRB5YcWfXXkWdLKszqovn8pRJHjBPo8mzJu1F83pump risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "FaRB5YcWfXXkWdLKszqovn8pRJHjBPo8mzJu1F83pump",
+     "symbol": "${100£",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 13,
+    "matched": 13,
+    "refetched": 13,
+    "stillTrue": 13,
+    "sentBack": 2,
+    "removed": 0
+   },
+   "facts": 13,
+   "ms": 29783,
+   "findings": [
+    "The code rates this token HIGH risk, mainly because liquidity is very thin at $1,909.14 [F3] and the oldest pool is 0 days old [F13]. Its contract controls look favourable [F4][F5], but the honeypot check is unknown [F6], so whether holders can sell is not confirmed.",
+    "The risk level is HIGH, set by code. The two red flags are the thin liquidity of $1,909.14 [F3] and the 0-day-old oldest pool [F13]. A thin pool can move a lot on a single trade, and a new pool has no track record.",
+    "The risk check marks the low trust score as amber. GeckoTerminal gives a trust score of 20 out of 100 [F8]. The honeypot check is unknown [F6], so the data cannot confirm that holders can sell.",
+    "Some contract controls are favourable: the creator cannot mint new tokens [F4], cannot freeze holders' tokens [F5], and holds 0.00% of the supply [F7].",
+    "Trading is small. Volume over 24h is $33.85 [F2], and the biggest pool has 6 buys and 5 sells in the same period [F11][F12]. Its liquidity is $1,502.91 [F9]. The price rose 18.9% over 24h in that pool [F10], which fits a thin market that moves easily, though the data cannot show why.",
+    "The data cannot show who owns the token, because no holder data is available and concentration risk cannot be checked. The token label appears as \"${100£\" [F1], which looks garbled, so verify the mint address on another source before relying on the name."
+   ]
+  },
+  {
+   "group": "new",
+   "question": "Is FqoXa6SPPa6HvehAjyR82JnTH1k9MDDzKM36LCeGpump risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "FqoXa6SPPa6HvehAjyR82JnTH1k9MDDzKM36LCeGpump",
+     "symbol": "s5",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 13,
+    "matched": 13,
+    "refetched": 13,
+    "stillTrue": 13,
+    "sentBack": 1,
+    "removed": 0
+   },
+   "facts": 13,
+   "ms": 19381,
+   "findings": [
+    "Yes, the data points to high risk. The code rated this token HIGH because liquidity is very small and the oldest pool is brand new [F3][F13].",
+    "Liquidity is very small: $829.74 across all pools [F3], almost all in the biggest pool (s5/SOL, $829.84) [F9]. A sizeable sale could move the price a lot.",
+    "The token is brand new: the oldest pool is 0 days old [F13]. The GeckoTerminal trust score is 40 out of 100 [F8].",
+    "The price fell 47.3% in 24 hours in the biggest pool [F10]. Trading is thin: $663.36 volume in 24 hours [F2], with 25 buys and 23 sells in the biggest pool [F11][F12].",
+    "Some safeguards look good. The creator cannot mint new tokens [F4] or freeze holders' tokens [F5], and the creator holds 0.00% [F7].",
+    "Whether the token can be sold is not confirmed, because honeypot status is unknown [F6]. The current price is $0.00000109 [F1]."
+   ]
+  },
+  {
+   "group": "new",
+   "question": "Is 4MPTfpArFH2whgRoCRS6p13JYQv9rimoo88Sz4pepump risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "4MPTfpArFH2whgRoCRS6p13JYQv9rimoo88Sz4pepump",
+     "symbol": "DS",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 17,
+    "matched": 17,
+    "refetched": 12,
+    "stillTrue": 12,
+    "sentBack": 4,
+    "removed": 0
+   },
+   "facts": 13,
+   "ms": 27871,
+   "findings": [
+    "Yes, the data points to high risk. Liquidity is very thin at $231.72 [F3], and the oldest pool is 0 days old [F13]. The biggest pool fell 85.6% in 24 hours [F10].",
+    "Liquidity is tiny: $231.72 across all pools [F3], and $288.98 in the biggest pool (DS / SOL) [F9].",
+    "The token is brand new. The oldest pool is 0 days old [F13].",
+    "The biggest pool fell 85.6% in 24 hours [F10]. Trading is thin, with $107.07 of 24h volume [F2], 16 buys and 22 sells [F11][F12].",
+    "Some safeguards are in place. The creator cannot mint new tokens [F4] or freeze holders' tokens [F5], and the creator holds 0.00% [F7].",
+    "The honeypot check is unknown, so it is not confirmed that the token can be sold [F6]. The GeckoTerminal trust score is 40 out of 100 [F8]. The creator holds 0.00% of the token [F7]."
+   ]
+  },
+  {
+   "group": "new",
+   "question": "Is 7sbqu47UZMag2kW7SzXCR7Bv5FeJpFUi2DVHNj7ypump risky?",
+   "ok": true,
+   "tokens": [
+    {
+     "address": "7sbqu47UZMag2kW7SzXCR7Bv5FeJpFUi2DVHNj7ypump",
+     "symbol": "LIBSOL",
+     "level": "high"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 13,
+    "matched": 13,
+    "refetched": 13,
+    "stillTrue": 13,
+    "sentBack": 4,
+    "removed": 0
+   },
+   "facts": 13,
+   "ms": 26306,
+   "findings": [
+    "The risk check rates the token HIGH risk. The main red flags are thin liquidity of $1,615.79 [F3] and a pool that is 0 days old [F13]. The data shows a fragile and unproven market. Honeypot status is unknown [F6], so it can't be confirmed that holders can sell.",
+    "Liquidity is very thin: $1,615.79 across all pools [F3]. The biggest pool, LIBSOL / SOL, reports $1,622.73 [F9], which is more than the all-pools total, so the pool figures may not be measured the same way. The risk check flags thin liquidity as a red risk, because a large sale could move the price a lot.",
+    "The oldest pool is 0 days old [F13]. The data holds no trading history to judge it by.",
+    "In the biggest pool, the 24h price change is -20.2% [F10], with 106 sells against 85 buys [F11][F12]. 24h trading volume is $4,707.11 [F2].",
+    "GeckoTerminal gives a trust score of 22 out of 100 [F8]. The risk check marks this low score as amber.",
+    "Some protections are in place: the creator cannot mint new tokens [F4] or freeze holders' tokens [F5], and the creator holds 0.00% [F7]. These points lower some risks but do not remove the thin liquidity or the new pool.",
+    "The last price is $0.000002042 [F1]. The risk check has no holder data for this token, so ownership concentration cannot be checked."
+   ]
+  },
+  {
+   "group": "famous",
+   "question": "Is BONK risky to hold?",
+   "ok": true,
+   "realMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "tokens": [
+    {
+     "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "symbol": "Bonk",
+     "level": "medium"
+    },
+    {
+     "address": "GFm8Z2hjez4nBynEFD9h7wApLYTUpL5xjwLdXM4MRKwF",
+     "symbol": "Bonk",
+     "level": "high"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 18,
+    "matched": 18,
+    "refetched": 18,
+    "stillTrue": 18,
+    "sentBack": 3,
+    "removed": 0
+   },
+   "facts": 32,
+   "ms": 32446,
+   "findings": [
+    "The top 10 wallets hold 40.6% of the supply [F7].",
+    "The real BONK has a large market cap of $188.69M [F2], 1,021,336 holders [F6], and $8.52M of 24h trading volume [F4]. Its oldest pool is 1246 days old [F17].",
+    "No one can mint new tokens [F8] or freeze holders' tokens [F9]. The creator holds 0.00% of the supply [F11].",
+    "The top 10 wallets hold 40.6% of the supply [F7]. Total liquidity across pools is $1.42M [F5], but the biggest pool, Bonk / SOL, holds only $214.5K [F13].",
+    "The GeckoTerminal trust score is 62 out of 100 [F12].",
+    "The second token named BONK has 124 holders [F22], one wallet group holds 100.0% of the supply [F23], and total liquidity is $4,118.22 [F21]. Its oldest pool is 0 days old [F32]. Its biggest pool shows $48.66M [F28], which does not match the other figures, so treat that listing with caution."
+   ],
+   "pickedReal": true,
+   "lookalikes": 2
+  },
+  {
+   "group": "famous",
+   "question": "Is JUP risky to hold?",
+   "ok": true,
+   "realMint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "tokens": [
+    {
+     "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+     "symbol": "JUP",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 22,
+    "matched": 22,
+    "refetched": 16,
+    "stillTrue": 16,
+    "sentBack": 0,
+    "removed": 0
+   },
+   "facts": 20,
+   "ms": 23338,
+   "findings": [
+    "The tool rates JUP as MEDIUM risk. The main flag is that the top 10 wallets hold 64.6% [F7], while mint and freeze powers are off [F8][F9] and the creator holds 0.00% [F11].",
+    "Concentration is the main concern: the top 10 wallets hold 64.6% of supply [F7]. The data does not show whether these are team, treasury, staking or exchange wallets, so that needs checking [F7].",
+    "No one can mint new tokens [F8] or freeze holders' tokens [F9], and the creator holds 0.00% [F11].",
+    "Liquidity across all pools is $3.55M [F5], but the largest pool (JUP / SOL) holds $1.63M [F13].",
+    "In the largest pool, 584 buys and 635 sells were recorded in 24h [F15][F16], and price moved -2.84% over the same day [F14].",
+    "The token has 825,215 holders [F6] and a GeckoTerminal trust score of 90 out of 100 [F12]. The oldest pool is 1028 days old [F17].",
+    "Price moved +4.37% over 7 days [F18] and -1.49% over 30 days [F19], with a deepest fall from a high of -24.9% in the last 30 days [F20]."
+   ],
+   "pickedReal": true,
+   "lookalikes": 1
+  },
+  {
+   "group": "famous",
+   "question": "Is WIF risky to hold?",
+   "ok": true,
+   "realMint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+   "tokens": [
+    {
+     "address": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+     "symbol": "$WIF",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 27,
+    "matched": 27,
+    "refetched": 16,
+    "stillTrue": 16,
+    "sentBack": 2,
+    "removed": 0
+   },
+   "facts": 20,
+   "ms": 33508,
+   "findings": [
+    "The code check rates WIF as MEDIUM risk. The top 10 wallets hold 45.3% [F7]. Mint and freeze are off [F8][F9], and liquidity is deep at $2.71M [F5]. Honeypot status is unknown [F10], and the price fell 17.8% over 30 days [F19].",
+    "Concentration is the main flag: the top 10 wallets hold 45.3% [F7], so a few large holders could move the price.",
+    "Rug-style controls look limited: the creator cannot mint new tokens [F8] or freeze holders' tokens [F9], and the creator holds 0.00% [F11].",
+    "Liquidity is deep: $2.71M across all pools [F5], with $4.00M in the biggest pool ($WIF / SOL) [F13].",
+    "Price moves are large: down 17.8% over 30 days [F19] and a deepest fall of 38.8% from a high in the last 30 days [F20], while up 9.84% over 7 days [F18].",
+    "Sell pressure in the biggest pool: 696 sells against 642 buys in 24 hours [F15][F16], though the 24h price change was only 0.28% [F14].",
+    "Trading volume over 24 hours is $238.4K [F4], and the token has 264,881 holders [F6] and a trust score of 84 out of 100 [F12]."
+   ],
+   "pickedReal": true,
+   "lookalikes": 1
+  },
+  {
+   "group": "famous",
+   "question": "Is POPCAT risky to hold?",
+   "ok": true,
+   "realMint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "tokens": [
+    {
+     "address": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+     "symbol": "POPCAT",
+     "level": "medium"
+    },
+    {
+     "address": "6RLhPtPZGED9sdiwCKzhug6rej2tsL69rcPh4JHKK7cY",
+     "symbol": "POPCAT",
+     "level": "high"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 29,
+    "matched": 29,
+    "refetched": 26,
+    "stillTrue": 26,
+    "sentBack": 3,
+    "removed": 0
+   },
+   "facts": 35,
+   "ms": 41930,
+   "findings": [
+    "The risk check rates the main POPCAT token MEDIUM. Its top 10 wallets hold 41.7% [F7], which is the amber flag. A second POPCAT listing is rated HIGH risk by the same check, and its headline liquidity of $211.69M [F28] is far above the total liquidity of $0.4985 [F21], so check which token you would hold.",
+    "Main token (MEDIUM, per the risk check): the top 10 wallets hold 41.7% [F7], so a few sellers could move the price. Minting and freezing by the creator are both off [F8][F9], the creator holds 0.00% [F11], and total pool liquidity is $4.30M [F5]. The GeckoTerminal trust score is 53 out of 100 [F12].",
+    "Trading activity: 24h volume is $109.3K [F4] and there are 137,262 holders [F6]. In the biggest pool, 534 sells against 349 buys over 24h [F15][F16]. The price is $0.02804 [F1] with a market cap of $27.48M [F2].",
+    "Trend: the 30-day price change is -27.6% [F34] and the deepest fall from a 30-day high is -45.2% [F35]. The 7-day change is +8.85% [F33], a recent bounce inside a weaker month.",
+    "Honeypot status is unknown for the main token [F10], so the data cannot confirm that holders can sell.",
+    "Second listing (HIGH, per the risk check): the price is $0.05331 [F18] and fully diluted value is $53.31B [F19], but 24h volume is only $7.12 [F20] and it has 125 holders [F22]. The top 10 wallets hold 100.0% [F23]. Total liquidity is $0.4985 [F21], and the risk check flags it as thin, so a big sale would move the price a lot."
+   ],
+   "pickedReal": true,
+   "lookalikes": 3
+  },
+  {
+   "group": "famous",
+   "question": "Is PYTH risky to hold?",
+   "ok": true,
+   "realMint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+   "tokens": [
+    {
+     "address": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+     "symbol": "PYTH",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 20,
+    "matched": 20,
+    "refetched": 14,
+    "stillTrue": 14,
+    "sentBack": 2,
+    "removed": 0
+   },
+   "facts": 19,
+   "ms": 30357,
+   "findings": [
+    "Mint and freeze controls are both off: the creator can't mint new tokens or freeze holders' tokens [F8][F9]. Liquidity is $681.5K across all pools [F5].",
+    "The top 10 wallets hold 45.6% [F7].",
+    "No one can mint new tokens or freeze holders' tokens [F8][F9].",
+    "Liquidity across all pools is $681.5K [F5], and the largest pool, PYTH / SOL, holds $286.7K [F12]. The oldest pool is 1108 days old [F16].",
+    "The honeypot check (can't sell) returned unknown, so the tool could not confirm that holders can sell [F10]. Treat this check as inconclusive, not as a pass.",
+    "Price is $0.04897 with a market cap of $385.60M [F1][F2]. Over 30 days the price fell 21.9% [F18] and dropped as much as 39.2% from a high [F19]. Over 7 days it moved 0.96% [F17], so the decline was over the month rather than the last week.",
+    "The GeckoTerminal trust score is 73 out of 100 [F11], and 297,538 holders are listed [F6]. These figures don't show whether the holders are independent or how the top wallets will behave."
+   ],
+   "pickedReal": true,
+   "lookalikes": 1
+  },
+  {
+   "group": "famous",
+   "question": "Is JTO risky to hold?",
+   "ok": true,
+   "realMint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+   "tokens": [
+    {
+     "address": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+     "symbol": "JTO",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 22,
+    "matched": 22,
+    "refetched": 16,
+    "stillTrue": 16,
+    "sentBack": 2,
+    "removed": 0
+   },
+   "facts": 20,
+   "ms": 28950,
+   "findings": [
+    "The code risk check rates JTO MEDIUM. The top 10 wallets hold 49.2% [F7]. Minting and freezing are both off [F8][F9]. The pool is about 1,092 days old [F17]. The data shows a token with real trading history and supply concentrated in a few hands, but it cannot show whether holders can always sell [F10].",
+    "Concentration is a main concern: the top 10 wallets hold 49.2% of supply [F7].",
+    "Control features look safe: no one can mint new tokens [F8] and no one can freeze holders' tokens [F9]. The creator holds 0.00% [F11].",
+    "Liquidity is moderate: about $787.9K across all pools [F5], with $654.5K in the biggest pool (JTO / JitoSOL) [F13]. 24h trading volume is $129.9K [F4] against a $126.08M market cap [F2].",
+    "The price has fallen over the past month: -35.3% over 30 days [F19], and a deepest fall of -44.2% from a 30-day high [F20]. Over 7 days it is flat at 0.23% [F18].",
+    "The token has existed for 1092 days, based on its oldest pool [F17]. The GeckoTerminal trust score is 63 out of 100 [F12]. Holder count is 89,477 [F6]."
+   ],
+   "pickedReal": true,
+   "lookalikes": 1
+  },
+  {
+   "group": "famous",
+   "question": "Is ORCA risky to hold?",
+   "ok": true,
+   "realMint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+   "tokens": [
+    {
+     "address": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+     "symbol": "ORCA",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 19,
+    "matched": 19,
+    "refetched": 13,
+    "stillTrue": 13,
+    "sentBack": 2,
+    "removed": 0
+   },
+   "facts": 20,
+   "ms": 28714,
+   "findings": [
+    "The creator can still mint new tokens [F8], and the top 10 wallets hold 62.4% [F7]. Liquidity is deep at $1.52M [F5], and no one can freeze holders' tokens [F9].",
+    "The creator can still mint new tokens, so holders must trust the issuer not to dilute them [F8][F17].",
+    "The top 10 wallets hold 62.4% of supply [F7]. The data does not show who these wallets are, so the concentration risk cannot be judged further [F7].",
+    "No one can freeze holders' tokens [F9], and the creator holds 0.00% of supply [F11].",
+    "Liquidity across all pools is $1.52M [F5], and the biggest pool (ORCA / USDC) holds $641.0K [F13].",
+    "The honeypot check, which tests whether holders can always sell, is unknown [F10], so this cannot be confirmed.",
+    "Over 24 hours the biggest pool had 480 sells against 316 buys [F15][F16]. The price fell from a 30-day high by up to -31.6% [F20] and is -8.89% over 30 days [F19], though it is up 8.12% over 7 days [F18]."
+   ],
+   "pickedReal": true,
+   "lookalikes": 1
+  },
+  {
+   "group": "famous",
+   "question": "Is BOME risky to hold?",
+   "ok": true,
+   "realMint": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+   "tokens": [
+    {
+     "address": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+     "symbol": "BOME",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 19,
+    "matched": 19,
+    "refetched": 15,
+    "stillTrue": 15,
+    "sentBack": 1,
+    "removed": 0
+   },
+   "facts": 20,
+   "ms": 29762,
+   "findings": [
+    "The risk tool, worked out by code, rates BOME MEDIUM. Its one warning flag is concentration: the top 10 wallets hold 69.2% [F7]. Mint and freeze powers are disabled [F8][F9], and liquidity across pools is $5.09M [F5]. Whether holders can sell is unknown [F10].",
+    "Concentration is the main amber flag: the top 10 wallets hold 69.2% [F7]. The data does not show who these wallets are, so it is unclear whether they are exchanges, treasury, or large holders [F7][F11].",
+    "The creator holds 0.00% of the supply [F11], so the top-wallet concentration does not come from the creator's own stake [F11][F7].",
+    "The contract safeguards look good: the creator cannot mint new tokens [F8] and cannot freeze holders' tokens [F9].",
+    "Trading depth looks solid: liquidity is $5.09M across all pools [F5], with $10.11M in the biggest BOME / SOL pool [F13]. The 24h volume is $765.6K [F4]. The token is 993 days old [F17] and has 92,593 holders [F6].",
+    "Price has been weak over the past month: down 12.5% over 30 days [F19], with a fall of 36.9% from its 30-day high [F20]. Over 7 days it is up 9.86% [F18]."
+   ],
+   "pickedReal": true,
+   "lookalikes": 4
+  },
+  {
+   "group": "famous",
+   "question": "Is RAY risky to hold?",
+   "ok": true,
+   "realMint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+   "tokens": [
+    {
+     "address": "FJkTpy5rTZYCAUn3FXDzz9hgJYHYwBsxGm5ee75rAZNC",
+     "symbol": "RAY",
+     "level": "high"
+    },
+    {
+     "address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+     "symbol": "RAY",
+     "level": "medium"
+    }
+   ],
+   "level": "high",
+   "check": {
+    "numbers": 27,
+    "matched": 27,
+    "refetched": 21,
+    "stillTrue": 21,
+    "sentBack": 1,
+    "removed": 0
+   },
+   "facts": 35,
+   "ms": 45749,
+   "findings": [
+    "The main RAY token is rated MEDIUM risk. Its data shows deep liquidity, many holders, and no creator power to mint or freeze tokens [F20][F21][F23][F24], but the top 10 wallets hold 82.8% of supply [F22]. A different token with the same RAY name is rated HIGH risk, so check the contract address first [F4][F6].",
+    "Liquidity and holders look solid: $7.55M across all pools [F20], $5.62M in the biggest RAY / USDC pool [F28], and 214,413 holders [F21]. The oldest pool is 1679 days old [F32]. The trust score is 90 [F27].",
+    "Creator controls look limited: minting is off [F23], freezing is off [F24], and the creator holds 0.00% [F26]. Honeypot status is unknown [F25], so this data cannot confirm that you can sell.",
+    "Concentration is the main risk: the top 10 wallets hold 82.8% [F22]. The data does not say whether these are team, treasury, staking or exchange wallets, so this is unverified. A few large sellers could still move the price.",
+    "Price has been volatile: $1.33 [F16], down 13.0% over 30 days [F34], with a deepest fall of 37.6% from a high in that window [F35]. Over 7 days it is up 0.72% [F33]. In the biggest pool, 1,911 buys and 1,680 sells were recorded in 24 hours [F30][F31].",
+    "A separate token with the same RAY name shows 100.0% held by the top 10 wallets [F6], $46.35 of liquidity [F4], and 22 holders [F5]. It shows $2.07B fully diluted value [F2], while the main token shows $740.36M [F18]."
+   ],
+   "pickedReal": true,
+   "lookalikes": 2
+  },
+  {
+   "group": "famous",
+   "question": "Is MEW risky to hold?",
+   "ok": true,
+   "realMint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+   "tokens": [
+    {
+     "address": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+     "symbol": "MEW",
+     "level": "medium"
+    }
+   ],
+   "level": "medium",
+   "check": {
+    "numbers": 19,
+    "matched": 19,
+    "refetched": 14,
+    "stillTrue": 14,
+    "sentBack": 1,
+    "removed": 0
+   },
+   "facts": 19,
+   "ms": 23212,
+   "findings": [
+    "MEW is rated MEDIUM risk by code. The main concern is that the top 10 wallets hold 77.5% of supply [F7], while the token has deep liquidity and no mint or freeze powers for the creator [F5][F8][F9].",
+    "Concentration is the main amber flag: the top 10 wallets hold 77.5% of supply [F7]. The data does not show who these wallets belong to.",
+    "Liquidity looks deep: $3.53M across all pools [F5], with $6.33M in the MEW / SOL pool [F12]. The oldest pool is 981 days old [F16].",
+    "The creator cannot mint new tokens [F8] or freeze holders' tokens [F9], which removes two common ways to trap holders.",
+    "Price has fallen: down 22.3% over 30 days [F18] and down as much as 36.3% from a 30-day high [F19], though up 4.37% over 7 days [F17].",
+    "Sell pressure in the largest pool: 702 sells against 598 buys in 24h [F15][F14], with the price down 1.13% in 24h [F13].",
+    "Honeypot status is unknown [F10], so it is not confirmed that holders can sell freely. The 24h trading volume is $250.6K [F4]."
+   ],
+   "pickedReal": true,
+   "lookalikes": 3
+  }
+ ]
+}
