@@ -34,6 +34,9 @@ export function SiteFoot() {
           <a href="/proof">Trap test</a>
           <a href="/autopilot">Atlas</a>
           <a href="/connect">Connect</a>
+          <a href="https://youtu.be/R2akBzSYKDU" target="_blank" rel="noreferrer">
+            Demo video
+          </a>
           <a href="https://github.com/oussasz/proof-guard" target="_blank" rel="noreferrer">
             GitHub
           </a>

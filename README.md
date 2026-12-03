@@ -4,7 +4,7 @@
 
 Built for **Long Tail**, the CoinGecko API × Superteam hackathon on Solana (AI Agents track).
 
-**Live: [proofguard.conuron.com](https://proofguard.conuron.com)** · MCP: `https://proofguard.conuron.com/mcp` · [Connect your agent](https://proofguard.conuron.com/connect) · [Proof](https://proofguard.conuron.com/proof) · [Guarded vault](https://proofguard.conuron.com/vault) · [Atlas, live](https://proofguard.conuron.com/autopilot) · [`/api/live`](https://proofguard.conuron.com/api/live)
+**Live: [proofguard.conuron.com](https://proofguard.conuron.com)** · **[Demo video (1:48)](https://youtu.be/R2akBzSYKDU)** · MCP: `https://proofguard.conuron.com/mcp` · [Connect your agent](https://proofguard.conuron.com/connect) · [Proof](https://proofguard.conuron.com/proof) · [Guarded vault](https://proofguard.conuron.com/vault) · [Atlas, live](https://proofguard.conuron.com/autopilot) · [`/api/live`](https://proofguard.conuron.com/api/live)
 
 ![Proof Guard](docs/hero.png)
 
