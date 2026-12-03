@@ -33,7 +33,7 @@ async with MCPServerStreamableHttp(params={"url": "${MCP}"}) as proof_guard:
   return (
     <main className="proof connect">
       <a className="back" href="/">
-        ← Crypto Desk
+        ← Proof Guard
       </a>
       <div className="connect-head">
         <img src="/bots/proof.png" alt="" width={84} height={84} />

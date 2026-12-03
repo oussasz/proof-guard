@@ -60,7 +60,7 @@ export default function ProofPage() {
 
   return (
     <main className="proof">
-      <a className="back" href="/">← Crypto Desk</a>
+      <a className="back" href="/">← Proof Guard</a>
       <Traps />
       <h1 className="second">Answers: {rows.length} tokens, every number checked</h1>
       <p className="lede">
