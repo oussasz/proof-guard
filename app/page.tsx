@@ -125,14 +125,31 @@ export default async function Landing() {
         <section className="pg-section">
           <Reveal className="pg-center">
             <h2 className="pg-title">
-              Atlas trades on its own. <em>Every trade passes the guard first.</em>
+              Example: <em>an agent using it.</em>
             </h2>
-            <p className="pg-lede">Atlas, the oovi team&apos;s trading agent, runs a paper portfolio on live Solana data. Its latest decisions, each checked by Proof Guard.</p>
+            <p className="pg-lede">
+              Atlas is a trading agent made by the oovi team. It isn&apos;t part of Proof Guard: it calls Proof Guard before every trade, like your agent would. This is its live screen, with paper money on real Solana data.
+            </p>
           </Reveal>
-          <AtlasTape equity={ap.equity} start={ap.start} rounds={ap.rounds} curve={ap.curve.map((c) => c.equity)} lastAt={ap.lastRound?.at ?? null} rows={tape} />
-          <a className="pg-link" href="/autopilot">
-            Watch it live →
-          </a>
+          <div className="pg-embed">
+            <div className="pg-embed-bar">
+              <a className="pg-embed-brand" href="https://oovi.conuron.com" target="_blank" rel="noreferrer">
+                <img src="/mark-dark.png" alt="" />
+                <b>oovi</b>
+              </a>
+              <span className="pg-embed-url">Atlas · trading agent · live</span>
+              <span className="pg-embed-tag">example</span>
+            </div>
+            <AtlasTape equity={ap.equity} start={ap.start} rounds={ap.rounds} curve={ap.curve.map((c) => c.equity)} lastAt={ap.lastRound?.at ?? null} rows={tape} />
+          </div>
+          <p className="pg-embed-links">
+            <a className="pg-link" href="/autopilot">
+              Watch Atlas live →
+            </a>
+            <a className="pg-link" href="https://oovi.conuron.com" target="_blank" rel="noreferrer">
+              <img src="/mark-dark.png" alt="" /> Meet oovi →
+            </a>
+          </p>
         </section>
       )}
 
