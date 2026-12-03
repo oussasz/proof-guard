@@ -79,6 +79,28 @@ export function proofGuard(opts: ProofGuardOptions = {}) {
       if (r.decision === "block") throw new ProofGuardBlocked(r);
       return r;
     },
+    /**
+     * A trade from a guarded vault (Squads multisig of your wallet + Proof Guard, 2 of 2): Proof Guard's signed
+     * half if it passes (throws ProofGuardBlocked if not). Sign and send it, then sign and send `vaultExecute(...)`'s transaction.
+     */
+    async vaultSwap(t: GuardTrade & { multisig: string }): Promise<{ transaction: string; index: string; result: GuardResult }> {
+      const res = await fetch(`${base}/api/vault`, {
+        method: "POST",
+        headers: { "content-type": "application/json", ...(opts.apiKey ? { "x-api-key": opts.apiKey } : {}) },
+        body: JSON.stringify({ action: "swap", multisig: t.multisig, inputMint: t.inputMint, outputMint: t.outputMint, amountUsd: t.amountUsd, amount: t.amount, slippageBps: t.slippageBps, symbol: t.symbol }),
+      });
+      const r = await res.json();
+      if (!res.ok) throw new Error(`Proof Guard: ${r.error ?? res.status}`);
+      if (r.decision === "block" || !r.transaction) throw new ProofGuardBlocked(r);
+      return { transaction: r.transaction, index: r.index, result: r };
+    },
+    /** The owner's approve + execute transaction for vault trade `index` (unsigned). */
+    async vaultExecute(multisig: string, owner: string, index: string): Promise<string> {
+      const res = await fetch(`${base}/api/vault`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "execute", multisig, owner, index }) });
+      const r = await res.json();
+      if (!res.ok) throw new Error(`Proof Guard: ${r.error ?? res.status}`);
+      return r.transaction;
+    },
     /** The unsigned swap transaction (base64) for `wallet`, built from the quote Proof Guard checked and simulated on mainnet. Throws if blocked. */
     async swap(t: GuardTrade & { wallet: string }): Promise<{ transaction: string; result: GuardResult }> {
       const r = await call(t, t.wallet);

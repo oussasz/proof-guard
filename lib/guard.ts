@@ -10,7 +10,7 @@
 import { cg, num, pages, paths } from "./coingecko";
 import { Ledger, fmtFact, fmtUsd, tokenFacts, type RawFact } from "./facts";
 import { tokenFlags } from "./flags";
-import { quote as jupQuote, routeOf, type Quote } from "./jupiter";
+import { quote as jupQuote, routeOf, type Quote, type QuoteOptions } from "./jupiter";
 import { BASES, USDC, USDT, WSOL, isAddress, mintDecimals } from "./solana";
 import type { Fact, Flag, Level } from "./types";
 
@@ -191,7 +191,7 @@ export function decide(input: {
   return checks;
 }
 
-export async function guardTrade(intent: Intent, opts: { policy?: Partial<Policy>; signal?: AbortSignal } = {}): Promise<Verdict> {
+export async function guardTrade(intent: Intent, opts: { policy?: Partial<Policy>; signal?: AbortSignal; quote?: QuoteOptions } = {}): Promise<Verdict> {
   const started = Date.now();
   const policy: Policy = { ...DEFAULT_POLICY, ...opts.policy };
   const { signal } = opts;
@@ -212,7 +212,7 @@ export async function guardTrade(intent: Intent, opts: { policy?: Partial<Policy
   if (!(inAmount > 0)) throw new Error("The amount must be more than zero.");
   const slippageBps = Math.round(intent.slippageBps ?? 50);
   const raw = BigInt(Math.floor(inAmount * 10 ** inDec));
-  const q = await jupQuote(inputMint, outputMint, raw, slippageBps, signal);
+  const q = await jupQuote(inputMint, outputMint, raw, slippageBps, signal, opts.quote);
 
   const quotedOut = Number(q.outAmount) / 10 ** outDec;
   const minOut = Number(q.otherAmountThreshold) / 10 ** outDec;

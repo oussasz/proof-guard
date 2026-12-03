@@ -4,6 +4,7 @@
 //   check_token  a token's risk level and flags, worked out by code from CoinGecko data
 //   guard_trade  check a swap: allow, warn or block, every check, and the facts behind each one
 //   guarded_swap the same check, then the unsigned Jupiter transaction, only for a trade that passed
+//   vault_swap / vault_execute  the same, from a guarded vault where Proof Guard is a required co-signer
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
@@ -115,6 +116,39 @@ export function buildServer(opts: { onVerdict?: (v: Verdict) => void } = {}): Mc
         };
       } catch (err) {
         return fail(err, "The swap couldn't be built.");
+      }
+    },
+  );
+
+  server.registerTool(
+    "vault_swap",
+    { title: "Trade from a guarded vault", description: "For a guarded vault (a Squads multisig of your wallet and Proof Guard, 2 of 2): Proof Guard checks the trade and, if it passes, returns its signed half (vault transaction + proposal + its approval) for the owner to sign and send, then call vault_execute. Nothing leaves a guarded vault without Proof Guard's approval.", inputSchema: { multisig: z.string().describe("The guarded vault's multisig address"), ...tradeShape } },
+    async (a) => {
+      try {
+        const { Connection, PublicKey } = await import("@solana/web3.js");
+        const { guardedVaultSwap } = await import("./vault");
+        const conn = new Connection(process.env.SOLANA_RPC_URL || "https://api.mainnet-beta.solana.com", "confirmed");
+        const t = await guardedVaultSwap(conn, new PublicKey(a.multisig), intentOf(a), { policy: policyOf(a) });
+        seen(t.verdict);
+        return { content: [{ type: "text", text: `${describe(t.verdict)}${t.transaction ? `\nProof Guard's signed half, for the owner to sign and send (base64), vault transaction #${t.index}:\n${t.transaction}` : "\nNo transaction was made."}` }], structuredContent: { ...structured(t.verdict), transaction: t.transaction, index: t.index, vault: t.vault } };
+      } catch (err) {
+        return fail(err, "The vault trade couldn't be built.");
+      }
+    },
+  );
+
+  server.registerTool(
+    "vault_execute",
+    { title: "Approve and execute a guarded vault trade", description: "After the owner sent Proof Guard's half of a vault trade: the owner's approve + execute transaction (unsigned, base64).", inputSchema: { multisig: z.string(), owner: z.string(), index: z.string().describe("The vault transaction number from vault_swap") } },
+    async (a) => {
+      try {
+        const { Connection, PublicKey } = await import("@solana/web3.js");
+        const { approveAndExecuteTx } = await import("./vault");
+        const conn = new Connection(process.env.SOLANA_RPC_URL || "https://api.mainnet-beta.solana.com", "confirmed");
+        const tx = await approveAndExecuteTx(conn, new PublicKey(a.multisig), new PublicKey(a.owner), BigInt(a.index));
+        return { content: [{ type: "text", text: `Unsigned approve + execute transaction for ${a.owner} (base64):\n${tx}` }], structuredContent: { transaction: tx } };
+      } catch (err) {
+        return fail(err, "The execute transaction couldn't be built.");
       }
     },
   );

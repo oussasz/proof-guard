@@ -36,6 +36,6 @@ Note: `@solana-agent-kit/plugin-token` 2.0.9's ES-module build fails to import `
 
 The public endpoints are limited per visitor so they stay up for everyone. With a key from the owner, send it as `x-api-key` (or `?key=` on the MCP address, for clients that only take a URL) for 25 times the limits.
 
-## What MCP alone doesn't do
+## A lock, not only advice
 
-With MCP, the model decides to ask Proof Guard. A careful agent always will; a buggy or prompt-injected one might not. That's why the Solana Agent Kit integration wraps the trade function itself, so the model can't skip the check. The next step is enforcement at the wallet: Proof Guard as a required co-signer of the agent's wallet (a 2-of-2 multisig), so no swap can be signed without passing the checks, whatever the agent does.
+With MCP, the model decides to ask Proof Guard; the Solana Agent Kit integration makes the check part of the trade function. For a real lock, keep the agent's funds in a **guarded vault**: a Squads multisig where Proof Guard is a required co-signer (2 of 2, no config authority). Nothing leaves it without Proof Guard's checks, and Proof Guard can never move funds alone. `client.ts` has `vaultSwap` and `vaultExecute`; MCP has `vault_swap` and `vault_execute`. See https://proofguard.conuron.com/vault and `lib/vault.ts`.

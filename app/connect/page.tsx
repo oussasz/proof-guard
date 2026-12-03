@@ -116,6 +116,14 @@ await generateText({
         <CopyBlock code={`claude mcp add proof-guard -- npx tsx --env-file=.env.local mcp/server.ts`} label="After cloning the repo" />
       </section>
 
+      <section>
+        <h2>5 · A lock, not only advice: the guarded vault</h2>
+        <p className="note">
+          Keep the agent&apos;s funds in a Squads multisig where Proof Guard is a required co-signer: nothing leaves without its checks, and it can never move funds alone. MCP tools{" "}
+          <code>vault_swap</code> and <code>vault_execute</code>, or <a href="/vault">try it with your wallet</a>.
+        </p>
+      </section>
+
       <p className="note">
         The public address is limited per visitor so it stays up for everyone. Proof Guard never signs and never holds a key: your wallet signs. Data powered by{" "}
         <a href="https://www.coingecko.com/en/api?utm_source=proof-guard&utm_medium=referral">CoinGecko API</a>. Not financial advice.

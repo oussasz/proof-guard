@@ -1,0 +1,50 @@
+{
+ "at": "2026-12-03T00:56:40.519Z",
+ "runtime": "LiteSVM 1.6.2, Squads v4 program and Jupiter route accounts copied from mainnet",
+ "squadsProgram": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
+ "mainnetSlot": 476777680,
+ "passed": 8,
+ "failed": 0,
+ "rows": [
+  {
+   "name": "1 · guarded vault created",
+   "ok": true,
+   "detail": "multisig DJ6Yxvcj…, vault 6E9EJXxW…, 2 of 2, no config authority"
+  },
+  {
+   "name": "2 · agent alone can't move funds",
+   "ok": true,
+   "detail": "it could propose and approve (true), but Squads refused to execute: Program log: AnchorError thrown in programs/squads_multisig_program/src/instructions/vault_transaction_execute.rs:75. Error Code: InvalidProposalStatus. Error Number: 6008. Error Message: Invalid proposal status.; vault still 2 SOL, attacker 0"
+  },
+  {
+   "name": "3 · agent can't remove Proof Guard",
+   "ok": true,
+   "detail": "config change refused (Program log: AnchorError thrown in programs/squads_multisig_program/src/instructions/config_transaction_execute.rs:87. Error Code: InvalidProposalStatus. Error Number: 6008. Error Message: Invalid proposal status.); direct removal refused (Program log: AnchorError thrown in programs/squads_multisig_program/src/instructions/multisig_config.rs:72. Error Code: Unauthorized. Error Number: 6004. Error Message: Attempted to perform an unauthorized action.)"
+  },
+  {
+   "name": "4 · Proof Guard alone can't move funds",
+   "ok": true,
+   "detail": "proposal created; execute refused: Program log: AnchorError thrown in programs/squads_multisig_program/src/instructions/vault_transaction_execute.rs:62. Error Code: Unauthorized. Error Number: 6004. Error Message: Attempted to perform an unauthorized acti"
+  },
+  {
+   "name": "4b · simulated drain refused (the page's free check)",
+   "ok": true,
+   "detail": "AnchorError thrown in programs/squads_multisig_program/src/instructions/vault_transaction_execute.rs:75. Error Code: InvalidProposalStatus. Error Number: 6008. Error Message: Invalid proposal status."
+  },
+  {
+   "name": "5 · copycat blocked, no transaction",
+   "ok": true,
+   "detail": "Blocked 0.283773 SOL → Bonk: right token, market depth, token risk."
+  },
+  {
+   "name": "6 · tampered transaction rejected",
+   "ok": true,
+   "detail": "changing one byte broke Proof Guard's signature: FailedTransactionMetadata(FailedTransactionMetadata { err: SignatureFailure, meta: TransactionMetadata { signature: 1111111111111111111111111111111111111111111111111111111111111111, logs: [], inner_instructions: [], comp"
+  },
+  {
+   "name": "7 · checked trade goes through",
+   "ok": true,
+   "detail": "vault swapped 0.2515 SOL for 17.706193 USDC on Whirlpool, Proof Guard's checks: allow"
+  }
+ ]
+}

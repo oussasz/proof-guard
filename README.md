@@ -4,7 +4,7 @@
 
 Built for **Long Tail**, the CoinGecko API × Superteam hackathon on Solana (AI Agents track).
 
-**Live: [proofguard.conuron.com](https://proofguard.conuron.com)** · [Autopilot](https://proofguard.conuron.com/autopilot) (running since 2 December 2026) · [Proof: the trap test](https://proofguard.conuron.com/proof) · Blink: `https://proofguard.conuron.com/buy/<mint>`
+**Live: [proofguard.conuron.com](https://proofguard.conuron.com)** · [The guarded vault](https://proofguard.conuron.com/vault) · [Autopilot](https://proofguard.conuron.com/autopilot) (running since 2 December 2026) · [Proof: the trap test](https://proofguard.conuron.com/proof) · Blink: `https://proofguard.conuron.com/buy/<mint>`
 
 Proof Guard belongs to the **Crypto Desk**, a team from [oovi](https://oovi.conuron.com), a desktop app where a team of AI bots works for you. The page looks like the oovi app because it's made by the oovi team; the Crypto Desk is coming to the oovi app as a ready team.
 
@@ -84,9 +84,18 @@ The limits are the owner's rules, set in the page (**Proof Guard rules** in the 
 4. **Autopilot.** Atlas trades on its own, above, with the same guard.
 5. **Sentinel on Telegram.** Sentinel watches a token or wallet every 5 minutes. When liquidity is pulled, the price crashes or minting is switched on, Proof reads it again to be sure and the alert goes to Telegram, with a **Sell through Proof Guard** button that opens the sell Blink.
 
-## What's next: enforcement at the wallet
+## The guarded vault: a lock, not advice
 
-MCP tools are advice the agent chooses to take; the Solana Agent Kit integration already makes the check part of the trade function. The next step is to enforce it at the wallet: Proof Guard as a required co-signer of an agent's wallet (a 2-of-2 multisig), so no swap can be signed without passing the checks, whatever the agent does. Proof Guard would hold one key only, and could never move funds on its own.
+MCP tools are advice an agent chooses to follow. A **guarded vault** makes Proof Guard a required co-signer of the agent's wallet, using Squads v4, the audited multisig program most used on Solana (Proof Guard adds no program of its own):
+
+- the vault is a Squads multisig with two members, the agent's wallet (all permissions) and Proof Guard (initiate + vote, **never execute**), threshold **2 of 2**, **no config authority**;
+- for a trade, Proof Guard runs its checks; if they pass, Proof Guard itself builds the Jupiter swap for the vault, creates the vault transaction and the proposal, and approves it, in one transaction it signs. The agent pays, signs, then approves and executes. It can't change a byte without breaking Proof Guard's signature;
+- a prompt-injected agent, a bug or a stolen agent key can't move anything alone, and can't remove Proof Guard: the Squads program refuses on-chain;
+- Proof Guard can never move funds alone: it can't execute, and one vote is never enough.
+
+**Proven end to end, with no money at stake** (`scripts/vault-proof.ts`, results in [`proof/vault.json`](proof/vault.json)): a full Solana runtime in memory (LiteSVM), the real Squads v4 program loaded from mainnet, and for the swap a real Jupiter route with copies of the mainnet accounts it touches. 8 of 8 pass: the vault is created; the agent alone can't execute its own drain (`InvalidProposalStatus`); it can't remove Proof Guard (`InvalidProposalStatus`, `Unauthorized`); Proof Guard alone can't execute (`Unauthorized`); the page's free mainnet simulation of a drain is refused; a copycat trade is blocked before any transaction exists; one changed byte breaks Proof Guard's signature (`SignatureFailure`); and a checked trade runs from the vault (0.25 SOL → 17.7 USDC on a real Whirlpool route).
+
+Try it at **[/vault](https://proofguard.conuron.com/vault)** with your own wallet on mainnet: create a vault (about 0.01 SOL of rent and fees), fund it, trade from it through Proof Guard, and press "Try to drain my vault" for a free simulation of the attack. Agents use the same over HTTP (`POST /api/vault`) or MCP (`vault_swap`, `vault_execute`). Code: `lib/vault.ts`.
 
 ## Crypto Desk: ask before you trade
 
@@ -165,6 +174,7 @@ Everything in this repository was built from 1 December 2026 onwards: Proof Guar
 ```
 lib/guard.ts                   Proof Guard: reads both sides, the quote, namesakes; decide() makes the call
 lib/swapflow.ts                the only way to a transaction: check, build from that quote, simulate
+lib/vault.ts                   the guarded vault: Proof Guard as a required Squads co-signer; scripts/vault-proof.ts proves it
 lib/trader.ts                  Atlas's trading agent (Claude, tools: find_token, swap)
 lib/autopilot.ts               Autopilot: scan, Atlas's decision, guarded paper fills, follow-up of blocked tokens
 lib/jupiter.ts                 Jupiter quote and swap transaction

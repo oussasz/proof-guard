@@ -334,6 +334,9 @@ export default function Desk({ pictures = {}, ask: first, demos = [], startMode 
           <button className="btn sm mobile-only" onClick={() => setView(view === "autopilot" ? "desk" : "autopilot")}>
             {view === "autopilot" ? "Desk" : "Autopilot"}
           </button>
+          <a className="btn sm wide-only" href="/vault" title="A wallet your agent can't drain: Proof Guard as a required co-signer">
+            Guarded vault
+          </a>
           <a className="btn sm wide-only" href="/connect" title="Use Proof Guard in any AI agent (MCP or HTTP)">
             Use in your agent
           </a>
