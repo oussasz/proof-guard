@@ -58,6 +58,11 @@ export function LiveBoard({ initial }: { initial: Feed }) {
   const [phase, setPhase] = useState(0);
   const [now, setNow] = useState<number | null>(null);
   const known = useRef(new Set(initial.rows.map((r) => r.id)));
+  // once the rows have lit up they stay lit, even after scrolling away and back
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    if (inView) setSeen(true);
+  }, [inView]);
 
   useEffect(() => {
     setNow(Date.now());
@@ -106,7 +111,7 @@ export function LiveBoard({ initial }: { initial: Feed }) {
   const since = feed.since ? new Date(feed.since).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }) : "";
 
   return (
-    <div className={`pg-board ${inView ? "in" : ""}`} ref={ref}>
+    <div className={`pg-board ${seen ? "in" : ""}`} ref={ref}>
       <div className="pg-score">
         <div>
           <small>Trades checked</small>

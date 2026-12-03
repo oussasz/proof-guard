@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-// The old chat demo is retired: the home page's "Try it" box runs the same real check, with no app to learn.
+// The old chat demo is retired: Proof Guard is used from your own agent (see /#use).
 export default function DemoPage() {
-  redirect("/#how");
+  redirect("/#use");
 }

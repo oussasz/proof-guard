@@ -19,11 +19,11 @@ export default function Hero({ verdicts, candles }: { verdicts: Verdict[]; candl
         </h1>
         <p>A guard for AI agents that trade on Solana. Every trade is checked against CoinGecko and a live Jupiter quote before a transaction exists. Fakes, traps and bad prices are stamped void.</p>
         <div className="pg-cta">
-          <a className="pg-btn ink" href="#how">
-            Watch an agent get stopped
-          </a>
-          <a className="pg-btn" href="#use">
+          <a className="pg-btn ink" href="#use">
             Add it to your agent
+          </a>
+          <a className="pg-btn" href="#live">
+            See the live numbers
           </a>
         </div>
       </div>

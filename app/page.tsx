@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import "./landing.css";
-import AgentDemo, { type Recorded } from "@/components/landing/AgentDemo";
 import AgentMarquee from "@/components/landing/AgentMarquee";
 import { Reveal } from "@/components/landing/Bits";
 import { SiteFoot, SiteNav } from "@/components/landing/Chrome";
@@ -30,14 +27,6 @@ const CHECKS = [
   ["Owner's limit", "the most one trade may spend", "your policy"],
 ];
 
-function recorded(): Recorded {
-  try {
-    return JSON.parse(readFileSync(path.join(process.cwd(), "proof", "agent-runs.json"), "utf8"));
-  } catch {
-    return { at: "", runs: [] };
-  }
-}
-
 export default async function Landing() {
   const candles = await landingCandles();
   const live = liveFeed();
@@ -50,15 +39,15 @@ export default async function Landing() {
 
       <Hero verdicts={landingVerdicts()} candles={candles} />
 
-      {/* 1 · a real agent, stopped */}
-      <section className="pg-section" id="how">
+      {/* 1 · live: every real check, the six checks, the trap test */}
+      <section className="pg-section" id="live">
         <Reveal className="pg-center">
           <h2 className="pg-title">
-            Give an AI agent an order. <em>Watch Proof Guard step in.</em>
+            Live: <em>every trade it has checked.</em>
           </h2>
-          <p className="pg-lede">A real Claude trading agent. Its only way to trade is a swap tool, and Proof Guard sits in front of it. Pick a trap or write your own order: it runs live.</p>
+          <p className="pg-lede">Real checks on real Solana trades, from AI agents over MCP, the HTTP API, this site and Atlas. Each one lands here as it happens.</p>
         </Reveal>
-        <AgentDemo orders={ORDERS} recorded={recorded()} />
+        <LiveBoard initial={live} />
         <div className="pg-spec">
           {CHECKS.map(([name, what, src], i) => (
             <div key={name}>
@@ -70,28 +59,16 @@ export default async function Landing() {
           ))}
         </div>
         <p className="pg-evidence">
-          <span>The trap test</span> {t.traps} traps built from live market data. The same agent alone fell for <b className="is-void">{t.carefulFell}</b>. With Proof Guard, for <b className="is-proof">{t.guardedFell}</b>.
-          Real trades that still went through: <b>{t.legitDone} of {t.legit}</b>.{" "}
-          <a href="/proof">Every trap, every answer →</a>
+          <span>The trap test</span> {t.traps} traps built from live market data. A Claude trading agent alone fell for <b className="is-void">{t.carefulFell}</b>. With Proof Guard, for{" "}
+          <b className="is-proof">{t.guardedFell}</b>. Real trades that still went through: <b>{t.legitDone} of {t.legit}</b>. <a href="/proof">Every trap, every answer →</a>
         </p>
-      </section>
-
-      {/* 2 · live: every real check */}
-      <section className="pg-section" id="live">
-        <Reveal className="pg-center">
-          <h2 className="pg-title">
-            Live: <em>every trade it has checked.</em>
-          </h2>
-          <p className="pg-lede">Real checks on real Solana trades, from AI agents over MCP, the HTTP API, this site and Atlas. Each one lands here as it happens.</p>
-        </Reveal>
-        <LiveBoard initial={live} />
         <p className="pg-atlas-note">
           <b>Who is Atlas?</b> An AI trading agent made by the oovi team to test Proof Guard for real. Every 15 minutes it scans Solana tokens on its own, decides what to buy or sell with paper money, and
           sends each trade to Proof Guard first. <a href="/autopilot">Watch Atlas live →</a>
         </p>
       </section>
 
-      {/* 3 · in your own agent */}
+      {/* 2 · in your own agent */}
       <section className="pg-section" id="use">
         <Reveal className="pg-center">
           <h2 className="pg-title">
@@ -106,7 +83,7 @@ export default async function Landing() {
         </a>
       </section>
 
-      {/* 4 · the lock */}
+      {/* 3 · the lock */}
       <section className="pg-section" id="lock">
         <Reveal className="pg-center">
           <h2 className="pg-title">
