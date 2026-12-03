@@ -74,9 +74,10 @@ The limits are the owner's rules, set in the page (**Proof Guard rules** in the 
 ## Five ways in
 
 1. **Trade mode on the page.** Tell Atlas what to buy or sell ("buy $20 of JUP with SOL"). Atlas works out the trade, Proof Guard checks it, and if it passes you get **Sign with my wallet** (Phantom, Solflare or Backpack). At that moment Proof checks the trade again with a fresh quote, builds the transaction from exactly that quote, and simulates it on mainnet before your wallet opens. Nothing is signed by the server.
-2. **MCP server, for any agent.** `mcp/server.ts` gives Claude, Cursor or any MCP agent three tools: `guard_trade` (the verdict with every check and its sources), `guarded_swap` (an unsigned, simulated Jupiter transaction, only for a trade that passed) and `check_token`. It runs on your machine with your own CoinGecko key.
+2. **In any AI agent, by MCP or HTTP.** Proof Guard isn't tied to one app. Any MCP agent (Claude, Cursor, ChatGPT, VS Code, the OpenAI Agents SDK…) adds one address, **`https://proofguard.conuron.com/mcp`**, with nothing to install and no key, and gets four tools: `find_token` (the real mint for a ticker), `check_token`, `guard_trade` (the verdict with every check and its sources) and `guarded_swap` (an unsigned, simulated Jupiter transaction, only for a trade that passed). Agents without MCP (ElizaOS, LangChain, Solana Agent Kit, scripts) `POST` the trade to `https://proofguard.conuron.com/api/guard`. Copy-paste setups for each are on **[/connect](https://proofguard.conuron.com/connect)**. The same tools also run locally with your own keys:
    ```bash
-   claude mcp add proof-guard -- npx tsx --env-file=/path/to/token-desk/.env.local /path/to/token-desk/mcp/server.ts
+   claude mcp add --transport http proof-guard https://proofguard.conuron.com/mcp      # public
+   claude mcp add proof-guard -- npx tsx --env-file=.env.local mcp/server.ts          # local, from this repo
    ```
 3. **A Blink.** `/buy/<mint>` unfolds in Blink clients into "Buy <token> through Proof Guard" with sizes in SOL. Proof checks the trade when you press, and a blocked trade returns the reason instead of a transaction. With `?side=sell`, it sells half or all.
 4. **Autopilot.** Atlas trades on its own, above, with the same guard.
@@ -162,7 +163,8 @@ lib/swapflow.ts                the only way to a transaction: check, build from 
 lib/trader.ts                  Atlas's trading agent (Claude, tools: find_token, swap)
 lib/autopilot.ts               Autopilot: scan, Atlas's decision, guarded paper fills, follow-up of blocked tokens
 lib/jupiter.ts                 Jupiter quote and swap transaction
-mcp/server.ts                  Proof Guard for any agent (MCP)
+lib/mcp-tools.ts               Proof Guard's MCP tools; served at /mcp (app/mcp/route.ts) and locally (mcp/server.ts)
+app/api/guard                  Proof Guard over plain HTTP, for agents without MCP
 app/api/trade, app/api/swap    the page's trade stream and wallet transaction
 app/api/actions/swap/[mint]    the guarded buy/sell Blink
 scripts/trap-set.ts, trap-run.ts   the trap test
@@ -173,7 +175,7 @@ lib/coingecko.ts, lib/facts.ts CoinGecko client; answers -> facts with sources
 components/Desk.tsx            the page, laid out like the oovi app
 ```
 
-The bots: **Atlas** (team leader and trader), **Sherlock** (researcher), **Proof** (checker and guard), **Sentinel** (watcher). Their pictures are in `public/bots/` (`atlas.png`, `sherlock.png`, `proof.png`, `sentinel.png`); replace one to change it.
+The bots: **Proof Guard** (the product: checks every trade and number; its picture is `public/bots/proof.png`), and three oovi bots with oovi faces: **Atlas** (team leader and trader), **Sherlock** (researcher), **Sentinel** (watcher). A square picture at `public/bots/<name>.png` replaces a bot's face.
 
 Not financial advice. Proof Guard checks a trade against data; it can't promise a token won't fall.
 

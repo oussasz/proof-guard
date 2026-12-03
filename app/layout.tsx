@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const nunito = Nunito({ subsets: ["latin"], variable: "--font-sans", display: "swap", weight: ["400", "600", "700", "800", "900"] });
+// Nunito (SIL Open Font License), kept in the repo so a build never depends on downloading it.
+const nunito = localFont({ src: "./fonts/nunito-latin.woff2", weight: "200 1000", variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Proof Guard · Crypto Desk, an oovi team",

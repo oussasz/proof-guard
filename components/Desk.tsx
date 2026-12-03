@@ -308,6 +308,10 @@ export default function Desk({ pictures = {}, ask: first, demos = [], startMode 
           </label>
           <small>Copycats and honeypots are always blocked.</small>
         </details>
+        <a className="agent-card" href="/connect">
+          <b>Proof Guard works in any agent</b>
+          <small>Claude, Cursor, ChatGPT, ElizaOS… one MCP address, nothing to install →</small>
+        </a>
         <div className="in-oovi">
           <strong>Made by the oovi team</strong>
           <p>oovi is a desktop app where a team of AI bots works for you. The Crypto Desk is coming to it as a ready team.</p>
@@ -330,6 +334,9 @@ export default function Desk({ pictures = {}, ask: first, demos = [], startMode 
           <button className="btn sm mobile-only" onClick={() => setView(view === "autopilot" ? "desk" : "autopilot")}>
             {view === "autopilot" ? "Desk" : "Autopilot"}
           </button>
+          <a className="btn sm wide-only" href="/connect" title="Use Proof Guard in any AI agent (MCP or HTTP)">
+            Use in your agent
+          </a>
           <a className="btn sm" href="/proof" title="50 tokens through the whole team, every number checked">
             Proof
           </a>
