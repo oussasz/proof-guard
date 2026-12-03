@@ -118,6 +118,15 @@
 .pg-why b i { font-style: normal; color: var(--void); margin-left: 3px; }
 .pg-why p + p b i { color: var(--muted); }
 
+/* rows already on the board light up in a cascade when it scrolls into view (the counts never move for this) */
+.pg-row.pg-intro { opacity: 0; }
+.pg-row.pg-intro .pg-lamps i, .pg-row.pg-intro .pg-row-stamp { opacity: 0; }
+.pg-board.in .pg-row.pg-intro { animation: pg-fade 0.4s ease-out forwards; animation-delay: calc(var(--i) * 140ms); }
+.pg-board.in .pg-row.pg-intro .pg-lamps i { animation: pg-fade 0.15s ease-out forwards; animation-delay: calc(var(--i) * 140ms + 200ms + var(--k) * 70ms); }
+.pg-board.in .pg-row.pg-intro .pg-row-stamp { animation: pg-slam-in 0.38s cubic-bezier(0.3, 1.6, 0.5, 1) forwards; animation-delay: calc(var(--i) * 140ms + 700ms); }
+@keyframes pg-fade { to { opacity: 1; } }
+@keyframes pg-slam-in { from { opacity: 0; transform: scale(2.2) rotate(-6deg); } to { opacity: 1; transform: none; } }
+
 /* 2 · the scanner */
 .pg-scan { display: grid; grid-template-columns: 300px minmax(0, 1fr); max-width: 1120px; margin: 54px auto 0; text-align: left; overflow: hidden; }
 .pg-orders { display: flex; flex-direction: column; border-right: 1px solid var(--line); }
@@ -252,6 +261,7 @@
   .pg-score b { font-size: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .pg-row.pg-intro, .pg-row.pg-intro .pg-lamps i, .pg-row.pg-intro .pg-row-stamp { opacity: 1; animation: none !important; }
   .pg-reveal { opacity: 1; transform: none; transition: none; }
   .seal.flat img, .pg-live i, .pg-caret, .pg-row.live, .pg-safe svg { animation: none; }
 }

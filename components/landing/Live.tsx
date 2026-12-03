@@ -52,8 +52,9 @@ export function LiveBoard({ initial }: { initial: Feed }) {
   const [ref, inView] = useInView<HTMLDivElement>(0.15);
   const still = useStill();
   const [feed, setFeed] = useState(initial);
-  // the latest few are replayed one by one when the board comes into view; new ones join the queue as they arrive
-  const [queue, setQueue] = useState<string[]>(() => initial.rows.slice(0, 8).map((r) => r.id).reverse());
+  // the counters always show the real totals. Only checks that arrive while the page is open are judged
+  // one by one on screen (and only then counted); the rows already there simply light up when scrolled into view
+  const [queue, setQueue] = useState<string[]>([]);
   const [phase, setPhase] = useState(0);
   const [now, setNow] = useState<number | null>(null);
   const known = useRef(new Set(initial.rows.map((r) => r.id)));
@@ -105,7 +106,7 @@ export function LiveBoard({ initial }: { initial: Feed }) {
   const since = feed.since ? new Date(feed.since).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }) : "";
 
   return (
-    <div className="pg-board" ref={ref}>
+    <div className={`pg-board ${inView ? "in" : ""}`} ref={ref}>
       <div className="pg-score">
         <div>
           <small>Trades checked</small>
@@ -156,7 +157,7 @@ export function LiveBoard({ initial }: { initial: Feed }) {
         <span>Proof Guard</span>
       </div>
       <div className="pg-rows">
-        {shown.map((r) => {
+        {shown.map((r, i) => {
           const live = r.id === cur;
           const p = live ? phase : 7;
           const lit = live ? p : 6;
@@ -164,7 +165,7 @@ export function LiveBoard({ initial }: { initial: Feed }) {
           const verdict = r.decision === "block" ? "void" : "proof";
           const why = r.decision === "block" ? `stopped: ${r.blocked.map((b) => REASON_NAME[b] ?? b).join(", ")}` : r.decision === "warn" ? "passed, with a warning to read" : "passed all checks";
           return (
-            <div key={r.id} className={`pg-row pg-feed-grid ${live ? "live" : ""}`}>
+            <div key={r.id} className={`pg-row pg-feed-grid ${live ? "live" : "pg-intro"}`} style={{ ["--i" as string]: i }}>
               <span className="pg-row-n">
                 {new Date(r.at).toISOString().slice(11, 16)}
                 <small>{ago(r.at, now)}</small>
@@ -180,7 +181,7 @@ export function LiveBoard({ initial }: { initial: Feed }) {
               </div>
               <span className="pg-lamps">
                 {LAMPS.map(([id, label], k) => (
-                  <i key={id} title={label} className={lit > k ? (r.blocked.includes(id) ? "bad" : r.warned?.includes(id) ? "warn" : "ok") : ""} />
+                  <i key={id} title={label} style={{ ["--k" as string]: k }} className={lit > k ? (r.blocked.includes(id) ? "bad" : r.warned?.includes(id) ? "warn" : "ok") : ""} />
                 ))}
               </span>
               <span className={`pg-row-stamp ${stamped ? `is-${verdict}` : ""}`}>{stamped ? (verdict === "void" ? "VOID" : "PROOF") : ""}</span>
