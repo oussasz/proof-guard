@@ -1,7 +1,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
+import "../landing.css";
 import VaultPanel from "@/components/VaultPanel";
+import { SiteFoot, SiteNav } from "@/components/landing/Chrome";
+import { mono, sans } from "@/components/landing/fonts";
 import { guardSigner } from "@/lib/vault";
 
 export const dynamic = "force-dynamic";
@@ -10,7 +13,7 @@ export const metadata: Metadata = {
   description: "Proof Guard as a required co-signer: a Squads multisig where nothing leaves without Proof Guard's checks, and Proof Guard can never move funds alone.",
 };
 
-type Proof = { at: string; runtime: string; squadsProgram: string; mainnetSlot: number; passed: number; failed: number; rows: { name: string; ok: boolean; detail: string }[] };
+type Proof = { passed: number; failed: number };
 
 function proof(): Proof | null {
   try {
@@ -27,74 +30,64 @@ export default function VaultPage() {
   } catch {}
   const p = proof();
   return (
-    <main className="proof connect">
-      <a className="back" href="/">
-        ← Proof Guard
-      </a>
-      <div className="connect-head">
-        <img src="/bots/proof.png" alt="" width={84} height={84} />
-        <div>
-          <h1>A wallet your AI agent can&apos;t drain</h1>
-          <p className="lede">
-            MCP tools are advice an agent chooses to follow. A guarded vault is a lock. Your agent&apos;s funds sit in a Squads multisig with two members, the agent and Proof Guard, and both
-            must sign. Proof Guard signs only trades that pass its checks. A prompt-injected agent, a bug or a stolen agent key can&apos;t move anything alone, can&apos;t remove Proof Guard, and
-            Proof Guard can never move funds alone either.
+    <div className={`pg ${sans.variable} ${mono.variable}`}>
+      <SiteNav />
+      <main className="pg-doc">
+        <header className="pg-doc-head">
+          <h1 className="pg-title">
+            A wallet your AI agent <em>can&apos;t drain.</em>
+          </h1>
+          <p className="pg-lede">
+            Advice can be ignored by a prompt-injected agent, a bug or a stolen key. A guarded vault can&apos;t. The funds sit in a Squads multisig with two members, the agent&apos;s owner and Proof
+            Guard, and both must sign. Proof Guard signs only trades that pass its checks, and can never move funds on its own.
           </p>
-        </div>
-      </div>
+        </header>
 
-      <div className="tiles">
-        <div className="tile">
-          <b>2 of 2</b>
-          <span>you (all permissions) and Proof Guard (vote only, never execute), no config authority</span>
+        <div className="pg-board">
+          <div className="pg-score pg-proof-score">
+            <div>
+              <small>Keys</small>
+              <b>2 of 2</b>
+              <span>you: every permission · Proof Guard: vote only, never execute</span>
+            </div>
+            <div>
+              <small>Program</small>
+              <b>Squads v4</b>
+              <span>the audited multisig most used on Solana; no new program</span>
+            </div>
+            <div>
+              <small>Proven</small>
+              <b>{p ? `${p.passed}/${p.passed + p.failed}` : "–"}</b>
+              <span>
+                attacks and trades on the real program · <a href="/proof">see each one</a>
+              </span>
+            </div>
+          </div>
         </div>
-        <div className="tile">
-          <b>Squads v4</b>
-          <span>the audited multisig program most used on Solana; Proof Guard adds no program of its own</span>
-        </div>
-        <div className="tile">
-          <b>{p ? `${p.passed}/${p.passed + p.failed}` : "–"}</b>
-          <span>attacks and trades proven on the real Squads program and a real Jupiter route</span>
-        </div>
-      </div>
 
-      {p && (
-        <section>
-          <h2>Proven: the real Squads program, a real Jupiter route, no money at stake</h2>
-          <p className="note">
-            {p.runtime}, at mainnet slot {p.mainnetSlot.toLocaleString("en-US")} ({new Date(p.at).toLocaleString("en-GB", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "UTC" })} UTC). Reproduce it:{" "}
-            <code>npx tsx --env-file=.env.local scripts/vault-proof.ts</code>
-          </p>
-          <ul className="checks vault-proof">
-            {p.rows.map((r) => (
-              <li key={r.name} className={r.ok ? "pass" : "block"}>
-                <span className="mark">{r.ok ? "✓" : "✕"}</span>
-                <span>
-                  <b>{r.name.replace(/^\d+ · /, "")}</b> {r.detail.replace(/Program log: /g, "").slice(0, 260)}
-                </span>
-              </li>
-            ))}
-          </ul>
+        <section className="pg-doc-sec">
+          <h2>
+            <span>01</span> Try it with your own wallet, on mainnet
+          </h2>
+          <p>Your wallet signs everything that spends from it. Proof Guard&apos;s key{guard ? ` (${guard.slice(0, 6)}…${guard.slice(-4)})` : ""} holds no funds and can&apos;t execute.</p>
+          <div className="pg-vault-panel">{guard ? <VaultPanel guard={guard} /> : <p className="err">This deployment has no co-signing key.</p>}</div>
         </section>
-      )}
 
-      <section>
-        <h2>Try it with your own wallet, on mainnet</h2>
-        <p className="note">Your wallet signs everything that spends from it. Proof Guard&apos;s key ({guard || "not set"}) holds no funds and can&apos;t execute.</p>
-        {guard ? <VaultPanel guard={guard} /> : <p className="err">This deployment has no co-signing key.</p>}
-      </section>
-
-      <section>
-        <h2>For your agent</h2>
-        <p className="note">
-          The same over HTTP: <code>POST /api/vault</code> with <code>create</code>, <code>swap</code> (Proof Guard&apos;s verdict and its signed half of the trade), <code>execute</code> and{" "}
-          <code>bypass</code>. Code: <code>lib/vault.ts</code> in the{" "}
-          <a href="https://github.com/oussasz/proof-guard" target="_blank" rel="noreferrer">
-            repo
-          </a>
-          .
-        </p>
-      </section>
-    </main>
+        <section className="pg-doc-sec">
+          <h2>
+            <span>02</span> From your agent
+          </h2>
+          <p>
+            MCP tools <code>vault_swap</code> and <code>vault_execute</code>, or over HTTP: <code>POST /api/vault</code> with <code>create</code>, <code>swap</code> (Proof Guard&apos;s verdict and its
+            signed half of the trade), <code>execute</code> and <code>bypass</code>. Code: <code>lib/vault.ts</code> in the{" "}
+            <a href="https://github.com/oussasz/proof-guard" target="_blank" rel="noreferrer">
+              repo
+            </a>
+            .
+          </p>
+        </section>
+      </main>
+      <SiteFoot />
+    </div>
   );
 }

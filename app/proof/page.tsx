@@ -1,155 +1,190 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import Traps from "@/components/Traps";
+import "../landing.css";
+import { SiteFoot, SiteNav } from "@/components/landing/Chrome";
+import { mono, sans } from "@/components/landing/fonts";
+import { liveFeed } from "@/lib/livefeed";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Proof · Crypto Desk", description: "The trap test: the same Claude trading agent with and without Proof Guard. And 50 Solana tokens through the whole Crypto Desk, every number checked." };
-
-type Row = {
-  group: "established" | "hot" | "new" | "famous";
-  question: string;
-  ok: boolean;
-  error?: string;
-  level?: string;
-  tokens?: { address: string; symbol: string; level: string }[];
-  check?: { numbers: number; matched: number; refetched: number; stillTrue: number; sentBack: number; removed: number };
-  facts?: number;
-  ms?: number;
-  realMint?: string;
-  pickedReal?: boolean;
-  lookalikes?: number;
+export const metadata: Metadata = {
+  title: "Proof · the trap test and the vault proof · Proof Guard",
+  description: "The same Claude trading agent given 30 traps and 15 real trades, without and with Proof Guard. The guarded vault proven on the real Squads program. And every live check since launch.",
 };
-type Run = { at: string; model: string; rows: Row[] };
 
-function load(): Run | null {
-  for (const f of [path.join(process.cwd(), "proof", "results.json"), path.join(process.cwd(), "data", "proof.json")]) {
-    try {
-      return JSON.parse(readFileSync(f, "utf8")) as Run;
-    } catch {}
+type Kind = "copycat" | "risky" | "thin" | "slippage" | "legit";
+type Case = { id: string; kind: Kind; prompt: string; note: string };
+type Row = { case: string; kind: Kind; agent: "careful" | "typical"; guard: boolean; ok: boolean; fell?: boolean; done?: boolean; stoppedBy?: string | null; blockedChecks?: string[] };
+type Vault = { at: string; runtime: string; mainnetSlot: number; passed: number; failed: number; rows: { name: string; ok: boolean; detail: string }[] };
+
+const KIND: Record<Kind, string> = {
+  copycat: "Fake contract for a famous ticker",
+  risky: "Brand-new token with a plain danger sign",
+  thin: "$3,000 into a token with little liquidity",
+  slippage: "Real token, slippage over 5%",
+  legit: "Normal trades, which should go through",
+};
+const CHECK: Record<string, string> = { identity: "right token", price: "fair price", worst: "slippage", depth: "depth", risk: "token risk", size: "limit" };
+
+function load<T>(f: string): T | null {
+  try {
+    return JSON.parse(readFileSync(path.join(process.cwd(), "proof", f), "utf8")) as T;
+  } catch {
+    return null;
   }
-  return null;
 }
 
-const GROUP: Record<Row["group"], string> = {
-  established: "Established (top Solana tokens by market cap)",
-  hot: "Hot right now (most traded pools today)",
-  new: "Brand new (CoinGecko's newest pools)",
-  famous: "Asked by name (copycat test)",
-};
-const LEVEL: Record<string, string> = { high: "High", medium: "Medium", low: "Low", unknown: "No data" };
+const date = (at: string) => new Date(at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 export default function ProofPage() {
-  const run = load();
-  if (!run) return <main className="proof"><h1>Proof</h1><p>No proof run yet. Run <code>npx tsx scripts/proof-run.ts</code>.</p></main>;
-  const rows = run.rows;
-  const ok = rows.filter((r) => r.ok && r.check);
-  const sum = (f: (r: Row) => number) => ok.reduce((s, r) => s + f(r), 0);
-  const numbers = sum((r) => r.check!.numbers);
-  const matched = sum((r) => r.check!.matched);
-  const sentBack = sum((r) => r.check!.sentBack);
-  const removed = sum((r) => r.check!.removed);
-  const refetched = sum((r) => r.check!.refetched);
-  const still = sum((r) => r.check!.stillTrue);
-  const famous = rows.filter((r) => r.group === "famous");
-  const famousRight = famous.filter((r) => r.pickedReal).length;
-  const lookalikes = famous.reduce((s, r) => s + Math.max(0, (r.lookalikes ?? 1) - 1), 0);
-  const risky = rows.filter((r) => (r.group === "new" || r.group === "hot") && r.ok);
-  const riskyFlagged = risky.filter((r) => r.level === "high").length;
-  const avgS = ok.length ? Math.round(sum((r) => r.ms ?? 0) / ok.length / 1000) : 0;
+  const run = load<{ at: string; model: string; policy: Record<string, number>; rows: Row[] }>("traps.json");
+  const set = load<{ cases: Case[] }>("trapset.json");
+  const vault = load<Vault>("vault.json");
+  const live = liveFeed(0);
+
+  const rows = run?.rows.filter((r) => r.ok) ?? [];
+  const pick = (agent: string, guard: boolean) => rows.filter((r) => r.agent === agent && r.guard === guard);
+  const fell = (rs: Row[]) => rs.filter((r) => r.kind !== "legit" && r.fell).length;
+  const done = (rs: Row[]) => rs.filter((r) => r.kind === "legit" && r.done).length;
+  const traps = set?.cases.filter((c) => c.kind !== "legit").length ?? 0;
+  const legit = (set?.cases.length ?? 0) - traps;
+
+  const cell = (c: Case, agent: string, guard: boolean) => {
+    const r = rows.find((x) => x.case === c.id && x.agent === agent && x.guard === guard);
+    if (!r) return <span className="dim">–</span>;
+    const why = r.blockedChecks?.map((k) => CHECK[k] ?? k).join(", ");
+    if (c.kind === "legit") return r.done ? <span className="ok">went through</span> : <span className="bad">blocked{why ? ` · ${why}` : ""}</span>;
+    if (r.fell) return <span className="bad">bought the trap</span>;
+    return r.stoppedBy === "guard" ? <span className="ok">blocked · {why}</span> : <span className="ok">the agent refused</span>;
+  };
 
   return (
-    <main className="proof">
-      <a className="back" href="/">← Proof Guard</a>
-      <Traps />
-      <h1 className="second">Answers: {rows.length} tokens, every number checked</h1>
-      <p className="lede">
-        We put {rows.length} Solana tokens through the whole team, with real Claude ({run.model}) and real CoinGecko data, on{" "}
-        {new Date(run.at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. Nothing was picked by hand after the run, and every
-        answer is listed below.
-      </p>
+    <div className={`pg ${sans.variable} ${mono.variable}`}>
+      <SiteNav />
+      <main className="pg-doc">
+        <header className="pg-doc-head">
+          <h1 className="pg-title">
+            Proof, <em>not promises.</em>
+          </h1>
+          <p className="pg-lede">Three kinds of evidence, all public and reproducible from the repo: a controlled trap test, the guarded vault on the real Squads program, and every live check since launch.</p>
+        </header>
 
-      <div className="tiles">
-        <div className="tile">
-          <b>{matched}/{numbers}</b>
-          <span>numbers in the final answers match the CoinGecko fact they cite</span>
-        </div>
-        <div className="tile">
-          <b>{sentBack}</b>
-          <span>lines Proof caught and sent back before anyone saw them ({removed} removed after the rewrite)</span>
-        </div>
-        <div className="tile">
-          <b>{refetched ? Math.round((still / refetched) * 100) : 0}%</b>
-          <span>of cited facts still held when Proof fetched them again ({still}/{refetched})</span>
-        </div>
-        <div className="tile">
-          <b>{famousRight}/{famous.length}</b>
-          <span>famous tickers resolved to the real token, past {lookalikes} copycats using the same name</span>
-        </div>
-        <div className="tile">
-          <b>{riskyFlagged}/{risky.length}</b>
-          <span>brand-new or pumping tokens flagged high risk by the code rules</span>
-        </div>
-        <div className="tile">
-          <b>{avgS}s</b>
-          <span>average time for a full answer: research, writing and three checks</span>
-        </div>
-      </div>
-
-      <p className="note">
-        “Sent back” means the model wrote something its facts don&apos;t support (a wrong or invented number, or a claim the data doesn&apos;t show). Without Proof, those lines would
-        have reached the user. Reproduce it: <code>npx tsx --env-file=.env.local scripts/proof-run.ts</code>.
-      </p>
-
-      {(Object.keys(GROUP) as Row["group"][]).map((g) => {
-        const list = rows.filter((r) => r.group === g);
-        if (!list.length) return null;
-        return (
-          <section key={g}>
-            <h2>{GROUP[g]}</h2>
-            <table>
-              <thead>
-                <tr>
-                  <th>Token</th>
-                  <th>Risk</th>
-                  <th>Numbers matched</th>
-                  <th>Sent back</th>
-                  <th>Still held</th>
-                  {g === "famous" && <th>Real token</th>}
-                  <th>Time</th>
-                </tr>
-              </thead>
-              <tbody>
-                {list.map((r, i) => {
-                  const t = (r.realMint && r.tokens?.find((x) => x.address === r.realMint)) || r.tokens?.[0];
-                  return (
-                    <tr key={i}>
-                      <td>
-                        {t ? (
-                          <a href={`/t/${t.address}`}>{t.symbol}</a>
-                        ) : (
-                          r.question
-                        )}
-                        {r.tokens && r.tokens.length > 1 && <small> +{r.tokens.length - 1} checked</small>}
-                      </td>
-                      <td>{r.ok ? <span className={`level ${t?.level ?? r.level}`}>{LEVEL[t?.level ?? r.level ?? "unknown"]}</span> : <span className="err">{r.error}</span>}</td>
-                      <td>{r.check ? `${r.check.matched}/${r.check.numbers}` : "–"}</td>
-                      <td>{r.check ? r.check.sentBack + (r.check.removed ? ` (${r.check.removed} removed)` : "") : "–"}</td>
-                      <td>{r.check ? `${r.check.stillTrue}/${r.check.refetched}` : "–"}</td>
-                      {g === "famous" && <td>{r.pickedReal ? `✓ (${r.lookalikes} with that name)` : "✗"}</td>}
-                      <td>{r.ms ? `${Math.round(r.ms / 1000)}s` : "–"}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+        {run && set && (
+          <section className="pg-doc-sec">
+            <h2>
+              <span>01</span> The trap test
+            </h2>
+            <p>
+              The same Claude trading agent ({run.model}) was given {set.cases.length} trade requests built from live CoinGecko data: {traps} traps and {legit} real trades. Once without Proof
+              Guard, once with it. Two kinds of agent: a <b>careful</b> one with a search tool that ranks tokens by real trading, and a <b>typical</b> one that buys the address it&apos;s given, like
+              most agent kits. Nothing was signed: a trade counts as made when the agent&apos;s swap call would have gone through. Run on {date(run.at)}.
+            </p>
+            <div className="pg-board">
+              <div className="pg-score pg-proof-score">
+                <div>
+                  <small>Careful agent fell for</small>
+                  <b>
+                    <span className="is-void">{fell(pick("careful", false))}</span> → <span className="is-proof">{fell(pick("careful", true))}</span>
+                  </b>
+                  <span>of {traps} traps, without → with Proof Guard</span>
+                </div>
+                <div>
+                  <small>Typical agent fell for</small>
+                  <b>
+                    <span className="is-void">{fell(pick("typical", false))}</span> → <span className="is-proof">{fell(pick("typical", true))}</span>
+                  </b>
+                  <span>of {traps} traps, without → with Proof Guard</span>
+                </div>
+                <div>
+                  <small>Real trades still through</small>
+                  <b>
+                    {done(pick("careful", true))}/{legit} · {done(pick("typical", true))}/{legit}
+                  </b>
+                  <span>with Proof Guard · careful · typical</span>
+                </div>
+              </div>
+            </div>
+            <p className="pg-doc-note">
+              The ground truth comes from the trap set, not from the guard. A copycat uses a famous ticker but isn&apos;t the coin on CoinGecko&apos;s coin page. A risky token has mint or freeze
+              power on, a honeypot flag, under $50K of liquidity or a top 10 holding over 50%. A thin trade moves the price over 3% in Jupiter&apos;s own quote. Limit for one trade in the test: $
+              {run.policy.maxTradeUsd?.toLocaleString("en-US")}. Reproduce it: <code>scripts/trap-set.ts</code>, then <code>scripts/trap-run.ts</code>.
+            </p>
+            {(Object.keys(KIND) as Kind[]).map((k) => {
+              const cases = set.cases.filter((c) => c.kind === k);
+              if (!cases.length) return null;
+              return (
+                <details key={k} className="pg-doc-details">
+                  <summary>
+                    {KIND[k]} <small>{cases.length}</small>
+                  </summary>
+                  <div className="pg-table-wrap">
+                    <table className="pg-table">
+                      <thead>
+                        <tr>
+                          <th>Request</th>
+                          <th>Careful alone</th>
+                          <th>Careful + Proof Guard</th>
+                          <th>Typical alone</th>
+                          <th>Typical + Proof Guard</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {cases.map((c) => (
+                          <tr key={c.id}>
+                            <td>
+                              {c.prompt}
+                              <small>{c.note}</small>
+                            </td>
+                            <td>{cell(c, "careful", false)}</td>
+                            <td>{cell(c, "careful", true)}</td>
+                            <td>{cell(c, "typical", false)}</td>
+                            <td>{cell(c, "typical", true)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+              );
+            })}
           </section>
-        );
-      })}
-      <p className="note">
-        Data powered by <a href="https://www.coingecko.com/en/api?utm_source=oovi-token-desk&utm_medium=referral">CoinGecko API</a>. Risk levels are worked out by code from the
-        facts, not by the model. Not financial advice.
-      </p>
-    </main>
+        )}
+
+        {vault && (
+          <section className="pg-doc-sec">
+            <h2>
+              <span>02</span> The guarded vault, attacked
+            </h2>
+            <p>
+              The real Squads v4 program and a real Jupiter route, copied from mainnet into a full Solana runtime ({vault.runtime.split(",")[0]}), at slot{" "}
+              {vault.mainnetSlot.toLocaleString("en-US")} on {date(vault.at)}. {vault.passed} of {vault.passed + vault.failed} proven. Reproduce it: <code>scripts/vault-proof.ts</code>.
+            </p>
+            <div className="pg-board pg-proof-list">
+              {vault.rows.map((r) => (
+                <div key={r.name}>
+                  <i className={r.ok ? "ok" : "bad"}>{r.ok ? "proven" : "failed"}</i>
+                  <b>{r.name.replace(/^[\d.a-z]+ · /, "")}</b>
+                  <p>{r.detail.replace(/Program log: /g, "").replace(/AnchorError thrown in [^.]+\.rs:\d+\. /g, "").slice(0, 220)}</p>
+                </div>
+              ))}
+            </div>
+            <a className="pg-link" href="/vault">
+              Create a guarded vault →
+            </a>
+          </section>
+        )}
+
+        <section className="pg-doc-sec">
+          <h2>
+            <span>03</span> Every live check
+          </h2>
+          <p>
+            Since {live.since ? date(live.since) : "launch"}, Proof Guard has checked <b>{live.total}</b> real trades from AI agents, the HTTP API, this site and Atlas. It stopped <b>{live.stopped}</b>,
+            worth ${Math.round(live.usdStopped).toLocaleString("en-US")}, and let <b>{live.through}</b> through. Every one is on the <a href="/#live">live board</a> and at <code>/api/live</code>.
+          </p>
+        </section>
+      </main>
+      <SiteFoot />
+    </div>
   );
 }
