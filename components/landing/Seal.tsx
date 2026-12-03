@@ -224,7 +224,7 @@ function chip(text: string, sub: string, stamp: "PROOF" | "VOID" | null): THREE.
   return t;
 }
 
-type Flyer = { sprite: THREE.Sprite; v: Verdict; angle: number; z: number; state: "in" | "stamped" | "out"; t: number; stampTex?: THREE.CanvasTexture };
+type Flyer = { sprite: THREE.Sprite; v: Verdict; from: THREE.Vector3; to: THREE.Vector3; out: THREE.Vector3; state: "in" | "stamped" | "out"; t: number };
 
 export default function Seal({ verdicts, candles = [], onVerdict }: { verdicts: Verdict[]; candles?: [number, number, number, number][]; onVerdict?: (v: Verdict) => void }) {
   const host = useRef<HTMLDivElement>(null);
@@ -341,9 +341,25 @@ export default function Seal({ verdicts, candles = [], onVerdict }: { verdicts: 
       const mat = new THREE.SpriteMaterial({ map: chip(v.label, "", null), transparent: true, depthWrite: false });
       const s = new THREE.Sprite(mat);
       s.scale.set(1.75, 0.68, 1);
-      // the upper arc only, so a chip never crosses the headline
-      const angle = -0.35 + Math.random() * (Math.PI + 0.7);
-      flyers.push({ sprite: s, v, angle, z: -60, state: "in", t: 0 });
+      // a chip lands in a free spot OUTSIDE the seal and never crosses the face, the rings or the headline:
+      // on wide screens on the two sides of the seal, on phones above it. It flies in from further out.
+      const spot = () =>
+        camera.aspect < 0.8
+          ? new THREE.Vector3((Math.random() * 2 - 1) * 1.5, 1.05 + 3.95 + Math.random() * 0.95, 0)
+          : (() => {
+              const side = Math.random() < 0.5 ? -1 : 1;
+              const a = Math.random() * 0.85;
+              return new THREE.Vector3(side * Math.cos(a) * 4.7, 1.05 + Math.sin(a) * 3.0, 0);
+            })();
+      const busy = (p: THREE.Vector3) => flyers.some((f) => Math.abs(f.to.x - p.x) < 1.95 && Math.abs(f.to.y - p.y) < 0.8);
+      let to = spot();
+      for (let k = 0; k < 12 && busy(to); k++) to = spot();
+      if (busy(to)) return;
+      const dir = new THREE.Vector3(to.x, to.y - 1.05, 0).normalize();
+      const from = to.clone().addScaledVector(dir, 3.2).setZ(-10);
+      s.position.copy(from);
+      (mat as THREE.SpriteMaterial).opacity = 0;
+      flyers.push({ sprite: s, v, from, to, out: dir, state: "in", t: 0 });
       scene.add(s);
     };
 
@@ -401,7 +417,7 @@ export default function Seal({ verdicts, candles = [], onVerdict }: { verdicts: 
       if (micro) micro.rotation.z = -t * 0.035;
 
       spawnAt -= dt;
-      if (spawnAt <= 0 && flyers.length < 7) {
+      if (spawnAt <= 0 && flyers.length < 5) {
         spawn();
         spawnAt = 1.25;
       }
@@ -409,12 +425,12 @@ export default function Seal({ verdicts, candles = [], onVerdict }: { verdicts: 
         const f = flyers[i];
         const m = f.sprite.material as THREE.SpriteMaterial;
         if (f.state === "in") {
-          f.z += dt * 26;
-          const k = Math.min(1, (f.z + 60) / 60);
-          const rad = 9 - k * (f.v.ok ? 8.2 : 4.6);
-          f.sprite.position.set(Math.cos(f.angle) * rad, 1.05 + Math.sin(f.angle) * rad * 0.62, Math.min(f.z, 0));
-          m.opacity = Math.min(1, k * 2);
-          if (f.z >= 0) {
+          f.t += dt;
+          const k = Math.min(1, f.t / 0.95);
+          const e = 1 - Math.pow(1 - k, 3);
+          f.sprite.position.lerpVectors(f.from, f.to, e);
+          m.opacity = Math.min(1, k * 1.6);
+          if (k >= 1) {
             f.state = "stamped";
             f.t = 0;
             m.map?.dispose();
@@ -433,11 +449,11 @@ export default function Seal({ verdicts, candles = [], onVerdict }: { verdicts: 
           }
         } else {
           f.t += dt;
-          if (f.v.ok) {
-            f.sprite.position.z += dt * 9;
-          } else {
-            f.sprite.position.y -= dt * (2 + f.t * 8);
-            f.sprite.material.rotation += dt * 0.8;
+          // leave outward, away from the face: a pass glides off, a void drops away tilting
+          f.sprite.position.addScaledVector(f.out, dt * (f.v.ok ? 2.4 : 1.4));
+          if (!f.v.ok) {
+            f.sprite.position.y -= dt * (1 + f.t * 5);
+            f.sprite.material.rotation += dt * 0.8 * Math.sign(f.out.x || 1);
           }
           m.opacity = Math.max(0, 1 - f.t / 0.9);
           if (f.t > 0.9) {
