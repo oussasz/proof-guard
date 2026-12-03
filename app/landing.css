@@ -474,6 +474,22 @@
 .pg-vault-panel .verdict.warn { color: #f5b94a; }
 .pg-vault-panel code { font-size: 12px; }
 
+/* the page behind a shared Blink link */
+.pg-token { max-width: 980px; margin: 0 auto; }
+.pg-token-verdict { display: flex; align-items: center; gap: 16px; padding: 20px 24px; font-family: var(--pg-mono), monospace; font-size: 13.5px; }
+.pg-token-verdict b { font-family: var(--pg-sans), sans-serif; font-size: 16px; letter-spacing: 0.12em; padding: 8px 14px; border-radius: 8px; }
+.pg-token-verdict.is-void b { color: var(--void); background: rgba(255, 77, 94, 0.12); border: 1px solid rgba(255, 77, 94, 0.5); }
+.pg-token-verdict.is-proof b { color: var(--proof); background: rgba(20, 241, 149, 0.1); border: 1px solid rgba(20, 241, 149, 0.45); }
+.pg-token .pg-ad-checks { margin-top: 0; }
+.pg-token .pg-ad-checks p { -webkit-line-clamp: unset; display: block; }
+.pg-token-links { margin-top: 30px; }
+.pg-token-err { text-align: center; color: var(--void); }
+/* the not-found page */
+.pg-404 { min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+
+/* pages in the Proof Guard look are dark to the edges, even when the page bounces */
+body:has(.pg) { background: #0b0d10; }
+
 /* footer */
 .pg-cg { display: inline-block; margin-top: 26px; }
 .pg-cg img { height: 34px; width: auto; display: block; }

@@ -18,9 +18,9 @@ const base = (req: Request) => process.env.PUBLIC_URL || new URL(req.url).origin
 function anyAction(origin: string) {
   return {
     type: "action",
-    icon: `${origin}/mark.png`,
-    title: "Crypto Desk: is this Solana token risky?",
-    description: "Paste a token address or ticker. The oovi team reads it on CoinGecko: liquidity, holders, mint and freeze authority, honeypot flag, pool age. Read only, nothing to sign.",
+    icon: `${origin}/bots/proof.png`,
+    title: "Proof Guard: is this Solana token risky?",
+    description: "Paste a token address or ticker. Proof Guard reads it on CoinGecko: liquidity, holders, mint and freeze authority, honeypot flag, pool age. Read only, nothing to sign.",
     label: "Check",
     links: { actions: [checkAnother(origin, "Check")] },
   };

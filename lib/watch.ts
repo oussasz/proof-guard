@@ -150,7 +150,7 @@ async function explain(changes: Change[]): Promise<string | null> {
   const res = await client.messages.parse({
     model: MODEL,
     max_tokens: 2000,
-    system: `You are Atlas, team leader of the Crypto Desk, an oovi team. Sentinel saw a risky change in a Solana token and Proof confirmed it on a second read.
+    system: `You are Atlas, an AI trading agent watching Solana tokens with Proof Guard. Sentinel saw a risky change in a Solana token and Proof confirmed it on a second read.
 Write ONE short sentence telling a holder what this change can mean for them. Cite the facts you use like [F2]. Use only these numbers, written as shown or rounded. No advice to buy or sell.`,
     messages: [{ role: "user", content: `ALERT\n${lines.join("\n")}` }],
     output_config: { format: zodOutputFormat(z.object({ why: z.string() })) },
@@ -172,8 +172,8 @@ function message(w: Watch, a: Alert): string {
     body,
     a.why ? `\n<i>${esc(a.why)}</i>` : "",
     a.test ? "\nThis is a test. Real alerts look like this." : `\n✅ Proof read it twice from CoinGecko (${t1} and ${t2} UTC) before sending.`,
-    `<a href="https://www.geckoterminal.com/solana/tokens/${a.changes[0].token}">See it on CoinGecko</a>${PAGE ? ` · <a href="${PAGE}">Crypto Desk</a>` : ""}`,
-    "\n<i>Sentinel · Crypto Desk, a team from oovi · Data powered by CoinGecko API</i>",
+    `<a href="https://www.geckoterminal.com/solana/tokens/${a.changes[0].token}">See it on CoinGecko</a>${PAGE ? ` · <a href="${PAGE}">Proof Guard</a>` : ""}`,
+    "\n<i>Proof Guard · Data powered by CoinGecko API</i>",
   ]
     .filter(Boolean)
     .join("\n");

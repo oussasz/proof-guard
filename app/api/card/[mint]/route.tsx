@@ -5,14 +5,14 @@ export const runtime = "nodejs";
 export const revalidate = 300;
 
 const TONE = {
-  high: { bg: "#fdecea", ink: "#b3261e" },
-  medium: { bg: "#fff4dc", ink: "#8a5a00" },
-  low: { bg: "#e6f3ea", ink: "#1f7a35" },
-  unknown: { bg: "#f1eee7", ink: "#62615a" },
+  high: { bg: "rgba(255,77,94,0.14)", ink: "#ff4d5e" },
+  medium: { bg: "rgba(245,185,74,0.14)", ink: "#f5b94a" },
+  low: { bg: "rgba(20,241,149,0.12)", ink: "#14f195" },
+  unknown: { bg: "rgba(255,255,255,0.06)", ink: "#a3a7b5" },
 } as const;
-const DOT = { red: "#e5483b", amber: "#f0b43c", green: "#34c76f", grey: "#c9c5b9" } as const;
+const DOT = { red: "#ff4d5e", amber: "#f5b94a", green: "#14f195", grey: "#6b7080" } as const;
 
-/** The risk card as a picture: the Blink's icon and the share image. 800x800, oovi paper. */
+/** The risk card as a picture: the Blink's icon and the share image. 800x800, in the Proof Guard look. */
 export async function GET(req: Request, ctx: { params: Promise<{ mint: string }> }) {
   const { mint } = await ctx.params;
   const origin = new URL(req.url).origin;
@@ -25,17 +25,16 @@ export async function GET(req: Request, ctx: { params: Promise<{ mint: string }>
   const tone = TONE[c.level];
   return new ImageResponse(
     (
-      <div style={{ width: 800, height: 800, display: "flex", flexDirection: "column", background: "#fbfaf7", padding: 56, fontFamily: "sans-serif", color: "#171717" }}>
+      <div style={{ width: 800, height: 800, display: "flex", flexDirection: "column", background: "#0b0d10", padding: 56, fontFamily: "sans-serif", color: "#f4f5f7" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <img src={`${origin}/mark.png`} width={48} height={48} />
-          <div style={{ display: "flex", fontSize: 30, fontWeight: 800 }}>Crypto Desk</div>
-          <div style={{ display: "flex", fontSize: 22, color: "#62615a", marginLeft: 6 }}>a team from oovi</div>
+          <img src={`${origin}/bots/proof.png`} width={52} height={52} />
+          <div style={{ display: "flex", fontSize: 32, fontWeight: 700 }}>Proof Guard</div>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 22, marginTop: 52 }}>
-          {c.image ? <img src={c.image} width={96} height={96} style={{ borderRadius: 48 }} /> : <div style={{ display: "flex", width: 96, height: 96, borderRadius: 48, background: "#f1eee7" }} />}
+          {c.image ? <img src={c.image} width={96} height={96} style={{ borderRadius: 48 }} /> : <div style={{ display: "flex", width: 96, height: 96, borderRadius: 48, background: "#171c24" }} />}
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", fontSize: 54, fontWeight: 800 }}>{c.symbol}</div>
-            <div style={{ display: "flex", fontSize: 26, color: "#62615a" }}>{[c.price, c.liquidity ? `liquidity ${c.liquidity}` : null].filter(Boolean).join(" · ")}</div>
+            <div style={{ display: "flex", fontSize: 26, color: "#a3a7b5" }}>{[c.price, c.liquidity ? `liquidity ${c.liquidity}` : null].filter(Boolean).join(" · ")}</div>
           </div>
         </div>
         <div style={{ display: "flex", marginTop: 34 }}>
@@ -49,11 +48,11 @@ export async function GET(req: Request, ctx: { params: Promise<{ mint: string }>
             </div>
           ))}
         </div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 22, color: "#62615a" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 22, color: "#a3a7b5" }}>
           <div style={{ display: "flex" }}>Flags worked out from CoinGecko data, not by AI</div>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <div style={{ display: "flex" }}>Data powered by</div>
-            <img src={`${origin}/brand/coingecko-api-light.svg`} height={30} width={165} />
+            <img src={`${origin}/brand/coingecko-api-dark.svg`} height={30} width={165} />
           </div>
         </div>
       </div>

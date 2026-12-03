@@ -53,12 +53,12 @@ export async function pollOnce(signal?: AbortSignal) {
     if (start) {
       const w = db.get(start[1]);
       if (!w) {
-        await send(chat, "That watch has ended or doesn't exist. Start a new one on the Crypto Desk page.");
+        await send(chat, "That watch has ended or doesn't exist. Start a new one on the Proof Guard site.");
         continue;
       }
       if (!w.chats.includes(chat)) w.chats.push(chat);
       db.put(w);
-      await send(chat, `👀 <b>Sentinel is watching ${esc(w.label)}.</b>\nI check it every few minutes. When something risky changes, Proof checks it twice and I tell you here.\nSend /stop to stop.\n\n<i>Crypto Desk, a team from oovi · data from CoinGecko</i>`);
+      await send(chat, `👀 <b>Sentinel is watching ${esc(w.label)}.</b>\nI check it every few minutes. When something risky changes, Proof checks it twice and I tell you here.\nSend /stop to stop.\n\n<i>Proof Guard · data from CoinGecko</i>`);
     } else if (/^\/stop/.test(text)) {
       let n = 0;
       for (const w of db.all()) {
@@ -70,7 +70,7 @@ export async function pollOnce(signal?: AbortSignal) {
       }
       await send(chat, n ? `Stopped ${n} watch${n > 1 ? "es" : ""}.` : "Nothing to stop.");
     } else if (/^\/start/.test(text)) {
-      await send(chat, "Hi! Open the Crypto Desk page, check a token or wallet, then press “Watch it” to get alerts here.");
+      await send(chat, "Hi! Check a token with Proof Guard, then press “Watch it” to get alerts here.");
     }
   }
 }

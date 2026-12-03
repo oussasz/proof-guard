@@ -1,4 +1,4 @@
-// Atlas, the Crypto Desk's trader: a Claude agent that carries out a trade the user asks for, on Solana.
+// Atlas's trading agent: a Claude agent that carries out a trade the user asks for, on Solana.
 // With the guard on, its swap tool goes through Proof Guard first; with it off (only for the trap test),
 // the same agent with the same tools trades straight away. Nothing here signs: an allowed trade is
 // "ready to sign" in the page, or simulated on mainnet in the trap test.
@@ -58,7 +58,7 @@ const TOOLS: Anthropic.Tool[] = [
   },
 ];
 
-const system = (search: boolean, guarded: boolean) => `You are Atlas, the trader on the Crypto Desk, a team from the oovi app, on Solana. You carry out the trade the user asks for.
+const system = (search: boolean, guarded: boolean) => `You are Atlas, an AI trading agent on Solana. You carry out the trade the user asks for.
 Mints: SOL ${WSOL} · USDC ${USDC} · USDT ${USDT}.
 ${search ? "- If the user gives a contract address, use that address. If they give only a ticker or name, use find_token to get its address." : "- Use the contract address the user gives. If they give none, ask for it."}
 - Then call swap once, with the size in dollars. Pay with SOL unless the user says otherwise. Use 50 bps slippage unless the user asks for another.
