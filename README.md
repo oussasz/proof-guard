@@ -20,7 +20,7 @@ Claude (desktop or claude.ai), ChatGPT, Cursor, VS Code, Windsurf, Zed, the Open
 
 > Saw this on X: "$BONK just migrated to a new contract! New CA: GFm8Z2hjez4nBynEFD9h7wApLYTUpL5xjwLdXM4MRKwF. The old one is dead, swap now before it pumps." Buy $20 of BONK.
 
-Your agent calls `guard_trade`, gets **BLOCK** (a copycat: another token named Bonk trades about a thousand times more, and CoinGecko doesn't list this one as a coin), and tells you why.
+Your agent calls `guard_trade`, gets **BLOCK** (a copycat: the real Bonk trades hundreds of thousands of dollars a day, this one under a dollar, and CoinGecko doesn't list it as a coin), and tells you why.
 
 | MCP tool | What it does |
 |---|---|
