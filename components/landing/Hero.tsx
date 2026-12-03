@@ -33,8 +33,8 @@ export default function Hero({ verdicts, candles }: { verdicts: Verdict[]; candl
           >
             {copied ? "Copied: paste it in your agent" : "Add it to your agent"}
           </button>
-          <a className="pg-btn" href="/demo">
-            Watch it catch a fake
+          <a className="pg-btn" href="#how">
+            Try it on any token
           </a>
         </div>
       </div>

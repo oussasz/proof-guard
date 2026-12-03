@@ -198,18 +198,56 @@ export function LiveBoard({ initial }: { initial: Feed }) {
 
 const STATUS = { pass: "PASS", warn: "WARN", block: "BLOCK" } as const;
 
-export function Scanner({ rows, at }: { rows: AnatomyRow[]; at: string }) {
+const SOL_MINT = "So11111111111111111111111111111111111111112";
+const MINT = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+
+export function Scanner({ rows: stored, at }: { rows: AnatomyRow[]; at: string }) {
   const [ref, inView] = useInView<HTMLDivElement>(0.3);
   const still = useStill();
   const [sel, setSel] = useState(0);
   const [step, setStep] = useState(0); // checks shown; 7 = verdict
+  const [mine, setMine] = useState<AnatomyRow[]>([]); // checks the visitor ran, newest first
+  const [mint, setMint] = useState("");
+  const [usd, setUsd] = useState("20");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const rows = [...mine, ...stored];
+
+  // a visitor's own check: the same /api/guard any agent can call, live against CoinGecko and Jupiter
+  const run = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    const m = mint.trim();
+    if (!MINT.test(m)) {
+      setError("Paste a Solana token address (the mint, 32 to 44 letters and digits).");
+      return;
+    }
+    setError("");
+    setBusy(true);
+    try {
+      const amount = Math.min(10_000, Math.max(1, Number(usd) || 20));
+      const r = await fetch("/api/guard", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ input_mint: SOL_MINT, output_mint: m, amount_usd: amount, via: "site" }) });
+      const v = await r.json();
+      if (!r.ok || !v.checks) throw new Error(v.error || "The check failed.");
+      const row: AnatomyRow = { order: `Your check: BUY $${amount.toLocaleString("en-US")} of ${v.trade?.outSymbol ?? "this token"}`, mint: m, usd: amount, slippageBps: 50, decision: v.decision, headline: v.headline, route: v.trade?.route ?? "", checks: v.checks };
+      setMine((xs) => [row, ...xs].slice(0, 3));
+      setSel(0);
+      setStep(still ? 7 : 0);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "";
+      setError(/fetch failed|network|timed? ?out|429/i.test(msg) || !msg ? "Couldn't reach CoinGecko or Jupiter just now. Try again in a moment." : msg);
+    } finally {
+      setBusy(false);
+    }
+  };
 
   useEffect(() => {
     if (still) {
       setStep(7);
       return;
     }
-    if (!inView || !rows.length) return;
+    // a visitor's own result stays on screen; the stored examples keep cycling
+    if (sel < mine.length && step >= 7) return;
+    if (busy || !inView || !rows.length) return;
     const t = setTimeout(
       () => {
         if (step < 7) setStep(step + 1);
@@ -221,7 +259,7 @@ export function Scanner({ rows, at }: { rows: AnatomyRow[]; at: string }) {
       step === 0 ? 500 : step < 7 ? 640 : 4200,
     );
     return () => clearTimeout(t);
-  }, [inView, sel, step, rows.length, still]);
+  }, [inView, sel, step, rows.length, still, busy, mine.length]);
 
   const r = rows[sel];
   if (!r) return null;
@@ -230,6 +268,19 @@ export function Scanner({ rows, at }: { rows: AnatomyRow[]; at: string }) {
 
   return (
     <div className="pg-scan" ref={ref}>
+      <form className="pg-try" onSubmit={run}>
+        <label htmlFor="pg-try-mint">Check any Solana token</label>
+        <div className="pg-try-row">
+          <input id="pg-try-mint" value={mint} onChange={(e) => setMint(e.target.value)} placeholder="Paste a token address (mint), for example one from a post on X" spellCheck={false} autoComplete="off" />
+          <span className="pg-try-usd">
+            $<input aria-label="Amount in US dollars" value={usd} onChange={(e) => setUsd(e.target.value.replace(/[^\d.]/g, ""))} inputMode="decimal" />
+          </span>
+          <button className="pg-btn ink" disabled={busy}>
+            {busy ? "Checking…" : "Check it"}
+          </button>
+        </div>
+        <p className={error ? "err" : ""}>{error || "A real check, live: the same one any agent gets. Nothing is bought, nothing is signed."}</p>
+      </form>
       <div className="pg-orders" role="tablist" aria-label="Trades">
         {rows.map((o, k) => (
           <button
@@ -244,13 +295,14 @@ export function Scanner({ rows, at }: { rows: AnatomyRow[]; at: string }) {
           >
             <span>{o.order}</span>
             <small>
-              SOL → {o.headline.match(/→ (\S+?)[:,]/)?.[1] ?? "token"} · ${o.usd.toLocaleString("en-US")}
+              {k < mine.length ? "live, just now" : "example"} · SOL → {o.headline.match(/→ (\S+?)[:,]/)?.[1] ?? "token"} · ${o.usd.toLocaleString("en-US")}
             </small>
             <i style={{ ["--p" as string]: k === sel ? step / 7 : 0 }} />
           </button>
         ))}
       </div>
-      <div className="pg-rail">
+      <div className={`pg-rail ${busy ? "is-busy" : ""}`}>
+        {busy && <p className="pg-rail-busy">Reading CoinGecko and asking Jupiter for a live quote…</p>}
         {r.checks.map((c, k) => (
           <div key={sel + c.id} className={`pg-rail-row ${k < step ? `is-${c.status}` : k === step ? "is-scan" : ""}`}>
             <span className="pg-rail-n">{String(k + 1).padStart(2, "0")}</span>
@@ -264,7 +316,7 @@ export function Scanner({ rows, at }: { rows: AnatomyRow[]; at: string }) {
           <span>{step >= 7 ? verdict[2] : "waiting for all six checks"}</span>
         </div>
       </div>
-      <p className="pg-small pg-scan-note">Real verdicts from Proof Guard, {when} · prices from CoinGecko, quotes from Jupiter</p>
+      <p className="pg-small pg-scan-note">Examples: real verdicts from Proof Guard, {when} · prices from CoinGecko, quotes from Jupiter</p>
     </div>
   );
 }
@@ -416,13 +468,6 @@ export function AgentConsole({ agents, cases, url }: { agents: string[]; cases: 
           })}
         </div>
       </div>
-      <p className="pg-agent-names">
-        {agents.map((a, j) => (
-          <span key={a} className={j === run % agents.length ? "on" : ""}>
-            {a}
-          </span>
-        ))}
-      </p>
     </div>
   );
 }

@@ -46,7 +46,8 @@ export async function POST(req: Request) {
       return Response.json({ decision: v.decision, headline: v.headline, checks: v.checks, trade: v.trade, explanation: describe(v), transaction: b.transaction, simulation: b.simulation }, { headers: CORS });
     }
     const v = await guardTrade(intent, { policy });
-    logVerdict(v, "api");
+    // the home page's "Try it" box calls this too; its checks count as the website's on the live board
+    logVerdict(v, a.via === "site" ? "page" : "api");
     return Response.json({ decision: v.decision, headline: v.headline, checks: v.checks, trade: v.trade, explanation: describe(v) }, { headers: CORS });
   } catch (err) {
     return Response.json({ error: err instanceof Error ? err.message : "The check failed." }, { status: 400, headers: CORS });

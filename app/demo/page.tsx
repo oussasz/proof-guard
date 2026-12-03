@@ -1,12 +1,6 @@
-import type { Metadata } from "next";
-import Desk from "@/components/Desk";
-import { demos } from "@/lib/demos";
-import { pictures } from "@/lib/pictures";
+import { redirect } from "next/navigation";
 
-export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Try Proof Guard · live demo", description: "Ask a trading agent to buy, and watch Proof Guard check the trade against CoinGecko before anything is signed." };
-
-export default async function DemoPage({ searchParams }: { searchParams: Promise<{ mode?: string }> }) {
-  const { mode } = await searchParams;
-  return <Desk pictures={pictures()} demos={demos()} startMode={mode === "ask" ? "ask" : "trade"} />;
+// The old chat demo is retired: the home page's "Try it" box runs the same real check, with no app to learn.
+export default function DemoPage() {
+  redirect("/#how");
 }

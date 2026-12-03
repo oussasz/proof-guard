@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./landing.css";
 import { CopyLine, Reveal } from "@/components/landing/Bits";
+import AgentMarquee from "@/components/landing/AgentMarquee";
 import Hero from "@/components/landing/Hero";
 import { AgentConsole, LiveBoard, Scanner, VaultReplay } from "@/components/landing/Live";
 import { mono, sans } from "@/components/landing/fonts";
@@ -52,9 +53,13 @@ export default async function Landing() {
           <h2 className="pg-title">
             Live: <em>every trade it has checked.</em>
           </h2>
-          <p className="pg-lede">Real checks on real Solana trades, from Atlas, MCP agents, the HTTP API and this site. Each one lands here as it happens.</p>
+          <p className="pg-lede">Real checks on real Solana trades, from AI agents over MCP, the HTTP API, this site and Atlas. Each one lands here as it happens.</p>
         </Reveal>
         <LiveBoard initial={live} />
+        <p className="pg-atlas-note">
+          <b>Who is Atlas?</b> An AI trading agent made by the oovi team to test Proof Guard for real. Every 15 minutes it scans Solana tokens on its own, decides what to buy or sell with paper money, and sends each trade to Proof
+          Guard first. Its checks show up on this board like anyone else&apos;s.
+        </p>
         <p className="pg-embed-links">
           <a className="pg-link" href="/autopilot">
             Watch Atlas live →
@@ -69,9 +74,9 @@ export default async function Landing() {
       <section className="pg-section" id="how">
         <Reveal className="pg-center">
           <h2 className="pg-title">
-            Six checks, <em>before a transaction exists.</em>
+            Try it. <em>Six checks, before a transaction exists.</em>
           </h2>
-          <p className="pg-lede">Pick a trade and watch it scanned. Every number comes from CoinGecko and a live Jupiter quote. One failed check and the transaction is never built.</p>
+          <p className="pg-lede">Paste any Solana token, or watch the examples. Proof Guard checks the trade live against CoinGecko and a Jupiter quote, exactly as it does for an agent. One failed check and the transaction is never built.</p>
         </Reveal>
         <Scanner rows={scan.rows} at={scan.at} />
       </section>
@@ -100,6 +105,7 @@ export default async function Landing() {
           <p className="pg-lede">Add the address to any MCP agent. Nothing to install. This is what your agent sees.</p>
         </Reveal>
         <AgentConsole agents={AGENTS} cases={scan.rows} url={MCP} />
+        <AgentMarquee />
         <CopyLine text={MCP} />
         <br />
         <a className="pg-link" href="/connect">
@@ -114,7 +120,6 @@ export default async function Landing() {
             Proof Guard
           </span>
           <nav>
-            <a href="/demo">Demo</a>
             <a href="/vault">Vault</a>
             <a href="/proof">Proof</a>
             <a href="/autopilot">Autopilot</a>
