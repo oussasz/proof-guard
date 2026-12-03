@@ -475,6 +475,8 @@
 .pg-vault-panel code { font-size: 12px; }
 
 /* footer */
+.pg-cg { display: inline-block; margin-top: 26px; }
+.pg-cg img { height: 34px; width: auto; display: block; }
 .pg-foot { padding: 110px 20px 50px; text-align: center; }
 .pg-foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; max-width: 1100px; margin: 0 auto; padding-top: 30px; border-top: 1px solid var(--line); }
 .pg-foot-row nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; color: var(--muted); }

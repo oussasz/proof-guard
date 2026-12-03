@@ -39,6 +39,9 @@ export function SiteFoot() {
           </a>
         </nav>
       </div>
+      <a className="pg-cg" href="https://www.coingecko.com/en/api?utm_source=proof-guard&utm_medium=referral" target="_blank" rel="noreferrer">
+        <img src="/brand/coingecko-api-dark.svg" alt="Data powered by CoinGecko API" />
+      </a>
       <p className="pg-small">
         Made by the team behind <a href="https://oovi.conuron.com" target="_blank" rel="noreferrer">oovi</a> · Data powered by{" "}
         <a href="https://www.coingecko.com/en/api?utm_source=proof-guard&utm_medium=referral" target="_blank" rel="noreferrer">

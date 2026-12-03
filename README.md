@@ -72,7 +72,6 @@ The model alone spots some fake contracts. It never refused a risky new token, a
 
 **The test caught a mistake in the guard.** In the first run Proof Guard blocked a real trade, GOAT, because another token named GOAT traded more. That token is a separate project CoinGecko lists as a coin, so it isn't a copycat. Now a listed coin gets a warning, not a block. The numbers above are from the second run, on this code.
 
-![Proof](docs/proof.png)
 
 ### The guarded vault, attacked
 
@@ -80,7 +79,6 @@ MCP tools are advice a hijacked agent can ignore. A **guarded vault** is a lock:
 
 Proven end to end with no money at stake (`scripts/vault-proof.ts`, [`proof/vault.json`](proof/vault.json)): LiteSVM, the real Squads v4 program loaded from mainnet, and a real Jupiter route with copies of the mainnet accounts it touches. **8 of 8**: the vault is created; the agent alone can't execute a drain (`InvalidProposalStatus`); it can't remove Proof Guard (`InvalidProposalStatus`, `Unauthorized`); Proof Guard alone can't execute (`Unauthorized`); a simulated drain is refused; a copycat trade is blocked before any transaction exists; one changed byte breaks Proof Guard's signature (`SignatureFailure`); a checked trade runs from the vault (0.25 SOL → 17.7 USDC on a real Whirlpool route). Try it on mainnet with your own wallet at **[/vault](https://proofguard.conuron.com/vault)**.
 
-![The guarded vault](docs/vault.png)
 
 ### Every live check
 
