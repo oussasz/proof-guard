@@ -1,12 +1,6 @@
 import localFont from "next/font/local";
 
-// Stored in the repo (SIL Open Font License) so a build never depends on downloading them.
-export const serif = localFont({
-  src: [
-    { path: "../../app/fonts/instrument-serif.woff2", style: "normal", weight: "400" },
-    { path: "../../app/fonts/instrument-serif-italic.woff2", style: "italic", weight: "400" },
-  ],
-  variable: "--pg-serif",
-  display: "swap",
-});
-export const mono = localFont({ src: "../../app/fonts/jetbrains-mono.woff2", weight: "100 800", variable: "--pg-mono", display: "swap" });
+// Geist and Geist Mono (SIL Open Font License), stored in the repo so a build never depends on downloading them.
+// A modern grotesk in the family of the fonts Solana and the big trading sites use, and a mono for figures.
+export const sans = localFont({ src: "../../app/fonts/geist.woff2", weight: "300 700", variable: "--pg-sans", display: "swap" });
+export const mono = localFont({ src: "../../app/fonts/geist-mono.woff2", weight: "400 600", variable: "--pg-mono", display: "swap" });

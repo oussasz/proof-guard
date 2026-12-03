@@ -9,8 +9,16 @@ import * as THREE from "three";
 
 export type Verdict = { label: string; ok: boolean; reason: string };
 
-const INK = new THREE.Color("#0d3b2c");
-const PAPER = "#f4efe3";
+// Solana and trading colours: security lines glowing like a banknote under UV light, Solana's gradient as foil
+const INK = new THREE.Color("#7ef2c6");
+const UP = new THREE.Color("#14f195");
+const DOWN = new THREE.Color("#ff4d5e");
+const CHIP_BG = "#10141a";
+const TEXT = "#f4f5f7";
+const GREEN = "#14f195";
+const RED = "#ff4d5e";
+/** The page's own fonts, by the family names next/font gave them (a canvas can't read CSS variables). */
+const family = (v: string, fallback: string) => (typeof document === "undefined" ? fallback : getComputedStyle(document.querySelector(".pg") ?? document.body).getPropertyValue(v).trim() || fallback);
 
 /**
  * One guilloché band, the way banknote engravers draw it: rings whose radius waves n times around the circle,
@@ -92,7 +100,7 @@ const candleFragment = /* glsl */ `
     float clear = smoothstep(4.4, 7.4, d);
     float low = smoothstep(-4.8, -1.2, vWorld.y);
     float sides = 1.0 - smoothstep(uEdge * 0.78, uEdge, abs(vWorld.x));
-    vec3 col = mix(uInk, uRed, vDown * 0.35);
+    vec3 col = mix(uInk, uRed, vDown);
     gl_FragColor = vec4(col, uAlpha * clear * low * sides);
   }
 `;
@@ -107,13 +115,14 @@ const lineFragment = /* glsl */ `
   uniform float uTime; uniform vec2 uMouse; uniform vec3 uInk; uniform float uAlpha; uniform float uFlash;
   varying float vAlong; varying float vAngle; varying vec3 vPos;
   // banknote foil: ink green through teal to pale gold, never a rainbow
-  vec3 foilAt(float h) { vec3 teal = vec3(0.16, 0.62, 0.56); vec3 gold = vec3(0.86, 0.72, 0.38); vec3 mint = vec3(0.55, 0.86, 0.72); float k = fract(h); return k < 0.5 ? mix(teal, gold, k * 2.0) : mix(gold, mint, (k - 0.5) * 2.0); }
+  // Solana's gradient: purple through violet to green
+  vec3 foilAt(float h) { vec3 purple = vec3(0.6, 0.27, 1.0); vec3 violet = vec3(0.53, 0.32, 0.95); vec3 green = vec3(0.1, 0.98, 0.61); float k = fract(h); return k < 0.5 ? mix(purple, violet, k * 2.0) : mix(violet, green, (k - 0.5) * 2.0); }
   void main() {
     float sweep = sin(vAngle * 2.0 - uTime * 0.55 + uMouse.x * 2.6 + uMouse.y * 1.4);
     float sheen = pow(max(sweep, 0.0), 7.0);
     vec3 foil = foilAt(vAngle / 6.2831 + uTime * 0.03 + length(vPos.xy) * 0.06);
     vec3 col = mix(uInk, foil, sheen * 0.75);
-    col = mix(col, vec3(0.72, 0.09, 0.07), uFlash * (0.5 + 0.5 * sin(vAngle * 8.0)));
+    col = mix(col, vec3(1.0, 0.3, 0.37), uFlash * (0.5 + 0.5 * sin(vAngle * 8.0)));
     gl_FragColor = vec4(col, uAlpha * (0.55 + 0.45 * sheen));
   }
 `;
@@ -125,20 +134,20 @@ const portraitFragment = /* glsl */ `
   void main() {
     vec4 tex = texture2D(uMap, vUv);
     float lum = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
-    float dark = (1.0 - lum) * tex.a;
+    float dark = smoothstep(0.08, 0.85, lum) * tex.a;
     float wave = sin(vUv.x * 9.0 + vUv.y * 3.0) * 0.6;
     float d1 = abs(fract(vUv.y * 95.0 + wave) - 0.5);
-    float w1 = pow(dark, 1.35) * 0.36;
+    float w1 = pow(dark, 1.25) * 0.46 + 0.025 * tex.a;
     float ink = smoothstep(w1 + 0.06, w1, d1);
     vec2 r = vec2(vUv.x + vUv.y, vUv.y - vUv.x) * 0.7071;
     float d2 = abs(fract(r.x * 110.0) - 0.5);
-    float w2 = max(dark - 0.62, 0.0) * 0.7;
+    float w2 = max(dark - 0.55, 0.0) * 0.8;
     ink = max(ink, smoothstep(w2 + 0.06, w2, d2) * step(0.001, w2));
     vec2 c = vUv - 0.5;
     float disc = smoothstep(0.5, 0.485, length(c));
     float glint = pow(max(sin(atan(c.y, c.x) * 1.0 - uTime * 0.5 + uMouse.x * 2.0), 0.0), 12.0) * 0.35;
-    vec3 col = mix(uInk, vec3(0.55, 0.85, 0.7), glint);
-    gl_FragColor = vec4(col, ink * tex.a * disc);
+    vec3 col = mix(uInk, vec3(0.6, 0.27, 1.0), glint);
+    gl_FragColor = vec4(col, ink * tex.a * disc * 0.92);
   }
 `;
 const portraitVertex = /* glsl */ `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
@@ -148,20 +157,22 @@ function chip(text: string, sub: string, stamp: "PROOF" | "VOID" | null): THREE.
   c.width = 512;
   c.height = 200;
   const g = c.getContext("2d")!;
-  g.fillStyle = PAPER;
-  g.strokeStyle = "#0d3b2c";
-  g.lineWidth = 4;
+  const monoFont = family("--pg-mono", "monospace");
+  const sansFont = family("--pg-sans", "sans-serif");
+  g.fillStyle = CHIP_BG;
+  g.strokeStyle = "rgba(255,255,255,0.28)";
+  g.lineWidth = 3;
   g.beginPath();
   g.roundRect(8, 30, 496, 140, 70);
   g.fill();
   g.stroke();
-  g.fillStyle = "#0d3b2c";
-  g.font = "600 50px 'JetBrains Mono', monospace";
+  g.fillStyle = TEXT;
+  g.font = `600 50px ${monoFont}`;
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.fillText(text, 256, sub ? 86 : 100);
   if (sub) {
-    g.font = "400 26px 'JetBrains Mono', monospace";
+    g.font = `400 26px ${monoFont}`;
     g.globalAlpha = 0.7;
     g.fillText(sub, 256, 130);
     g.globalAlpha = 1;
@@ -172,15 +183,15 @@ function chip(text: string, sub: string, stamp: "PROOF" | "VOID" | null): THREE.
     g.rotate(-0.2);
     g.scale(0.5, 0.5);
     const red = stamp === "VOID";
-    g.strokeStyle = red ? "#b3181a" : "#127a46";
-    g.fillStyle = red ? "rgba(179,24,26,0.12)" : "rgba(18,122,70,0.10)";
+    g.strokeStyle = red ? RED : GREEN;
+    g.fillStyle = red ? "rgba(255,77,94,0.16)" : "rgba(20,241,149,0.14)";
     g.lineWidth = 8;
     g.beginPath();
     g.roundRect(-150, -62, 300, 124, 14);
     g.fill();
     g.stroke();
-    g.fillStyle = red ? "#b3181a" : "#127a46";
-    g.font = "italic 400 98px 'Instrument Serif', serif";
+    g.fillStyle = red ? RED : GREEN;
+    g.font = `700 78px ${sansFont}`;
     g.fillText(stamp, 0, 8);
     g.restore();
   }
@@ -232,7 +243,7 @@ export default function Seal({ verdicts, candles = [], onVerdict }: { verdicts: 
     tape.position.z = -7;
     scene.add(tape);
     const SPAN = 64;
-    const candleUniforms = { uInk: { value: INK }, uRed: { value: new THREE.Color("#8a1c17") }, uCenter: { value: new THREE.Vector2(0, 1.05) }, uAlpha: { value: 0.3 }, uEdge: { value: 15 } };
+    const candleUniforms = { uInk: { value: UP }, uRed: { value: DOWN }, uCenter: { value: new THREE.Vector2(0, 1.05) }, uAlpha: { value: 0.3 }, uEdge: { value: 15 } };
     const candleMat = new THREE.ShaderMaterial({ vertexShader: candleVertex, fragmentShader: candleFragment, uniforms: candleUniforms, transparent: true, depthWrite: false });
     if (candles.length > 10) {
       const geo = candleGeometry(candles, SPAN, -4.6, 6.4);
@@ -248,12 +259,12 @@ export default function Seal({ verdicts, candles = [], onVerdict }: { verdicts: 
     scene.add(seal);
     const uniforms = { uTime: { value: 0 }, uMouse: { value: new THREE.Vector2() }, uInk: { value: INK }, uAlpha: { value: 0.5 }, uFlash: { value: 0 } };
     const mat = (alpha: number) =>
-      new THREE.ShaderMaterial({ vertexShader: lineVertex, fragmentShader: lineFragment, uniforms: { ...uniforms, uAlpha: { value: alpha } }, transparent: true, depthWrite: false });
+      new THREE.ShaderMaterial({ vertexShader: lineVertex, fragmentShader: lineFragment, uniforms: { ...uniforms, uAlpha: { value: alpha } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
     const bands = [
-      new THREE.LineSegments(band(4.55, 0.34, 48, 22, -1.1, 3), mat(0.34)),
-      new THREE.LineSegments(band(3.75, 0.26, 36, 18, -0.45, 5), mat(0.42)),
-      new THREE.LineSegments(band(3.1, 0.2, 60, 16, 0.15, 2), mat(0.5)),
-      new THREE.LineSegments(band(2.45, 0.12, 24, 12, 0.55, 7), mat(0.55)),
+      new THREE.LineSegments(band(4.55, 0.34, 48, 22, -1.1, 3), mat(0.2)),
+      new THREE.LineSegments(band(3.75, 0.26, 36, 18, -0.45, 5), mat(0.26)),
+      new THREE.LineSegments(band(3.1, 0.2, 60, 16, 0.15, 2), mat(0.32)),
+      new THREE.LineSegments(band(2.45, 0.12, 24, 12, 0.55, 7), mat(0.38)),
     ];
     bands.forEach((b) => seal.add(b));
     const bandMats = bands.map((b) => b.material as THREE.ShaderMaterial);
@@ -264,8 +275,8 @@ export default function Seal({ verdicts, candles = [], onVerdict }: { verdicts: 
       c.width = c.height = 2048;
       const g = c.getContext("2d")!;
       g.translate(1024, 1024);
-      g.fillStyle = "#0d3b2c";
-      g.font = "600 40px 'JetBrains Mono', monospace";
+      g.fillStyle = "#7ef2c6";
+      g.font = `500 40px ${family("--pg-mono", "monospace")}`;
       const text = "PROOF GUARD · NOTHING LEAVES WITHOUT PROOF · CHECKED AGAINST COINGECKO · ";
       const chars = (text + text).split("");
       const radius = 770;

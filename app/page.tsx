@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import "./landing.css";
 import { CopyLine, Count, Reveal, StampSheet } from "@/components/landing/Bits";
 import { Border, Rosette } from "@/components/landing/Engraving";
 import Hero from "@/components/landing/Hero";
-import { mono, serif } from "@/components/landing/fonts";
+import { mono, sans } from "@/components/landing/fonts";
 import { publicView } from "@/lib/autopilot";
 import { landingCandles, landingVerdicts, trapStats, vaultRows } from "@/lib/landing-data";
 
@@ -38,7 +39,7 @@ export default async function Landing() {
   const change = ap ? (ap.equity / ap.start - 1) * 100 : 0;
 
   return (
-    <div className={`pg ${serif.variable} ${mono.variable}`}>
+    <div className={`pg ${sans.variable} ${mono.variable}`}>
       <header className="pg-nav">
         <a className="pg-mark" href="/">
           <span className="pg-glyph" aria-hidden />
