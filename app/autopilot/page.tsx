@@ -1,11 +1,22 @@
 import type { Metadata } from "next";
-import Desk from "@/components/Desk";
-import { demos } from "@/lib/demos";
-import { pictures } from "@/lib/pictures";
+import "../landing.css";
+import AtlasPage from "@/components/landing/AtlasPage";
+import { SiteFoot, SiteNav } from "@/components/landing/Chrome";
+import { mono, sans } from "@/components/landing/fonts";
+import { publicView } from "@/lib/autopilot";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Autopilot · Crypto Desk", description: "Atlas trades a paper portfolio on Solana on its own, and Proof Guard checks every trade against CoinGecko first." };
+export const metadata: Metadata = {
+  title: "Atlas · an AI trader on Proof Guard",
+  description: "Atlas, an AI trading agent made by the oovi team, trades a paper portfolio on Solana on its own. Every trade goes through Proof Guard first. Live.",
+};
 
 export default function AutopilotPage() {
-  return <Desk pictures={pictures()} demos={demos()} startMode="trade" startView="autopilot" />;
+  return (
+    <div className={`pg ${sans.variable} ${mono.variable}`}>
+      <SiteNav />
+      <AtlasPage initial={publicView()} />
+      <SiteFoot />
+    </div>
+  );
 }

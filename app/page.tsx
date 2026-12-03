@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./landing.css";
 import { CopyLine, Reveal } from "@/components/landing/Bits";
 import AgentMarquee from "@/components/landing/AgentMarquee";
+import { SiteFoot, SiteNav } from "@/components/landing/Chrome";
 import Hero from "@/components/landing/Hero";
 import { AgentConsole, LiveBoard, Scanner, VaultReplay } from "@/components/landing/Live";
 import { mono, sans } from "@/components/landing/fonts";
@@ -29,21 +30,7 @@ export default async function Landing() {
 
   return (
     <div className={`pg ${sans.variable} ${mono.variable}`}>
-      <header className="pg-nav">
-        <a className="pg-mark" href="/">
-          <img className="pg-face" src="/bots/proof.png" alt="" />
-          Proof Guard
-        </a>
-        <nav>
-          <a href="#how">How it works</a>
-          <a href="#lock">Vault</a>
-          <a href="/proof">Proof</a>
-          <a href="/connect">Connect</a>
-          <a href="https://github.com/oussasz/proof-guard" target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-        </nav>
-      </header>
+      <SiteNav />
 
       <Hero verdicts={landingVerdicts()} candles={candles} />
 
@@ -113,30 +100,7 @@ export default async function Landing() {
         </a>
       </section>
 
-      <footer className="pg-foot">
-        <div className="pg-foot-row">
-          <span className="pg-mark small">
-            <img className="pg-face" src="/bots/proof.png" alt="" />
-            Proof Guard
-          </span>
-          <nav>
-            <a href="/vault">Vault</a>
-            <a href="/proof">Proof</a>
-            <a href="/autopilot">Autopilot</a>
-            <a href="/connect">Connect</a>
-            <a href="https://github.com/oussasz/proof-guard" target="_blank" rel="noreferrer">
-              GitHub
-            </a>
-          </nav>
-        </div>
-        <p className="pg-small">
-          Made by the team behind <a href="https://oovi.conuron.com" target="_blank" rel="noreferrer">oovi</a> · Data powered by{" "}
-          <a href="https://www.coingecko.com/en/api?utm_source=proof-guard&utm_medium=referral" target="_blank" rel="noreferrer">
-            CoinGecko API
-          </a>{" "}
-          · Not financial advice
-        </p>
-      </footer>
+      <SiteFoot />
     </div>
   );
 }
