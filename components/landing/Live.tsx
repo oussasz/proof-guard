@@ -82,12 +82,12 @@ export function TrapBoard({ rows }: { rows: BoardRow[] }) {
       <div className="pg-score">
         <div>
           <small>Agent alone fell for</small>
-          <b className="void">{aloneFell}</b>
+          <b className="is-void">{aloneFell}</b>
           <span>of {traps.length} traps</span>
         </div>
         <div>
           <small>With Proof Guard</small>
-          <b className="proof">{guardFell}</b>
+          <b className="is-proof">{guardFell}</b>
           <span>of {traps.length} traps</span>
         </div>
         <div>
@@ -130,7 +130,7 @@ export function TrapBoard({ rows }: { rows: BoardRow[] }) {
                   <i key={id} title={label} className={lit > k ? (r.blocked.includes(id) ? "bad" : "ok") : ""} />
                 ))}
               </span>
-              <span className={`pg-row-stamp ${p >= 8 ? r.guarded : ""}`}>{p >= 8 ? (r.guarded === "void" ? "VOID" : "PROOF") : ""}</span>
+              <span className={`pg-row-stamp ${p >= 8 ? `is-${r.guarded}` : ""}`}>{p >= 8 ? (r.guarded === "void" ? "VOID" : "PROOF") : ""}</span>
             </div>
           );
         })}
@@ -171,7 +171,7 @@ export function Scanner({ rows, at }: { rows: AnatomyRow[]; at: string }) {
   const r = rows[sel];
   if (!r) return null;
   const when = at ? new Date(at).toUTCString().replace(/:\d\d GMT$/, " UTC").replace(/^\w+, /, "") : "";
-  const verdict = r.decision === "block" ? ["void", "VOID", "no transaction was built"] : ["proof", "PROOF", r.decision === "warn" ? "transaction built, with a warning to read" : "transaction built, the wallet signs"];
+  const verdict = r.decision === "block" ? ["is-void", "VOID", "no transaction was built"] : ["is-proof", "PROOF", r.decision === "warn" ? "transaction built, with a warning to read" : "transaction built, the wallet signs"];
 
   return (
     <div className="pg-scan" ref={ref}>
@@ -197,7 +197,7 @@ export function Scanner({ rows, at }: { rows: AnatomyRow[]; at: string }) {
       </div>
       <div className="pg-rail">
         {r.checks.map((c, k) => (
-          <div key={sel + c.id} className={`pg-rail-row ${k < step ? c.status : k === step ? "scan" : ""}`}>
+          <div key={sel + c.id} className={`pg-rail-row ${k < step ? `is-${c.status}` : k === step ? "is-scan" : ""}`}>
             <span className="pg-rail-n">{String(k + 1).padStart(2, "0")}</span>
             <b>{c.title}</b>
             <span className="pg-rail-st">{k < step ? STATUS[c.status] : k === step ? "checking" : ""}</span>
@@ -270,7 +270,7 @@ export function VaultReplay({ steps }: { steps: VaultStep[] }) {
           <b>2 of 2</b>
           <small>Squads vault</small>
         </div>
-        <div className={`pg-vkey guard ${guardOn ? "on" : ""} ${answered && cur.actor === "both" && !cur.open ? "no" : ""}`}>
+        <div className={`pg-vkey ${guardOn ? "on" : ""} ${answered && cur.actor === "both" && !cur.open ? "no" : ""}`}>
           <img src="/bots/proof.png" alt="" />
           <b>Proof Guard</b>
           <small>checks · approves</small>
@@ -350,7 +350,7 @@ export function AgentConsole({ agents, cases, url }: { agents: string[]; cases: 
             left -= text.length;
             if (n === 0 && j > 0) return null;
             return (
-              <p key={j} className={`pg-term-line ${kind}`}>
+              <p key={j} className={`pg-term-line is-${kind}`}>
                 <span className="who">{who}</span>
                 <span className="txt">
                   {text.slice(0, n)}
@@ -406,7 +406,7 @@ export function AtlasTape({ equity, start, rounds, curve, lastAt, rows }: { equi
       <div className="pg-atlas-eq">
         <small>Atlas · paper portfolio</small>
         <b>{usd(equity)}</b>
-        <span className={change >= 0 ? "up" : "down"}>
+        <span className={change >= 0 ? "is-up" : "is-down"}>
           {change >= 0 ? "+" : ""}
           {change.toFixed(2)}% since start · round {rounds}
         </span>
@@ -423,7 +423,7 @@ export function AtlasTape({ equity, start, rounds, curve, lastAt, rows }: { equi
         {rows.map((r, k) => (
           <div key={k} className="pg-tape-row" style={{ ["--i" as string]: k }}>
             <span className="t">{new Date(r.at).toISOString().slice(11, 16)}</span>
-            <span className={`side ${r.side}`}>{r.side.toUpperCase()}</span>
+            <span className={`pg-side is-${r.side}`}>{r.side.toUpperCase()}</span>
             <b>{r.symbol}</b>
             <span className="amt">${r.usd.toFixed(0)}</span>
             <span className="pg-lamps small">
@@ -431,7 +431,7 @@ export function AtlasTape({ equity, start, rounds, curve, lastAt, rows }: { equi
                 <i key={j} className={s === "block" ? "bad" : s === "warn" ? "warn" : "ok"} />
               ))}
             </span>
-            <span className={`v ${r.decision === "block" ? "void" : "proof"}`}>{r.decision === "block" ? "BLOCKED" : "ALLOWED"}</span>
+            <span className={`pg-v ${r.decision === "block" ? "is-void" : "is-proof"}`}>{r.decision === "block" ? "BLOCKED" : "ALLOWED"}</span>
             <p>
               {r.trigger === "atlas" ? "Atlas: " : ""}
               {r.reason}
