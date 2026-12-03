@@ -8,10 +8,10 @@ export function SiteNav() {
         Proof Guard
       </a>
       <nav>
-        <a href="/#how">Try it</a>
+        <a href="/#how">See it work</a>
+        <a href="/#use">Use it</a>
         <a href="/#lock">Vault</a>
         <a href="/autopilot">Atlas</a>
-        <a href="/connect">Connect</a>
         <a href="https://github.com/oussasz/proof-guard" target="_blank" rel="noreferrer">
           GitHub
         </a>
@@ -29,7 +29,7 @@ export function SiteFoot() {
           Proof Guard
         </span>
         <nav>
-          <a href="/#how">Try it</a>
+          <a href="/#how">See it work</a>
           <a href="/vault">Vault</a>
           <a href="/proof">Trap test</a>
           <a href="/autopilot">Atlas</a>

@@ -1,10 +1,9 @@
 "use client";
 
-// The home page's live instruments. Each one replays real, published results at the speed of a trading
-// screen: the live board judges every real check as it comes in, the scanner runs the six checks on a trade,
-// the vault replays its attack log, the console shows an agent calling Proof Guard.
+// The home page's live instruments: the live board judges every real check as it comes in, and the vault
+// replays its attack log from the real Squads program.
 import { useEffect, useRef, useState } from "react";
-import type { AnatomyRow, VaultStep } from "@/lib/landing-data";
+import type { VaultStep } from "@/lib/landing-data";
 import type { Feed } from "@/lib/livefeed";
 import { ROW_A, ROW_B } from "./AgentMarquee";
 
@@ -195,133 +194,6 @@ export function LiveBoard({ initial }: { initial: Feed }) {
   );
 }
 
-/* ---------------- 2 · the scanner: six checks on one trade ---------------- */
-
-const STATUS = { pass: "PASS", warn: "WARN", block: "BLOCK" } as const;
-
-const SOL_MINT = "So11111111111111111111111111111111111111112";
-const MINT = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
-
-export function Scanner({ rows: stored, at }: { rows: AnatomyRow[]; at: string }) {
-  const [ref, inView] = useInView<HTMLDivElement>(0.3);
-  const still = useStill();
-  const [sel, setSel] = useState(0);
-  const [step, setStep] = useState(0); // checks shown; 7 = verdict
-  const [mine, setMine] = useState<AnatomyRow[]>([]); // checks the visitor ran, newest first
-  const [mint, setMint] = useState("");
-  const [usd, setUsd] = useState("20");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const rows = [...mine, ...stored];
-
-  // a visitor's own check: the same /api/guard any agent can call, live against CoinGecko and Jupiter
-  const run = async (e?: React.FormEvent) => {
-    e?.preventDefault();
-    const m = mint.trim();
-    if (!MINT.test(m)) {
-      setError("Paste a Solana token address (the mint, 32 to 44 letters and digits).");
-      return;
-    }
-    setError("");
-    setBusy(true);
-    try {
-      const amount = Math.min(10_000, Math.max(1, Number(usd) || 20));
-      const r = await fetch("/api/guard", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ input_mint: SOL_MINT, output_mint: m, amount_usd: amount, via: "site" }) });
-      const v = await r.json();
-      if (!r.ok || !v.checks) throw new Error(v.error || "The check failed.");
-      const row: AnatomyRow = { order: `Your check: BUY $${amount.toLocaleString("en-US")} of ${v.trade?.outSymbol ?? "this token"}`, mint: m, usd: amount, slippageBps: 50, decision: v.decision, headline: v.headline, route: v.trade?.route ?? "", checks: v.checks };
-      setMine((xs) => [row, ...xs].slice(0, 3));
-      setSel(0);
-      setStep(still ? 7 : 0);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : "";
-      setError(/fetch failed|network|timed? ?out|429/i.test(msg) || !msg ? "Couldn't reach CoinGecko or Jupiter just now. Try again in a moment." : msg);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  useEffect(() => {
-    if (still) {
-      setStep(7);
-      return;
-    }
-    // a visitor's own result stays on screen; the stored examples keep cycling
-    if (sel < mine.length && step >= 7) return;
-    if (busy || !inView || !rows.length) return;
-    const t = setTimeout(
-      () => {
-        if (step < 7) setStep(step + 1);
-        else {
-          setSel((sel + 1) % rows.length);
-          setStep(0);
-        }
-      },
-      step === 0 ? 500 : step < 7 ? 640 : 4200,
-    );
-    return () => clearTimeout(t);
-  }, [inView, sel, step, rows.length, still, busy, mine.length]);
-
-  const r = rows[sel];
-  if (!r) return null;
-  const when = at ? new Date(at).toUTCString().replace(/:\d\d GMT$/, " UTC").replace(/^\w+, /, "") : "";
-  const verdict = r.decision === "block" ? ["is-void", "VOID", "no transaction was built"] : ["is-proof", "PROOF", r.decision === "warn" ? "transaction built, with a warning to read" : "transaction built, the wallet signs"];
-
-  return (
-    <div className="pg-scan" ref={ref}>
-      <form className="pg-try" onSubmit={run}>
-        <label htmlFor="pg-try-mint">Check any Solana token</label>
-        <div className="pg-try-row">
-          <input id="pg-try-mint" value={mint} onChange={(e) => setMint(e.target.value)} placeholder="Paste a token address (mint), for example one from a post on X" spellCheck={false} autoComplete="off" />
-          <span className="pg-try-usd">
-            $<input aria-label="Amount in US dollars" value={usd} onChange={(e) => setUsd(e.target.value.replace(/[^\d.]/g, ""))} inputMode="decimal" />
-          </span>
-          <button className="pg-btn ink" disabled={busy}>
-            {busy ? "Checking…" : "Check it"}
-          </button>
-        </div>
-        <p className={error ? "err" : ""}>{error || "A real check, live: the same one any agent gets. Nothing is bought, nothing is signed."}</p>
-      </form>
-      <div className="pg-orders" role="tablist" aria-label="Trades">
-        {rows.map((o, k) => (
-          <button
-            key={o.order}
-            role="tab"
-            aria-selected={k === sel}
-            className={`pg-order ${k === sel ? "on" : ""}`}
-            onClick={() => {
-              setSel(k);
-              setStep(still ? 7 : 0);
-            }}
-          >
-            <span>{o.order}</span>
-            <small>
-              {k < mine.length ? "live, just now" : "example"} · SOL → {o.headline.match(/→ (\S+?)[:,]/)?.[1] ?? "token"} · ${o.usd.toLocaleString("en-US")}
-            </small>
-            <i style={{ ["--p" as string]: k === sel ? step / 7 : 0 }} />
-          </button>
-        ))}
-      </div>
-      <div className={`pg-rail ${busy ? "is-busy" : ""}`}>
-        {busy && <p className="pg-rail-busy">Reading CoinGecko and asking Jupiter for a live quote…</p>}
-        {r.checks.map((c, k) => (
-          <div key={sel + c.id} className={`pg-rail-row ${k < step ? `is-${c.status}` : k === step ? "is-scan" : ""}`}>
-            <span className="pg-rail-n">{String(k + 1).padStart(2, "0")}</span>
-            <b>{c.title}</b>
-            <span className="pg-rail-st">{k < step ? STATUS[c.status] : k === step ? "checking" : ""}</span>
-            <p>{c.text}</p>
-          </div>
-        ))}
-        <div className={`pg-rail-verdict ${step >= 7 ? verdict[0] : ""}`}>
-          <b>{step >= 7 ? verdict[1] : "· · ·"}</b>
-          <span>{step >= 7 ? verdict[2] : "waiting for all six checks"}</span>
-        </div>
-      </div>
-      <p className="pg-small pg-scan-note">Examples: real verdicts from Proof Guard, {when} · prices from CoinGecko, quotes from Jupiter</p>
-    </div>
-  );
-}
-
 /* ---------------- 3 · the vault: the attack log, replayed ---------------- */
 
 export function VaultReplay({ steps }: { steps: VaultStep[] }) {
@@ -415,78 +287,5 @@ function AgentLogoCycle() {
       {a.svg ? <i className="pg-agent-logo" style={{ ["--logo" as string]: `url(/agents/${a.svg}.svg)` }} /> : <img className="pg-agent-img" src={`/agents/${a.png}.png`} alt="" />}
       <small>{a.name}</small>
     </span>
-  );
-}
-
-/* ---------------- 4 · any agent: the call, as the agent sees it ---------------- */
-
-const short = (m: string) => `${m.slice(0, 4)}…${m.slice(-4)}`;
-
-export function AgentConsole({ agents, cases, url }: { agents: string[]; cases: AnatomyRow[]; url: string }) {
-  const [ref, inView] = useInView<HTMLDivElement>(0.3);
-  const still = useStill();
-  const [run, setRun] = useState(0);
-  const [chars, setChars] = useState(0);
-
-  const c = cases[run % Math.max(1, cases.length)];
-  const agent = agents[run % agents.length];
-  const why = c?.checks.find((x) => x.status === "block")?.text.split(/[.:]\s/)[0];
-  const lines: [string, string, string][] = c
-    ? [
-        ["user", "you", `“${c.order}”`],
-        ["call", agent, `guard_trade({ output_mint: "${short(c.mint)}", amount_usd: ${c.usd}${c.slippageBps !== 50 ? `, slippage_bps: ${c.slippageBps}` : ""} })`],
-        [c.decision === "block" ? "no" : "ok", "proof guard", `${c.decision.toUpperCase()} · ${c.headline}`],
-        ["reply", agent, c.decision === "block" ? `Not placing it. Proof Guard says: ${why}.` : "Placing it. Proof Guard built the swap; it's in your wallet to sign."],
-      ]
-    : [];
-  const total = lines.reduce((a, l) => a + l[2].length, 0);
-
-  useEffect(() => {
-    if (still) {
-      setChars(total);
-      return;
-    }
-    if (!inView || !total) return;
-    const t = setTimeout(
-      () => {
-        if (chars < total) setChars(Math.min(total, chars + 3));
-        else {
-          setRun(run + 1);
-          setChars(0);
-        }
-      },
-      chars < total ? 16 : 3400,
-    );
-    return () => clearTimeout(t);
-  }, [inView, chars, total, run, still]);
-
-  let left = chars;
-  return (
-    <div className="pg-agent" ref={ref}>
-      <div className="pg-term">
-        <div className="pg-term-head">
-          <span>
-            <i /> mcp connected
-          </span>
-          <span>{url.replace("https://", "")}</span>
-        </div>
-        <div className="pg-term-body">
-          {lines.map(([kind, who, text], j) => {
-            const n = Math.max(0, Math.min(text.length, left));
-            left -= text.length;
-            if (n === 0 && j > 0) return null;
-            return (
-              <p key={j} className={`pg-term-line is-${kind}`}>
-                <span className="who">{who}</span>
-                <span className="txt">
-                  {text.slice(0, n)}
-                  {n < text.length && <i className="pg-caret" />}
-                </span>
-              </p>
-            );
-          })}
-        </div>
-      </div>
-    </div>
   );
 }

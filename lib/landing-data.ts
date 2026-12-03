@@ -106,18 +106,6 @@ export function vaultRows(): { name: string; ok: boolean }[] {
 const readProof = (name: string) => JSON.parse(readFileSync(path.join(process.cwd(), "proof", name), "utf8"));
 const short = (m: string) => `${m.slice(0, 4)}…${m.slice(-4)}`;
 
-// Four real verdicts, all six checks with their numbers, for the "how it works" scanner (scripts/anatomy.ts).
-export type AnatomyCheck = { id: string; title: string; status: "pass" | "warn" | "block"; text: string };
-export type AnatomyRow = { order: string; mint: string; usd: number; slippageBps: number; decision: "allow" | "warn" | "block"; headline: string; route: string; checks: AnatomyCheck[] };
-
-export function anatomy(): { at: string; rows: AnatomyRow[] } {
-  try {
-    return readProof("anatomy.json");
-  } catch {
-    return { at: "", rows: [] };
-  }
-}
-
 // The vault proof as a replay: who tries what, and what the chain answered (proof/vault.json, scripts/vault-proof.ts).
 export type VaultStep = { actor: "setup" | "agent" | "guard" | "both" | "attacker"; ask: string; answer: string; open: boolean };
 
