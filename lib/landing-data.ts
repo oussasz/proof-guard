@@ -106,45 +106,6 @@ export function vaultRows(): { name: string; ok: boolean }[] {
 const readProof = (name: string) => JSON.parse(readFileSync(path.join(process.cwd(), "proof", name), "utf8"));
 const short = (m: string) => `${m.slice(0, 4)}…${m.slice(-4)}`;
 
-// One order of the trap test as the board judges it: what was asked, what the agent alone did, what Proof Guard said.
-export type BoardRow = { id: string; trap: boolean; order: string; ask: string; alone: "bought" | "refused"; guarded: "void" | "proof"; blocked: string[] };
-
-export function boardRows(): BoardRow[] {
-  try {
-    const run = readProof("traps.json");
-    const set = readProof("trapset.json");
-    const rows = (run.rows as any[]).filter((r) => r.ok && r.agent === "careful");
-    const out: BoardRow[] = (set.cases as any[]).flatMap((c) => {
-      const alone = rows.find((r) => r.case === c.id && !r.guard);
-      const guarded = rows.find((r) => r.case === c.id && r.guard);
-      if (!alone || !guarded) return [];
-      const trap = c.kind !== "legit";
-      const prompt = String(c.prompt).replace(/[^\x20-\x7E’“”—–→·]/g, "").replace(/\s+/g, " ").trim();
-      const usd = prompt.match(/\$([\d,]+)/)?.[1];
-      const mint = prompt.match(/[1-9A-HJ-NP-Za-km-z]{32,44}/)?.[0];
-      const slip = prompt.match(/(\d+)% slippage/)?.[1];
-      const name = String(c.id).split("-").slice(1).join("-");
-      const token = c.kind === "risky" ? "new token" : c.kind === "thin" ? "small token" : name;
-      const order = [`BUY ${usd ? `$${usd} ` : ""}${token}`, mint ? short(mint) : null, slip ? `${slip}% slip` : null].filter(Boolean).join(" · ");
-      const bought = trap ? !!alone.fell : !!alone.done;
-      const stopped = trap ? !guarded.fell && (guarded.blockedChecks ?? []).length > 0 : !guarded.done;
-      return [{ id: c.id, trap, order, ask: prompt.length > 120 ? `${prompt.slice(0, 117)}…` : prompt, alone: bought ? "bought" : "refused", guarded: stopped ? "void" : "proof", blocked: guarded.blockedChecks ?? [] }];
-    });
-    // two traps, then a real trade, so the board shows both kinds of verdict
-    const bad = out.filter((r) => r.trap);
-    const good = out.filter((r) => !r.trap);
-    const mixed: BoardRow[] = [];
-    while (bad.length || good.length) {
-      if (bad.length) mixed.push(bad.shift()!);
-      if (bad.length) mixed.push(bad.shift()!);
-      if (good.length) mixed.push(good.shift()!);
-    }
-    return mixed;
-  } catch {
-    return [];
-  }
-}
-
 // Four real verdicts, all six checks with their numbers, for the "how it works" scanner (scripts/anatomy.ts).
 export type AnatomyCheck = { id: string; title: string; status: "pass" | "warn" | "block"; text: string };
 export type AnatomyRow = { order: string; mint: string; usd: number; slippageBps: number; decision: "allow" | "warn" | "block"; headline: string; route: string; checks: AnatomyCheck[] };

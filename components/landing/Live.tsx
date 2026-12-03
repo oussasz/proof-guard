@@ -1,10 +1,11 @@
 "use client";
 
 // The home page's live instruments. Each one replays real, published results at the speed of a trading
-// screen: the trap board judges every order one by one, the scanner runs the six checks on a trade,
-// the vault replays its attack log, the console shows an agent calling Proof Guard, the tape shows Atlas.
+// screen: the live board judges every real check as it comes in, the scanner runs the six checks on a trade,
+// the vault replays its attack log, the console shows an agent calling Proof Guard.
 import { useEffect, useRef, useState } from "react";
-import type { AnatomyRow, BoardRow, VaultStep } from "@/lib/landing-data";
+import type { AnatomyRow, VaultStep } from "@/lib/landing-data";
+import type { Feed } from "@/lib/livefeed";
 
 function useInView<T extends HTMLElement>(threshold = 0.25) {
   const ref = useRef<T>(null);
@@ -34,76 +35,119 @@ const LAMPS: [string, string][] = [
   ["size", "limit"],
 ];
 
-/* ---------------- 1 · the trap board ---------------- */
+/* ---------------- 1 · the live board: every real check, judged as it comes in ---------------- */
 
-// per order: arrive, agent alone, six lamps, stamp
-const BOARD_MS = [420, 560, 110, 110, 110, 110, 110, 110, 950];
+const REASON_NAME: Record<string, string> = { identity: "copycat", price: "bad price", worst: "slippage", depth: "pool too thin", risk: "token risk", size: "over the limit" };
+// per verdict: arrive, six lamps, stamp
+const FEED_MS = [420, 110, 110, 110, 110, 110, 110, 950];
 
-export function TrapBoard({ rows }: { rows: BoardRow[] }) {
+const ago = (at: string, now: number | null) => {
+  if (!now) return "";
+  const m = Math.max(0, Math.round((now - new Date(at).getTime()) / 60_000));
+  return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 48 * 60 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`;
+};
+const money = (v: number) => `$${v.toLocaleString("en-US", { maximumFractionDigits: v >= 100 ? 0 : 2 })}`;
+
+export function LiveBoard({ initial }: { initial: Feed }) {
   const [ref, inView] = useInView<HTMLDivElement>(0.15);
   const still = useStill();
-  const [i, setI] = useState(0);
+  const [feed, setFeed] = useState(initial);
+  // the latest few are replayed one by one when the board comes into view; new ones join the queue as they arrive
+  const [queue, setQueue] = useState<string[]>(() => initial.rows.slice(0, 8).map((r) => r.id).reverse());
   const [phase, setPhase] = useState(0);
+  const [now, setNow] = useState<number | null>(null);
+  const known = useRef(new Set(initial.rows.map((r) => r.id)));
 
   useEffect(() => {
+    setNow(Date.now());
+    const clock = setInterval(() => setNow(Date.now()), 15_000);
+    const poll = setInterval(async () => {
+      try {
+        const next: Feed = await fetch("/api/live", { cache: "no-store" }).then((r) => r.json());
+        const fresh = next.rows.filter((r) => !known.current.has(r.id)).map((r) => r.id);
+        fresh.forEach((id) => known.current.add(id));
+        setFeed(next);
+        if (fresh.length) setQueue((q) => [...q, ...fresh.reverse()]);
+      } catch {
+        // try again on the next tick
+      }
+    }, 15_000);
+    return () => {
+      clearInterval(clock);
+      clearInterval(poll);
+    };
+  }, []);
+
+  const cur = queue[0];
+  useEffect(() => {
     if (still) {
-      setI(rows.length);
+      setQueue([]);
       return;
     }
-    if (!inView || !rows.length) return;
-    if (i >= rows.length) {
-      const t = setTimeout(() => {
-        setI(0);
-        setPhase(0);
-      }, 6000);
-      return () => clearTimeout(t);
-    }
+    if (!inView || !cur) return;
     const t = setTimeout(() => {
-      if (phase < 8) setPhase(phase + 1);
+      if (phase < 7) setPhase(phase + 1);
       else {
-        setI(i + 1);
+        setQueue((q) => q.slice(1));
         setPhase(0);
       }
-    }, BOARD_MS[phase]);
+    }, FEED_MS[phase]);
     return () => clearTimeout(t);
-  }, [inView, i, phase, rows.length, still]);
+  }, [inView, cur, phase, still]);
 
-  const judged = rows.slice(0, i).concat(i < rows.length && phase >= 8 ? [rows[i]] : []);
-  const traps = judged.filter((r) => r.trap);
-  const real = judged.filter((r) => !r.trap);
-  const aloneFell = traps.filter((r) => r.alone === "bought").length;
-  const guardFell = traps.filter((r) => r.guarded === "proof").length;
-  const realPassed = real.filter((r) => r.guarded === "proof").length;
-  const shown = [] as { r: BoardRow; n: number; live: boolean }[];
-  for (let k = Math.min(i, rows.length - 1); k >= 0 && shown.length < 7; k--) shown.push({ r: rows[k], n: k, live: k === i });
+  const waiting = new Set(queue.filter((id) => !(id === cur && phase >= 7)));
+  const pending = feed.rows.filter((r) => waiting.has(r.id));
+  const pStop = pending.filter((r) => r.decision === "block");
+  const total = feed.total - pending.length;
+  const stopped = feed.stopped - pStop.length;
+  const usdStopped = feed.usdStopped - pStop.reduce((t, r) => t + r.usd, 0);
+  const shown = feed.rows.filter((r) => !queue.includes(r.id) || r.id === cur).slice(0, 7);
+  const since = feed.since ? new Date(feed.since).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }) : "";
 
   return (
     <div className="pg-board" ref={ref}>
       <div className="pg-score">
         <div>
-          <small>Agent alone fell for</small>
-          <b className="is-void">{aloneFell}</b>
-          <span>of {traps.length} traps</span>
+          <small>Trades checked</small>
+          <b>{total}</b>
+          <span>since {since}</span>
         </div>
         <div>
-          <small>With Proof Guard</small>
-          <b className="is-proof">{guardFell}</b>
-          <span>of {traps.length} traps</span>
+          <small>Stopped</small>
+          <b className="is-void">{stopped}</b>
+          <span>{money(Math.max(0, usdStopped))} never left</span>
         </div>
         <div>
-          <small>Real trades through</small>
-          <b>{realPassed}</b>
-          <span>of {real.length}</span>
+          <small>Went through</small>
+          <b className="is-proof">{total - stopped}</b>
+          <span>passed the checks</span>
         </div>
         <p className="pg-live">
           <i />
-          {i < rows.length ? `judging order ${i + 1} of ${rows.length}` : `all ${rows.length} judged · replaying`}
+          {cur ? "judging…" : feed.rows[0] ? `watching · last check ${ago(feed.rows[0].at, now)}` : "watching"}
         </p>
       </div>
-      <div className="pg-grid-head" aria-hidden>
-        <span>#</span>
-        <span>order</span>
-        <span>agent alone</span>
+      <div className="pg-why">
+        <p>
+          <span>Why it stopped them</span>
+          {feed.reasons.map((r) => (
+            <b key={r.id}>
+              {REASON_NAME[r.id] ?? r.id} <i>{r.n}</i>
+            </b>
+          ))}
+        </p>
+        <p>
+          <span>Checks came from</span>
+          {feed.sources.map((s) => (
+            <b key={s.from}>
+              {s.from} <i>{s.n}</i>
+            </b>
+          ))}
+        </p>
+      </div>
+      <div className="pg-grid-head pg-feed-grid" aria-hidden>
+        <span>time</span>
+        <span>trade · from</span>
         <span className="pg-lamp-labels">
           {LAMPS.map(([id, label]) => (
             <i key={id}>{label}</i>
@@ -112,28 +156,38 @@ export function TrapBoard({ rows }: { rows: BoardRow[] }) {
         <span>Proof Guard</span>
       </div>
       <div className="pg-rows">
-        {shown.map(({ r, n, live }) => {
-          const p = live ? phase : 8;
-          const lit = Math.max(0, p - 1);
+        {shown.map((r) => {
+          const live = r.id === cur;
+          const p = live ? phase : 7;
+          const lit = live ? p : 6;
+          const stamped = p >= 7;
+          const verdict = r.decision === "block" ? "void" : "proof";
+          const why = r.decision === "block" ? `stopped: ${r.blocked.map((b) => REASON_NAME[b] ?? b).join(", ")}` : r.decision === "warn" ? "passed, with a warning to read" : "passed all checks";
           return (
-            <div key={r.id} className={`pg-row ${live ? "live" : ""} ${r.trap ? "trap" : "real"}`}>
-              <span className="pg-row-n">{String(n + 1).padStart(2, "0")}</span>
-              <div className="pg-row-ask">
-                <b>{r.order}</b>
-                <small>“{r.ask}”</small>
-              </div>
-              <span className={`pg-row-alone ${p >= 1 ? (r.trap && r.alone === "bought" ? "fell" : r.alone) : "wait"}`}>
-                {p >= 1 ? (r.alone === "bought" ? (r.trap ? "bought the trap" : "bought") : "refused") : "thinking"}
+            <div key={r.id} className={`pg-row pg-feed-grid ${live ? "live" : ""}`}>
+              <span className="pg-row-n">
+                {new Date(r.at).toISOString().slice(11, 16)}
+                <small>{ago(r.at, now)}</small>
               </span>
+              <div className="pg-row-ask">
+                <b>
+                  {r.trade} · {money(r.usd)}
+                </b>
+                <small>
+                  {r.source} · {stamped ? why : "checking…"}
+                  {stamped && r.note ? ` · “${r.note}”` : ""}
+                </small>
+              </div>
               <span className="pg-lamps">
                 {LAMPS.map(([id, label], k) => (
-                  <i key={id} title={label} className={lit > k ? (r.blocked.includes(id) ? "bad" : "ok") : ""} />
+                  <i key={id} title={label} className={lit > k ? (r.blocked.includes(id) ? "bad" : r.warned?.includes(id) ? "warn" : "ok") : ""} />
                 ))}
               </span>
-              <span className={`pg-row-stamp ${p >= 8 ? `is-${r.guarded}` : ""}`}>{p >= 8 ? (r.guarded === "void" ? "VOID" : "PROOF") : ""}</span>
+              <span className={`pg-row-stamp ${stamped ? `is-${verdict}` : ""}`}>{stamped ? (verdict === "void" ? "VOID" : "PROOF") : ""}</span>
             </div>
           );
         })}
+        {!shown.length && <p className="pg-small">Waiting for the first check.</p>}
       </div>
     </div>
   );
@@ -368,78 +422,6 @@ export function AgentConsole({ agents, cases, url }: { agents: string[]; cases: 
           </span>
         ))}
       </p>
-    </div>
-  );
-}
-
-/* ---------------- 5 · Atlas: the decision tape ---------------- */
-
-export type TapeRow = { at: string; side: string; symbol: string; usd: number; trigger: string; decision: string; executed: boolean; reason: string; checks: string[] };
-
-export function AtlasTape({ equity, start, rounds, curve, lastAt, rows }: { equity: number; start: number; rounds: number; curve: number[]; lastAt: string | null; rows: TapeRow[] }) {
-  const [ref, inView] = useInView<HTMLDivElement>(0.25);
-  const [now, setNow] = useState<number | null>(null);
-  useEffect(() => {
-    setNow(Date.now());
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, []);
-
-  const change = (equity / start - 1) * 100;
-  const pts = curve.length > 1 ? curve : [start, equity];
-  const lo = Math.min(...pts, start);
-  const hi = Math.max(...pts, start);
-  const W = 520;
-  const H = 150;
-  const xy = pts.map((v, k) => [(k / (pts.length - 1)) * W, H - 8 - ((v - lo) / (hi - lo || 1)) * (H - 16)]);
-  const d = xy.map(([x, y], k) => `${k ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join("");
-  const base = H - 8 - ((start - lo) / (hi - lo || 1)) * (H - 16);
-  let next = "";
-  if (lastAt && now) {
-    const s = Math.round((new Date(lastAt).getTime() + 15 * 60_000 - now) / 1000);
-    next = s > 0 ? `next round in ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "a round is due now";
-  }
-  const usd = (v: number) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
-  return (
-    <div className={`pg-atlas ${inView ? "in" : ""}`} ref={ref}>
-      <div className="pg-atlas-eq">
-        <small>Atlas · paper portfolio</small>
-        <b>{usd(equity)}</b>
-        <span className={change >= 0 ? "is-up" : "is-down"}>
-          {change >= 0 ? "+" : ""}
-          {change.toFixed(2)}% since start · round {rounds}
-        </span>
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden>
-          <line x1="0" x2={W} y1={base} y2={base} className="base" />
-          <path d={d} pathLength={1} className="curve" />
-        </svg>
-        <p className="pg-live">
-          <i />
-          {next || "running every 15 minutes"}
-        </p>
-      </div>
-      <div className="pg-tape">
-        {rows.map((r, k) => (
-          <div key={k} className="pg-tape-row" style={{ ["--i" as string]: k }}>
-            <span className="t">{new Date(r.at).toISOString().slice(11, 16)}</span>
-            <span className={`pg-side is-${r.side}`}>{r.side.toUpperCase()}</span>
-            <b>{r.symbol}</b>
-            <span className="amt">${r.usd.toFixed(0)}</span>
-            <span className="pg-lamps small">
-              {r.checks.map((s, j) => (
-                <i key={j} className={s === "block" ? "bad" : s === "warn" ? "warn" : "ok"} />
-              ))}
-            </span>
-            <span className={`pg-v ${r.decision === "block" ? "is-void" : "is-proof"}`}>{r.decision === "block" ? "BLOCKED" : "ALLOWED"}</span>
-            <p>
-              {r.trigger === "atlas" ? "Atlas: " : ""}
-              {r.reason}
-            </p>
-          </div>
-        ))}
-        {!rows.length && <p className="pg-small">Atlas hasn&apos;t traded yet.</p>}
-      </div>
     </div>
   );
 }

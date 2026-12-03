@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import "./landing.css";
 import { CopyLine, Reveal } from "@/components/landing/Bits";
 import Hero from "@/components/landing/Hero";
-import { AgentConsole, AtlasTape, Scanner, TrapBoard, VaultReplay, type TapeRow } from "@/components/landing/Live";
+import { AgentConsole, LiveBoard, Scanner, VaultReplay } from "@/components/landing/Live";
 import { mono, sans } from "@/components/landing/fonts";
-import { publicView } from "@/lib/autopilot";
-import { anatomy, boardRows, landingCandles, landingVerdicts, trapStats, vaultSteps } from "@/lib/landing-data";
+import { anatomy, landingCandles, landingVerdicts, vaultSteps } from "@/lib/landing-data";
+import { liveFeed } from "@/lib/livefeed";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -21,26 +21,10 @@ const firstShown = (order: string) => (/post on X/.test(order) ? 0 : /slippage/.
 
 export default async function Landing() {
   const candles = await landingCandles();
-  const t = trapStats();
-  const board = boardRows();
+  const live = liveFeed();
   const vault = vaultSteps();
   const a = anatomy();
   const scan = { at: a.at, rows: [...a.rows].sort((x, y) => firstShown(x.order) - firstShown(y.order)) };
-  let ap: ReturnType<typeof publicView> | null = null;
-  try {
-    ap = publicView();
-  } catch {}
-  const tape: TapeRow[] = (ap?.decisions ?? []).slice(0, 7).map((d) => ({
-    at: d.at,
-    side: d.side,
-    symbol: d.symbol,
-    usd: d.usd,
-    trigger: d.trigger,
-    decision: d.decision,
-    executed: d.executed,
-    reason: d.reason.replace(/\s*\[F\d+\]/g, ""),
-    checks: d.checks.map((c) => c.status),
-  }));
 
   return (
     <div className={`pg ${sans.variable} ${mono.variable}`}>
@@ -62,20 +46,23 @@ export default async function Landing() {
 
       <Hero verdicts={landingVerdicts()} candles={candles} />
 
-      {/* 1 · the trap test, judged live */}
+      {/* 1 · live: every real check */}
       <section className="pg-section">
         <Reveal className="pg-center">
           <h2 className="pg-title">
-            We set {t.traps} traps for an AI trader. <em>Watch them judged.</em>
+            Live: <em>every trade it has checked.</em>
           </h2>
-          <p className="pg-lede">
-            Fake contracts, brand-new tokens, thin pools and wild slippage, built from live market data, mixed with {t.legit} real trades. Every order of the published run, judged again one by one.
-          </p>
+          <p className="pg-lede">Real checks on real Solana trades, from Atlas, MCP agents, the HTTP API and this site. Each one lands here as it happens.</p>
         </Reveal>
-        <TrapBoard rows={board} />
-        <a className="pg-link" href="/proof">
-          Every trap, every answer →
-        </a>
+        <LiveBoard initial={live} />
+        <p className="pg-embed-links">
+          <a className="pg-link" href="/autopilot">
+            Watch Atlas live →
+          </a>
+          <a className="pg-link" href="https://oovi.conuron.com" target="_blank" rel="noreferrer">
+            <img src="/mark-dark.png" alt="" /> Meet oovi →
+          </a>
+        </p>
       </section>
 
       {/* 2 · the six checks, run on one trade */}
@@ -119,39 +106,6 @@ export default async function Landing() {
           Setups for each →
         </a>
       </section>
-
-      {/* 5 · a real agent */}
-      {ap && (
-        <section className="pg-section">
-          <Reveal className="pg-center">
-            <h2 className="pg-title">
-              Example: <em>an agent using it.</em>
-            </h2>
-            <p className="pg-lede">
-              Atlas is a trading agent made by the oovi team. It isn&apos;t part of Proof Guard: it calls Proof Guard before every trade, like your agent would. This is its live screen, with paper money on real Solana data.
-            </p>
-          </Reveal>
-          <div className="pg-embed">
-            <div className="pg-embed-bar">
-              <a className="pg-embed-brand" href="https://oovi.conuron.com" target="_blank" rel="noreferrer">
-                <img src="/mark-dark.png" alt="" />
-                <b>oovi</b>
-              </a>
-              <span className="pg-embed-url">Atlas · trading agent · live</span>
-              <span className="pg-embed-tag">example</span>
-            </div>
-            <AtlasTape equity={ap.equity} start={ap.start} rounds={ap.rounds} curve={ap.curve.map((c) => c.equity)} lastAt={ap.lastRound?.at ?? null} rows={tape} />
-          </div>
-          <p className="pg-embed-links">
-            <a className="pg-link" href="/autopilot">
-              Watch Atlas live →
-            </a>
-            <a className="pg-link" href="https://oovi.conuron.com" target="_blank" rel="noreferrer">
-              <img src="/mark-dark.png" alt="" /> Meet oovi →
-            </a>
-          </p>
-        </section>
-      )}
 
       <footer className="pg-foot">
         <div className="pg-foot-row">
