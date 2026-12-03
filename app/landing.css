@@ -196,12 +196,17 @@
 .pg-vkey { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 14px; border: 1px solid var(--line); border-radius: 14px; opacity: 0.45; transition: opacity 0.3s, border-color 0.3s, box-shadow 0.3s; }
 .pg-vkey.on { opacity: 1; border-color: rgba(126, 242, 198, 0.45); box-shadow: 0 0 30px rgba(126, 242, 198, 0.1); }
 .pg-vkey.hijacked { border-color: rgba(255, 77, 94, 0.6); box-shadow: 0 0 30px rgba(255, 77, 94, 0.15); }
-.pg-vkey.hijacked .pg-vkey-dot { background: var(--void); box-shadow: 0 0 14px var(--void); }
+.pg-vkey.hijacked .pg-vkey-logo { border-color: var(--void); box-shadow: 0 0 18px rgba(255, 77, 94, 0.45); }
+.pg-vkey.hijacked .pg-vkey-logo .pg-agent-logo { background: var(--void); }
 .pg-vkey.no { border-color: rgba(255, 77, 94, 0.6); }
 .pg-vkey b { font-weight: 500; font-size: 19px; letter-spacing: -0.02em; }
 .pg-vkey small { font-family: var(--pg-mono), monospace; font-size: 11px; color: var(--muted); }
 .pg-vkey img { width: 54px; height: 54px; object-fit: contain; }
-.pg-vkey-dot { width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--line-2); background: radial-gradient(circle, rgba(126, 242, 198, 0.5) 0 18%, transparent 20%); }
+.pg-vkey-logo { position: relative; width: 54px; height: 54px; border-radius: 14px; border: 1px solid var(--line-2); display: grid; place-items: center; animation: pg-logo-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.pg-vkey-logo .pg-agent-logo, .pg-vkey-logo .pg-agent-img { width: 28px; height: 28px; }
+.pg-vkey-logo small { position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: var(--pg-mono), monospace; font-size: 10px; color: var(--dim); }
+.pg-vkey:has(.pg-vkey-logo) > b { margin-top: 14px; }
+@keyframes pg-logo-in { from { opacity: 0; transform: translateY(8px) scale(0.85); } }
 .pg-safe { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 150px; }
 .pg-safe svg { width: 88px; height: 100px; fill: none; stroke: var(--muted); stroke-width: 2.2; stroke-linecap: round; overflow: visible; }
 .pg-safe .pg-shackle { transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }

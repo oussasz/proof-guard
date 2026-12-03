@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { AnatomyRow, VaultStep } from "@/lib/landing-data";
 import type { Feed } from "@/lib/livefeed";
+import { ROW_A, ROW_B } from "./AgentMarquee";
 
 function useInView<T extends HTMLElement>(threshold = 0.25) {
   const ref = useRef<T>(null);
@@ -363,7 +364,7 @@ export function VaultReplay({ steps }: { steps: VaultStep[] }) {
     <div className="pg-vault" ref={ref}>
       <div className="pg-vault-stage">
         <div className={`pg-vkey ${agentOn ? "on" : ""} ${cur.actor === "attacker" ? "hijacked" : ""}`}>
-          <span className="pg-vkey-dot" />
+          <AgentLogoCycle />
           <b>{cur.actor === "attacker" ? "Hijacked agent" : "Your agent"}</b>
           <small>proposes · executes</small>
         </div>
@@ -396,6 +397,24 @@ export function VaultReplay({ steps }: { steps: VaultStep[] }) {
         })}
       </div>
     </div>
+  );
+}
+
+// "Your agent" can be any agent: its picture cycles through the agents Proof Guard works with
+const CYCLE = [...ROW_A, ...ROW_B].filter((x, i, all) => all.findIndex((y) => (y.svg ?? y.png) === (x.svg ?? x.png)) === i);
+
+function AgentLogoCycle() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((n) => (n + 1) % CYCLE.length), 1400);
+    return () => clearInterval(t);
+  }, []);
+  const a = CYCLE[i];
+  return (
+    <span className="pg-vkey-logo" title={a.name} key={i}>
+      {a.svg ? <i className="pg-agent-logo" style={{ ["--logo" as string]: `url(/agents/${a.svg}.svg)` }} /> : <img className="pg-agent-img" src={`/agents/${a.png}.png`} alt="" />}
+      <small>{a.name}</small>
+    </span>
   );
 }
 

@@ -2,9 +2,9 @@
 // moving rows of logos. Brand icons: Simple Icons (CC0, simpleicons.org); ElizaOS, SendAI (Solana Agent Kit),
 // Continue and Mastra: their GitHub organisation pictures. Every name is a trademark of its owner.
 
-type Agent = { name: string; svg?: string; png?: string };
+export type Agent = { name: string; svg?: string; png?: string };
 
-const ROW_A: Agent[] = [
+export const ROW_A: Agent[] = [
   { name: "Claude", svg: "claude" },
   { name: "ChatGPT", svg: "openai" },
   { name: "Cursor", svg: "cursor" },
@@ -19,7 +19,7 @@ const ROW_A: Agent[] = [
   { name: "Le Chat", svg: "mistralai" },
 ];
 
-const ROW_B: Agent[] = [
+export const ROW_B: Agent[] = [
   { name: "Solana Agent Kit", png: "sendaifun" },
   { name: "ElizaOS", png: "elizaos" },
   { name: "LangChain", svg: "langchain" },
