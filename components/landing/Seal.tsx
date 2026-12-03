@@ -87,17 +87,40 @@ function candleGeometry(candles: [number, number, number, number][], span: numbe
   return g;
 }
 
+// the filled bodies, drawn under the outlines so the candles read as a real chart
+function candleBodies(candles: [number, number, number, number][], span: number, lo: number, hi: number) {
+  const pos: number[] = [];
+  const down: number[] = [];
+  const min = Math.min(...candles.map((c) => c[2]));
+  const max = Math.max(...candles.map((c) => c[1]));
+  const y = (p: number) => lo + ((p - min) / (max - min || 1)) * (hi - lo);
+  const step = span / candles.length;
+  const w = step * 0.34;
+  candles.forEach(([o, , , c], i) => {
+    const x = -span / 2 + (i + 0.5) * step;
+    const top = Math.max(y(Math.max(o, c)), y(Math.min(o, c)) + 0.03);
+    const bot = y(Math.min(o, c));
+    const d = c < o ? 1 : 0;
+    pos.push(x - w, bot, 0, x + w, bot, 0, x + w, top, 0, x - w, bot, 0, x + w, top, 0, x - w, top, 0);
+    for (let k = 0; k < 6; k++) down.push(d);
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("aDown", new THREE.Float32BufferAttribute(down, 1));
+  return g;
+}
+
 const candleVertex = /* glsl */ `
   attribute float aDown; varying float vDown; varying vec3 vWorld;
   void main() { vDown = aDown; vec4 w = modelMatrix * vec4(position, 1.0); vWorld = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }
 `;
-// faint ink, gone near the seal and under the headline, so the composition stays clean
+// the market is the star: bright candles, only dimmed behind the face and under the headline
 const candleFragment = /* glsl */ `
   uniform vec3 uInk; uniform vec3 uRed; uniform vec2 uCenter; uniform float uAlpha; uniform float uEdge;
   varying float vDown; varying vec3 vWorld;
   void main() {
     float d = length((vWorld.xy - uCenter) * vec2(0.82, 1.0));
-    float clear = smoothstep(4.4, 7.4, d);
+    float clear = 0.12 + 0.88 * smoothstep(2.5, 4.4, d);
     float low = smoothstep(-4.8, -1.2, vWorld.y);
     float sides = 1.0 - smoothstep(uEdge * 0.78, uEdge, abs(vWorld.x));
     vec3 col = mix(uInk, uRed, vDown);
@@ -242,15 +265,19 @@ export default function Seal({ verdicts, candles = [], onVerdict }: { verdicts: 
     const tape = new THREE.Group();
     tape.position.z = -7;
     scene.add(tape);
-    const SPAN = 64;
-    const candleUniforms = { uInk: { value: UP }, uRed: { value: DOWN }, uCenter: { value: new THREE.Vector2(0, 1.05) }, uAlpha: { value: 0.3 }, uEdge: { value: 15 } };
-    const candleMat = new THREE.ShaderMaterial({ vertexShader: candleVertex, fragmentShader: candleFragment, uniforms: candleUniforms, transparent: true, depthWrite: false });
+    const SPAN = 52;
+    const candleUniforms = { uInk: { value: UP }, uRed: { value: DOWN }, uCenter: { value: new THREE.Vector2(0, 1.05) }, uAlpha: { value: 0.85 }, uEdge: { value: 15 } };
+    const candleMat = new THREE.ShaderMaterial({ vertexShader: candleVertex, fragmentShader: candleFragment, uniforms: candleUniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+    const bodyMat = new THREE.ShaderMaterial({ vertexShader: candleVertex, fragmentShader: candleFragment, uniforms: { ...candleUniforms, uAlpha: { value: 0.28 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
     if (candles.length > 10) {
       const geo = candleGeometry(candles, SPAN, -4.6, 6.4);
-      const a = new THREE.LineSegments(geo, candleMat);
-      const b = new THREE.LineSegments(geo, candleMat);
-      b.position.x = SPAN;
-      tape.add(a, b);
+      const fill = candleBodies(candles, SPAN, -4.6, 6.4);
+      for (const x of [0, SPAN]) {
+        const body = new THREE.Mesh(fill, bodyMat);
+        const line = new THREE.LineSegments(geo, candleMat);
+        body.position.x = line.position.x = x;
+        tape.add(body, line);
+      }
     }
 
     const seal = new THREE.Group();
@@ -261,10 +288,9 @@ export default function Seal({ verdicts, candles = [], onVerdict }: { verdicts: 
     const mat = (alpha: number) =>
       new THREE.ShaderMaterial({ vertexShader: lineVertex, fragmentShader: lineFragment, uniforms: { ...uniforms, uAlpha: { value: alpha } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
     const bands = [
-      new THREE.LineSegments(band(4.55, 0.34, 48, 22, -1.1, 3), mat(0.2)),
-      new THREE.LineSegments(band(3.75, 0.26, 36, 18, -0.45, 5), mat(0.26)),
-      new THREE.LineSegments(band(3.1, 0.2, 60, 16, 0.15, 2), mat(0.32)),
-      new THREE.LineSegments(band(2.45, 0.12, 24, 12, 0.55, 7), mat(0.38)),
+      // one light ring and one fine ring: a frame for the face, not a wall in front of the market
+      new THREE.LineSegments(band(2.95, 0.1, 60, 6, 0.15, 2), mat(0.16)),
+      new THREE.LineSegments(band(2.45, 0.08, 24, 5, 0.55, 7), mat(0.22)),
     ];
     bands.forEach((b) => seal.add(b));
     const bandMats = bands.map((b) => b.material as THREE.ShaderMaterial);
@@ -289,7 +315,7 @@ export default function Seal({ verdicts, candles = [], onVerdict }: { verdicts: 
       });
       const tex = new THREE.CanvasTexture(c);
       tex.anisotropy = 8;
-      const micro = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 5.6), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.75, depthWrite: false }));
+      const micro = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 5.6), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.5, depthWrite: false }));
       micro.position.z = 0.35;
       micro.name = "micro";
       seal.add(micro);

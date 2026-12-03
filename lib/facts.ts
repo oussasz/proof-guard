@@ -178,6 +178,8 @@ export function fmtUsd(v: number): string {
   if (a >= 1e4) return `${s}$${(a / 1e3).toFixed(1)}K`;
   if (a >= 1) return `${s}$${a.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
   if (a === 0) return "$0";
+  // JavaScript writes numbers under 1e-6 as "8.831e-8": say it in words instead
+  if (a < 1e-6) return `${s ? "-" : ""}under $0.000001`;
   return `${s}$${a.toPrecision(4).replace(/0+$/, "")}`;
 }
 
