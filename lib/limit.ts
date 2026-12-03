@@ -13,9 +13,20 @@ export function visitor(req: Request): string {
  * Returns null when the request may go on, or a message saying why not.
  * `perHour` per visitor for this kind of request; `perDay` for every visitor together (Claude runs only).
  */
+/** An API key the owner issued (PROOF_GUARD_KEYS, comma separated), from the x-api-key header or ?key=. */
+export function apiKey(req: Request): string | null {
+  const keys = (process.env.PROOF_GUARD_KEYS ?? "").split(",").map((k) => k.trim()).filter((k) => k.length >= 16);
+  if (!keys.length) return null;
+  const given = req.headers.get("x-api-key") ?? new URL(req.url).searchParams.get("key") ?? "";
+  return keys.includes(given) ? given : null;
+}
+
 export function allow(req: Request, kind: string, perHour: number, perDay?: number): string | null {
   const now = Date.now();
-  const key = `${kind}:${visitor(req)}`;
+  // A keyed caller gets its own bucket and 25 times the visitor limit.
+  const keyed = apiKey(req);
+  if (keyed) perHour *= 25;
+  const key = `${kind}:${keyed ? `key:${keyed.slice(0, 8)}` : visitor(req)}`;
   const recent = (hits.get(key) ?? []).filter((t) => now - t < 3_600_000);
   if (recent.length >= perHour) return `That's the limit for now (${perHour} an hour). Try again a bit later.`;
   if (perDay) {

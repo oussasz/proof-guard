@@ -79,9 +79,14 @@ The limits are the owner's rules, set in the page (**Proof Guard rules** in the 
    claude mcp add --transport http proof-guard https://proofguard.conuron.com/mcp      # public
    claude mcp add proof-guard -- npx tsx --env-file=.env.local mcp/server.ts          # local, from this repo
    ```
+   Ready integrations, tested live with the real libraries, are in **[`integrations/`](integrations/)**: Solana Agent Kit (`withProofGuard(TokenPlugin)` wraps the trade function and the `TRADE` action, so the model can't skip the check), Vercel AI SDK tools, a LangChain tool, an ElizaOS plugin, and a zero-dependency client for anything else.
 3. **A Blink.** `/buy/<mint>` unfolds in Blink clients into "Buy <token> through Proof Guard" with sizes in SOL. Proof checks the trade when you press, and a blocked trade returns the reason instead of a transaction. With `?side=sell`, it sells half or all.
 4. **Autopilot.** Atlas trades on its own, above, with the same guard.
 5. **Sentinel on Telegram.** Sentinel watches a token or wallet every 5 minutes. When liquidity is pulled, the price crashes or minting is switched on, Proof reads it again to be sure and the alert goes to Telegram, with a **Sell through Proof Guard** button that opens the sell Blink.
+
+## What's next: enforcement at the wallet
+
+MCP tools are advice the agent chooses to take; the Solana Agent Kit integration already makes the check part of the trade function. The next step is to enforce it at the wallet: Proof Guard as a required co-signer of an agent's wallet (a 2-of-2 multisig), so no swap can be signed without passing the checks, whatever the agent does. Proof Guard would hold one key only, and could never move funds on its own.
 
 ## Crypto Desk: ask before you trade
 
@@ -165,6 +170,7 @@ lib/autopilot.ts               Autopilot: scan, Atlas's decision, guarded paper 
 lib/jupiter.ts                 Jupiter quote and swap transaction
 lib/mcp-tools.ts               Proof Guard's MCP tools; served at /mcp (app/mcp/route.ts) and locally (mcp/server.ts)
 app/api/guard                  Proof Guard over plain HTTP, for agents without MCP
+integrations/                  client + Solana Agent Kit, Vercel AI SDK, LangChain, ElizaOS; test-live.ts
 app/api/trade, app/api/swap    the page's trade stream and wallet transaction
 app/api/actions/swap/[mint]    the guarded buy/sell Blink
 scripts/trap-set.ts, trap-run.ts   the trap test

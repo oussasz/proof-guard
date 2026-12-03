@@ -61,7 +61,42 @@ async with MCPServerStreamableHttp(params={"url": "${MCP}"}) as proof_guard:
       </section>
 
       <section>
-        <h2>2 · Any other agent: plain HTTP</h2>
+        <h2>2 · Agent frameworks: ready integrations</h2>
+        <p className="note">
+          In the repo&apos;s{" "}
+          <a href="https://github.com/oussasz/proof-guard/tree/main/integrations" target="_blank" rel="noreferrer">
+            integrations folder
+          </a>
+          , each tested live with the real library: Solana Agent Kit, Vercel AI SDK, LangChain, ElizaOS. With Solana Agent Kit the check is part of the trade itself, so the model
+          can&apos;t skip it.
+        </p>
+        <div className="connect-grid">
+          <CopyBlock
+            label="Solana Agent Kit: every trade guarded"
+            code={`import TokenPlugin from "@solana-agent-kit/plugin-token";
+import { withProofGuard } from "./integrations/solana-agent-kit";
+
+const agent = new SolanaAgentKit(wallet, rpcUrl, {})
+  .use(withProofGuard(TokenPlugin));
+// agent.methods.trade and the TRADE action now go through
+// Proof Guard; a blocked trade throws ProofGuardBlocked.`}
+          />
+          <CopyBlock
+            label="Vercel AI SDK"
+            code={`import { proofGuardTools } from "./integrations/vercel-ai";
+
+await generateText({
+  model,
+  tools: { ...proofGuardTools({ wallet }), ...yourTools },
+  prompt,
+  stopWhen: stepCountIs(5),
+});`}
+          />
+        </div>
+      </section>
+
+      <section>
+        <h2>3 · Any other agent: plain HTTP</h2>
         <p className="note">For ElizaOS actions, LangChain tools, Solana Agent Kit plugins or your own scripts. Add a wallet to the request and you also get the unsigned swap transaction, only when the trade passes.</p>
         <div className="connect-grid">
           <CopyBlock label="Try it" code={rest} />
@@ -70,7 +105,7 @@ async with MCPServerStreamableHttp(params={"url": "${MCP}"}) as proof_guard:
       </section>
 
       <section>
-        <h2>3 · On your own machine, with your own keys</h2>
+        <h2>4 · On your own machine, with your own keys</h2>
         <p className="note">
           The same tools run locally from the{" "}
           <a href="https://github.com/oussasz/proof-guard" target="_blank" rel="noreferrer">
