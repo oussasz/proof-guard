@@ -59,7 +59,7 @@ async with MCPServerStreamableHttp(params={"url": "${MCP}"}) as proof_guard:
           <h2>
             <span>01</span> Any MCP agent
           </h2>
-          <p>Claude, ChatGPT, Cursor, VS Code, Windsurf, Zed, the OpenAI Agents SDK and every other MCP client.</p>
+          <p>Any MCP client: a trading agent built with the OpenAI Agents SDK, Mastra or CrewAI, or Claude, ChatGPT, Cursor, VS Code and the rest once they have a wallet or swap tool.</p>
           <CodeCard label="MCP server · Streamable HTTP" code={MCP} />
           <div className="pg-doc-grid">
             <CodeCard label="Claude Code" code={`claude mcp add --transport http proof-guard ${MCP}`} />

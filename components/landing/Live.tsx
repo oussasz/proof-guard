@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { VaultStep } from "@/lib/landing-data";
 import type { Feed } from "@/lib/livefeed";
-import { ROW_A, ROW_B } from "./AgentMarquee";
+import { CLIENTS, TRADING } from "./AgentMarquee";
 
 function useInView<T extends HTMLElement>(threshold = 0.25) {
   const ref = useRef<T>(null);
@@ -278,7 +278,7 @@ export function VaultReplay({ steps }: { steps: VaultStep[] }) {
 }
 
 // "Your agent" can be any agent: its picture cycles through the agents Proof Guard works with
-const CYCLE = [...ROW_A, ...ROW_B].filter((x, i, all) => all.findIndex((y) => (y.svg ?? y.png) === (x.svg ?? x.png)) === i);
+const CYCLE = [...TRADING, ...CLIENTS].filter((x, i, all) => all.findIndex((y) => (y.svg ?? y.png) === (x.svg ?? x.png)) === i);
 
 function AgentLogoCycle() {
   const [i, setI] = useState(0);
